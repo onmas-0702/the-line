@@ -1,10 +1,10 @@
 "use client";
 
-// 아래 아이콘 줄 — 홈 · 스튜디오 · 마이 페이지 · 나가기(플랫폼 메인으로). 넓은 화면에서도 보입니다.
+// 아래 아이콘 줄 — 홈 · 스튜디오 · 마이 페이지 · 메인으로(플랫폼 첫 화면). 넓은 화면에서도 보입니다.
 // 채널 메인·스튜디오(components/NavBar.js)와 마이 페이지(플랫폼 레이아웃)가 함께 씁니다.
 
 import Link from "next/link";
-import { DoorOpen, Home, Mic, UserRound } from "lucide-react";
+import { Home, Mic, MoonStar, UserRound } from "lucide-react";
 import { MyPageMenu } from "@/lib/myPage";
 
 export default function BottomNav({ homeHref, studioHref, pathname }) {
@@ -13,7 +13,7 @@ export default function BottomNav({ homeHref, studioHref, pathname }) {
     { href: homeHref, label: "홈", icon: Home, active: pathname.replace(/\/+$/, "") === homeHref },
     { href: studioHref, label: "스튜디오", icon: Mic, active: within(studioHref) },
     { href: MyPageMenu.BASE_PATH, label: "마이페이지", icon: UserRound, active: within(MyPageMenu.BASE_PATH) },
-    { href: "/", label: "나가기", icon: DoorOpen, active: false },
+    { href: "/", label: "메인으로", icon: MoonStar, active: false },
   ];
   return (
     <nav data-bottom-nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 backdrop-blur">
