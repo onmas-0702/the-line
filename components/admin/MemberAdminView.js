@@ -4,8 +4,8 @@
 // 계산은 lib/memberAdmin.js(MemberQuery·MemberStats·MemberRecord), 조회·정지는 서버(/api/admin/members).
 
 import { useEffect, useState } from "react";
-import { Ban, ChevronLeft, ChevronRight, RefreshCw, Search, ShieldCheck, UserRound, X } from "lucide-react";
-import { MemberAdminApi, MemberFilter, MemberQuery, MemberRecord, MemberSort, MemberStats, SuspendDraft } from "@/lib/memberAdmin";
+import { Ban, ChevronLeft, ChevronRight, Gift, RefreshCw, Search, ShieldCheck, UserRound, X } from "lucide-react";
+import { MemberAdminApi, MemberFilter, MemberQuery, MemberRecord, MemberSort, MemberStats, SuspendDraft, TrialGrant } from "@/lib/memberAdmin";
 
 export default function MemberAdminView() {
   const [members, setMembers] = useState(null); // null = 불러오는 중
@@ -305,6 +305,8 @@ function MemberDetail({ member, onClose, onChanged }) {
 
       <MemberPayments member={member} onChanged={onChanged} />
 
+      <MemberTrial member={member} onChanged={onChanged} />
+
       {member.isSuspended && (
         <div className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">
           <p className="font-semibold">이용 정지 중 {member.suspendedAt && `· ${MemberRecord.date(member.suspendedAt)}부터`}</p>
@@ -367,6 +369,77 @@ function MemberDetail({ member, onClose, onChanged }) {
 }
 
 /** 결제 내역 + 환불(전액·부분). 환불하면 그 회원의 멤버십은 바로 끝납니다. */
+/** 체험 멤버십 — 테스트용으로 결제 없이 정한 날까지 구독자와 같게. */
+function MemberTrial({ member, onChanged }) {
+  const [grant, setGrant] = useState(() => new TrialGrant());
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  if (!member.canGrantTrial) return null;
+  const active = member.isTrial && member.isSubscriber;
+
+  async function run(call, done) {
+    setBusy(true);
+    setMessage("");
+    const result = await call();
+    setBusy(false);
+    if (!result.ok) return setMessage(result.message);
+    onChanged(result.member);
+    setMessage(done(result.member));
+  }
+
+  const give = () =>
+    run(
+      () => MemberAdminApi.grantTrial(member.id, grant),
+      (m) => `체험 멤버십을 ${MemberRecord.date(m.endsAt)}까지 지정했어요. 결제 없이 구독자와 같은 혜택을 써요.`
+    );
+  const end = () => run(() => MemberAdminApi.revokeTrial(member.id), () => "체험 멤버십을 끝냈어요. 이제 일반 회원이에요.");
+
+  return (
+    <div className="space-y-2 rounded-xl border border-[#e8c58e] bg-[#fbf1df]/60 p-3">
+      <div className="flex items-center gap-1.5">
+        <Gift size={14} className="text-night-700" />
+        <p className="text-xs font-semibold text-stone-900">체험 멤버십 (테스트용)</p>
+      </div>
+      <p className="text-[11px] leading-relaxed text-stone-600">
+        {active
+          ? `${MemberRecord.date(member.endsAt)}까지 체험 중이에요. 기간을 다시 고르면 오늘부터 새로 계산해요.`
+          : "결제 없이 정한 기간 동안 구독자와 같은 혜택을 줘요. 기간이 지나면 저절로 일반 회원으로 돌아가요."}
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {TrialGrant.DAY_OPTIONS.map((days) => (
+          <button
+            key={days}
+            type="button"
+            onClick={() => setGrant(grant.with({ days }))}
+            aria-pressed={grant.days === days}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+              grant.days === days ? "bg-night-700 text-white" : "border border-stone-300 bg-white text-stone-600 hover:bg-stone-50"
+            }`}
+          >
+            {days}일
+          </button>
+        ))}
+      </div>
+      <div className="flex gap-1.5">
+        {active && (
+          <button type="button" onClick={end} disabled={busy} className="flex-1 rounded-full border border-stone-300 bg-white py-1.5 text-xs text-stone-600 disabled:opacity-50">
+            체험 끝내기
+          </button>
+        )}
+        <button type="button" onClick={give} disabled={busy} className="flex-1 rounded-full bg-night-700 py-1.5 text-xs font-semibold text-white disabled:opacity-50">
+          {busy ? "처리 중…" : active ? `${grant.days}일로 다시 지정` : `${grant.days}일 체험 지정`}
+        </button>
+      </div>
+      {message && (
+        <p role="status" className="text-[11px] text-stone-700">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function MemberPayments({ member }) {
   const [payments, setPayments] = useState(null);
   const [refunding, setRefunding] = useState(null); // 환불 입력 중인 결제 id
