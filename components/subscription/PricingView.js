@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BookOpen, Bookmark, Check, Images, Megaphone, MessageCircle, NotebookPen } from "lucide-react";
@@ -38,6 +38,8 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
   // 연간 1회 결제는 결제창을 미리 준비해 둡니다(누른 뒤 기다렸다가 열면 브라우저가 팝업을 막음).
   const [prepared, setPrepared] = useState(null); // { planCode, prepared } | null
   const [prepareKey, setPrepareKey] = useState(0); // 실패·취소 뒤 다시 준비
+  const [prepareError, setPrepareError] = useState(""); // 준비가 실패한 진짜 이유(누를 때 다시 보여 줌)
+  const messageRef = useRef(null);
   const needsPreparation = Boolean(canStart && gateway.needsPreparation?.(selected));
 
   useEffect(() => {
@@ -45,13 +47,23 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
     let cancelled = false;
     gateway.prepareOneTime(selected).then((result) => {
       if (cancelled) return;
-      if (result.ok) setPrepared({ planCode: selected.code, prepared: result.prepared });
-      else setMessage(result.reason);
+      if (result.ok) {
+        setPrepared({ planCode: selected.code, prepared: result.prepared });
+        setPrepareError("");
+      } else {
+        setPrepareError(result.reason);
+        setMessage(result.reason);
+      }
     });
     return () => {
       cancelled = true;
     };
   }, [needsPreparation, selected, gateway, prepareKey]);
+
+  // 휴대폰에서 안내 문구가 화면 밖이나 아래 메뉴에 가려지지 않게 보이는 곳으로 옮깁니다.
+  useEffect(() => {
+    if (message) messageRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [message]);
 
   async function checkout() {
     setMessage("");
@@ -60,7 +72,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
     if (needsPhone && buyerTel.replace(/\D/g, "").length < 9) return setMessage("연락처를 입력해 주세요. 자동 결제 승인에 필요해요.");
     if (needsPreparation) {
       const ready = prepared?.planCode === selected.code ? prepared.prepared : null;
-      if (!ready) return setMessage("결제창을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요.");
+      if (!ready) return setMessage(prepareError || "결제창을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요.");
       setPrepared(null); // 준비한 주문은 한 번만 씁니다
       // 결제창을 닫으면 결과가 오지 않으므로 기다리는 동안 버튼을 잠그지 않습니다. 다음 시도를 위해 새로 준비해 둬요.
       setMessage("결제창에서 결제를 진행해 주세요.");
@@ -164,6 +176,12 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
             </label>
           )}
 
+          {message && (
+            <p ref={messageRef} role="status" className="rounded-xl bg-night-50 px-3 py-2 text-center text-sm text-night-700">
+              {message}
+            </p>
+          )}
+
           {AccessPolicy.canStartSubscription(viewer) ? (
             <button
               type="button"
@@ -187,7 +205,6 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
               확인한 뒤 그 계정에 멤버십을 열어 드려요.
             </p>
           )}
-          {message && <p className="text-center text-sm text-night-700">{message}</p>}
         </>
       )}
     </div>

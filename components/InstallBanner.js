@@ -8,6 +8,7 @@
 //   · 닫으면 14일 동안 카드가 안 뜨고, 랜딩 하단 "홈 화면에 추가하는 방법"으로 언제든 다시 열기
 // 단계 내용은 lib/webApp.js의 InstallGuide가 정합니다.
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowDownUp,
@@ -20,7 +21,9 @@ import {
   SquarePlus,
   X,
 } from "lucide-react";
-import { InstallPrompt, WebAppBrand } from "@/lib/webApp";
+import { BrandIcon } from "@/components/common/BrandMark";
+import { SubscriptionPaths } from "@/lib/subscription";
+import { InstallPrompt } from "@/lib/webApp";
 
 const STEP_ICONS = {
   share: Share,
@@ -39,16 +42,9 @@ const RESULT_MESSAGES = {
   "copy-failed": "복사하지 못했어요. 주소창의 주소를 길게 눌러 직접 복사해 주세요.",
 };
 
-function AppBadge({ size = "h-11 w-11" }) {
-  return (
-    <span
-      className={`flex ${size} shrink-0 items-center justify-center rounded-xl`}
-      style={{ background: WebAppBrand.BRAND_COLOR }}
-      aria-hidden
-    >
-      <span className="h-1 w-6 rounded-full bg-white" />
-    </span>
-  );
+/** 정식 로고(잠든 반달 앱 아이콘). */
+function AppBadge({ size = 44 }) {
+  return <BrandIcon size={size} />;
 }
 
 function GuideSheet({ prompt, onClose, onDone }) {
@@ -118,6 +114,7 @@ function GuideSheet({ prompt, onClose, onDone }) {
 }
 
 export default function InstallBanner() {
+  const pathname = usePathname() || "";
   const [prompt, setPrompt] = useState(null);
   const [, setVersion] = useState(0); // 설치 가능 여부가 바뀌면 다시 그리기 위한 값
   const [isCardOpen, setIsCardOpen] = useState(false);
@@ -145,6 +142,8 @@ export default function InstallBanner() {
   }, []);
 
   if (!prompt || prompt.isStandalone) return null;
+  // 결제 화면에서는 안내 카드가 결제 버튼을 가리지 않게 띄우지 않습니다.
+  const onPayment = pathname === SubscriptionPaths.PRICING || pathname.startsWith(`${SubscriptionPaths.PRICING}/`);
 
   function dismissCard() {
     prompt.dismiss();
@@ -155,7 +154,7 @@ export default function InstallBanner() {
 
   return (
     <>
-      {isCardOpen && !isSheetOpen && (
+      {isCardOpen && !isSheetOpen && !onPayment && (
         <div data-idle-hide className="fixed inset-x-3 bottom-24 z-30 sm:hidden" role="dialog" aria-label="홈 화면에 추가 안내">
           <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-lg">
             <AppBadge />
