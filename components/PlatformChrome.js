@@ -12,7 +12,7 @@ import { Channel, ChannelSlug } from "@/lib/channel";
 import { MyPageMenu } from "@/lib/myPage";
 import { SubscriptionPaths } from "@/lib/subscription";
 import { SupportContact } from "@/lib/support";
-import { PLATFORM_NAME } from "@/lib/mockData";
+import { BrandIcon, BrandWordmark } from "@/components/common/BrandMark";
 
 /** 위 메뉴줄 대신 아래 아이콘 줄을 쓰는 화면. */
 const BOTTOM_NAV_PATHS = [MyPageMenu.BASE_PATH, SubscriptionPaths.PRICING, "/terms", "/privacy", SupportContact.PATH];
@@ -29,10 +29,8 @@ export default function PlatformChrome() {
     <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
         <Link href={home} className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-night-700 text-sm font-semibold text-white">
-            은
-          </span>
-          <span className="text-sm font-semibold text-stone-800 sm:text-base">{PLATFORM_NAME}</span>
+          <BrandIcon size={32} />
+          <BrandWordmark className="text-[19px] text-stone-800" />
         </Link>
         <AccountMenu variant="navIcon" />
       </div>

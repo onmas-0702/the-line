@@ -2,9 +2,11 @@
 
 // 로그인·회원가입·비밀번호 화면이 함께 쓰는 틀과 입력칸·소셜 로그인 버튼.
 
+import Link from "next/link";
 import { useState } from "react";
 import { AuthProvider, AuthService } from "@/lib/auth";
 import { PLATFORM_TITLE } from "@/lib/mockData";
+import { BrandThumbnail } from "@/components/common/BrandMark";
 
 /** 제공자 공식 로고 — 구글은 4색 G 마크(구글 브랜드 가이드 그대로). */
 const PROVIDER_LOGOS = {
@@ -26,11 +28,11 @@ function ProviderLogo({ provider }) {
 export function AuthCard({ title, subtitle, children, footer }) {
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col items-center py-10">
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-night-700 text-xl font-semibold text-white">
-        은
-      </span>
-      <p className="mt-3 text-xs font-medium text-stone-400">{PLATFORM_TITLE}</p>
-      <h1 className="mt-1 text-xl font-semibold text-stone-900">{title}</h1>
+      {/* 대표 그림(링크 미리보기 썸네일과 같은 그림) — 누르면 메인으로. */}
+      <Link href="/" aria-label={`${PLATFORM_TITLE} 메인으로`} className="block w-full overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5">
+        <BrandThumbnail sizes="384px" />
+      </Link>
+      <h1 className="mt-6 text-xl font-semibold text-stone-900">{title}</h1>
       {subtitle && <p className="mt-2 text-center text-sm text-stone-500">{subtitle}</p>}
       <div className="mt-8 w-full">{children}</div>
       {footer && <div className="mt-6 text-center text-sm text-stone-500">{footer}</div>}

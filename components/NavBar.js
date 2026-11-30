@@ -10,6 +10,7 @@ import { useChannel } from "@/components/ChannelProvider";
 import { titleEn, titleKo } from "@/components/common/titleFonts";
 import { ChannelDisplayName } from "@/lib/channel";
 import { useAppStore } from "@/lib/store";
+import { BrandIcon } from "@/components/common/BrandMark";
 
 // 채널 안의 메뉴 — 실제 주소는 채널마다 /{채널주소}/… 로 붙습니다. 스튜디오 메뉴는
 // 누구에게나 보이고, 들어가면 스튜디오 레이아웃이 로그인·운영자 여부를 확인합니다
@@ -40,9 +41,7 @@ export default function NavBar() {
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <Link href={channel.path()} className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-night-700 text-sm font-semibold text-white">
-              은
-            </span>
+            <BrandIcon size={32} />
             <ChannelTitle name={channel.name} />
           </Link>
 
