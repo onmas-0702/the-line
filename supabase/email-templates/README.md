@@ -7,12 +7,22 @@ Supabase → **Authentication → Email Templates**
 
 | 템플릿 | 제목(Subject)에 넣을 문구 | 본문(Message body)에 붙여 넣을 파일 |
 | --- | --- | --- |
-| Confirm signup | `[은혜의 밤 The line] 회원가입을 마무리해 주세요` | `confirm-signup.html` |
+| Confirm signup | `[은혜의 밤 The line] 회원가입 이메일 인증` | `confirm-signup.html` |
 | Reset Password | `[은혜의 밤 The line] 비밀번호 재설정 안내` | `reset-password.html` |
 | Change Email Address | `[은혜의 밤 The line] 이메일 주소 변경 확인` | `change-email.html` |
 
 - 본문에는 파일 내용 전체(맨 위 `<!-- … -->` 안내 주석 포함)를 붙여 넣어도 됩니다.
-- `{{ .ConfirmationURL }}`, `{{ .Email }}` 같은 부분은 Supabase가 채우니 지우지 마세요.
+- `{{ .TokenHash }}`, `{{ .Email }}` 같은 부분은 Supabase가 채우니 지우지 마세요.
+- 문구·사업자 정보는 `build.py`를 고친 뒤 `python3 supabase/email-templates/build.py`로 다시 만듭니다.
+
+## 링크가 우리 도메인으로 보이게
+
+메일 속 버튼은 `supabase.co`가 아니라 `https://theline.it.kr/auth/callback?token_hash=…`로 연결됩니다
+(사이트의 `/auth/callback`이 `verifyOtp`로 확인). 그래서 다음 두 가지가 맞아야 합니다.
+
+- Authentication → URL Configuration → **Site URL** = `https://theline.it.kr`
+- 사이트 코드가 배포된 **뒤에** 템플릿을 바꿀 것(먼저 바꾸면 링크가 동작하지 않음)
+- 안내 문구의 "1시간"은 Authentication → Providers → Email → **Email OTP Expiration**(기본 3600초)과 맞춥니다.
 
 ## 보내는 사람 이름도 바꾸려면 (권장)
 
