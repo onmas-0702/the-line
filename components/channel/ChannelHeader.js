@@ -14,6 +14,7 @@ import { useViewer } from "@/components/ViewerProvider";
 import { FeatureFlags } from "@/lib/featureFlags";
 import { MembershipOffer } from "@/lib/subscription";
 import { AccessPolicy } from "@/lib/access";
+import { AuthPaths } from "@/lib/auth";
 import { ChannelImageSlot } from "@/lib/channelProfile";
 import { ChannelDisplayName } from "@/lib/channel";
 import { titleEn } from "@/components/common/titleFonts";
@@ -172,12 +173,23 @@ export default function ChannelHeader({ contentCount }) {
             {viewer.isSubscriber ? MembershipOffer.ACTIVE_LABEL : MembershipOffer.ADMIN_LABEL}
           </span>
         ) : (
-          <Link
-            href={MembershipOffer.PATH}
-            className="rounded-full bg-sky-500 px-5 py-2 text-sm font-medium text-white shadow-sm shadow-sky-500/30 transition hover:bg-sky-600"
-          >
-            {MembershipOffer.JOIN_LABEL}
-          </Link>
+          <>
+            <Link
+              href={MembershipOffer.PATH}
+              className="rounded-full bg-sky-500 px-5 py-2 text-sm font-medium text-white shadow-sm shadow-sky-500/30 transition hover:bg-sky-600"
+            >
+              {MembershipOffer.JOIN_LABEL}
+            </Link>
+            {/* 로그인하지 않았으면 옆에 로그인 — 마치면 이 채널로 돌아옵니다. */}
+            {!viewer.isSignedIn && (
+              <Link
+                href={AuthPaths.login(channel.path())}
+                className="rounded-full border border-stone-300 bg-white px-5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
+              >
+                로그인
+              </Link>
+            )}
+          </>
         )}
       </div>
     </section>

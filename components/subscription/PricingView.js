@@ -40,6 +40,13 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
   const [prepareKey, setPrepareKey] = useState(0); // 실패·취소 뒤 다시 준비
   const [prepareError, setPrepareError] = useState(""); // 준비가 실패한 진짜 이유(누를 때 다시 보여 줌)
   const messageRef = useRef(null);
+  const checkoutRef = useRef(null); // 결제 안내·동의·결제 버튼 묶음
+
+  // 월간·연간을 고르면 그 아래 결제 안내와 버튼이 보이도록 내려 줍니다(휴대폰에선 화면 밖에 있어서).
+  function choosePlan(code) {
+    setSelectedCode(code);
+    requestAnimationFrame(() => checkoutRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  }
   const needsPreparation = Boolean(canStart && gateway.needsPreparation?.(selected));
 
   useEffect(() => {
@@ -129,7 +136,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
                 <button
                   key={plan.code}
                   type="button"
-                  onClick={() => setSelectedCode(plan.code)}
+                  onClick={() => choosePlan(plan.code)}
                   aria-pressed={active}
                   className={`lamp-soft relative rounded-2xl border p-4 text-left transition duration-300 ${
                     active ? "border-night-700 bg-night-50 ring-2 ring-night-100" : "border-stone-200 bg-white"
@@ -146,7 +153,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
           </div>
 
           {selected && (
-            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+            <div ref={checkoutRef} className="scroll-mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
               <p className="text-xs font-semibold text-stone-700">결제 전에 꼭 확인해 주세요</p>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-stone-600">
                 {SubscriptionTerms.lines(selected, { recurring: gateway.isRecurring }).map((line) => (
