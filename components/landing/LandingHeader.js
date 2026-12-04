@@ -12,6 +12,7 @@ import { titleEn, titleKo } from "@/components/common/titleFonts";
 import { AccessPolicy } from "@/lib/access";
 import { ChannelSlug } from "@/lib/channel";
 import { PLATFORM_TITLE } from "@/lib/mockData";
+import { SeasonalHero } from "@/lib/seasonalHero";
 
 const MY_CHANNEL = { href: `/${ChannelSlug.DEFAULT}`, label: "마이 채널", icon: Radio };
 
@@ -31,7 +32,7 @@ export default function LandingHeader({ homeLink = false }) {
     // 버튼 영역은 어두운 그림 위라서 --surface를 밤색으로 바꿔 둡니다(눌렀을 때 반전 색).
     <header className="relative isolate flex h-[180px] flex-col justify-end overflow-hidden px-4 pb-4 [--surface:#0b1530] sm:h-[204px] sm:pb-6">
       <Image
-        src="/hero-night-village.webp"
+        src={SeasonalHero.current()}
         alt=""
         fill
         priority
