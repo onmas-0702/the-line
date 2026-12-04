@@ -14,11 +14,6 @@ export default function manifest() {
     lang: "ko",
     background_color: WebAppBrand.BACKGROUND_COLOR,
     theme_color: WebAppBrand.THEME_COLOR,
-    icons: WebAppBrand.ICON_SIZES.map((size) => ({
-      src: WebAppBrand.iconPath(size),
-      sizes: `${size}x${size}`,
-      type: "image/png",
-      purpose: "any",
-    })),
+    icons: WebAppBrand.ICONS.map((icon) => ({ ...icon, type: "image/png" })),
   };
 }
