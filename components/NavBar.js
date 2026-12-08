@@ -136,13 +136,11 @@ function ChannelHomeNav({ channel, pathname }) {
 
 const HINT_MS = 3500; // 콘텐츠 화면을 연 직후 말풍선을 잠깐 보여 주는 시간
 
-/** 콘텐츠 화면 아래 가운데의 "채널 홈" 버튼 — 채널 로고(없으면 대표이미지, 그것도 없으면 이름 첫 글자)를
- *  동그랗게 보여 주고, 위에 무슨 버튼인지 알려 주는 말풍선을 띄웁니다. 말풍선은 화면을 연 직후 잠깐
+/** 콘텐츠 화면 아래 가운데의 "채널 홈" 버튼 — 집 모양 아이콘을 동그랗게 보여 주고(누르면 채널 페이지로),
+ *  위에 무슨 버튼인지 알려 주는 말풍선을 띄웁니다. 말풍선은 화면을 연 직후 잠깐
  *  나타났다 사라지고(휴대폰), 넓은 화면에서는 마우스를 올리거나 키보드로 고르면 다시 보입니다. */
 function ChannelHomeButton({ channel }) {
-  const { artwork } = useAppStore();
   const [isHinting, setIsHinting] = useState(true);
-  const imageUrl = artwork.logoUrl || artwork.bannerUrl;
   const label = `${channel.name} 채널 홈`;
 
   useEffect(() => {
@@ -165,10 +163,9 @@ function ChannelHomeButton({ channel }) {
       <Link
         href={channel.path()}
         aria-label={label}
-        className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white/15 bg-cover bg-center text-sm font-semibold text-white ring-1 ring-white/40 backdrop-blur-sm transition"
-        style={imageUrl ? { backgroundImage: `url(${imageUrl})` } : undefined}
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur-sm transition"
       >
-        {!imageUrl && channel.name.slice(0, 1)}
+        <Home size={20} strokeWidth={2.2} aria-hidden />
       </Link>
     </div>
   );
