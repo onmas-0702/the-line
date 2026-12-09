@@ -16,7 +16,7 @@ import PlaybackProgress from "@/components/content/PlaybackProgress";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
 import { TimeFormat } from "@/lib/audio";
 import { NextContent } from "@/lib/channelProfile";
-import { IdleScreen } from "@/lib/playback";
+import { IdleScreen, PlayingScreen } from "@/lib/playback";
 import { useAppStore } from "@/lib/store";
 
 
@@ -36,6 +36,13 @@ export default function ContentPage() {
   const backgroundUrl = item ? artwork.thumbnailFor(item) : null;
   const isImmersive = Boolean(backgroundUrl);
   const { isPlaying, isLoaded, elapsed, duration, remaining } = player.stateOf(item);
+
+  // 재생하는 동안은 맨 위 주메뉴를 숨깁니다(멈추거나 화면을 떠나면 다시 보임).
+  useEffect(() => {
+    if (!isPlaying) return undefined;
+    PlayingScreen.set(true);
+    return () => PlayingScreen.set(false);
+  }, [isPlaying]);
 
   // 배경이미지 위에서 재생 중이면, 한동안 화면을 안 만질 때 글자·버튼을 숨기고 이미지와 진행바만 남깁니다.
   useEffect(() => {

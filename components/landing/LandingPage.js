@@ -1,7 +1,7 @@
 "use client";
 
 // 더 라인 플랫폼의 대표 페이지(/) — 모바일 우선.
-//   1. 상단 주메뉴(항상 위에 붙음): 글자 로고 · 바로 후원하기 · 메뉴 · 로그인
+//   1. 상단 주메뉴(app/layout.js의 SiteHeader — 모든 화면 공통)
 //   2. 안내 글 한 줄
 //   3. 오늘의 메시지 — 가장 최근에 올라온 메시지를 그 이미지로 크게, 누르면 바로 그 메시지로
 //   4. 하단: 회사 정보 · 약관 · 환불정책
@@ -10,7 +10,6 @@
 import { useEffect, useMemo, useState } from "react";
 import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
-import SiteHeader from "@/components/site/SiteHeader";
 import { AudioRepository } from "@/lib/audioStorage";
 import { Channel, ChannelRepository, ChannelSlug } from "@/lib/channel";
 import { ChannelThumbnails, FeedSections } from "@/lib/feed";
@@ -71,8 +70,6 @@ export default function LandingPage() {
 
   return (
     <div className="flex min-h-full w-full flex-1 flex-col bg-white">
-      <SiteHeader />
-
       <main className="mx-auto w-full max-w-3xl flex-1">
         <section className="px-6 py-12 text-center sm:py-16">
           <p className="text-[22px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[26px]">{INTRO_TEXT}</p>

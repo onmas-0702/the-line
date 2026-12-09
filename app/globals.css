@@ -143,6 +143,16 @@ body {
   }
 }
 
+/* 콘텐츠 재생 중(lib/playback.js PlayingScreen) — 맨 위 주메뉴가 위로 스르르 사라짐(자리는 그대로) */
+[data-hide-while-playing] {
+  transition: transform 500ms ease, opacity 500ms ease;
+}
+html[data-playing] [data-hide-while-playing] {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* 콘텐츠 화면 감상 모드(lib/playback.js IdleScreen) — 한동안 안 만지면 글자·버튼이 사라지고 이미지와 진행바만 */
 [data-idle-hide] {
   transition: opacity 600ms ease;

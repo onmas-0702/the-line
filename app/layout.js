@@ -2,6 +2,7 @@ import "./globals.css";
 import { NavigationTracker } from "@/components/common/BackButton";
 import TouchFeedbackEnabler from "@/components/common/TouchFeedback";
 import InstallBanner from "@/components/InstallBanner";
+import SiteHeader from "@/components/site/SiteHeader";
 import DispatchTick from "@/components/notifications/DispatchTick";
 import ViewerProvider from "@/components/ViewerProvider";
 import { PLATFORM_NAME } from "@/lib/mockData";
@@ -9,7 +10,8 @@ import { SharePreview } from "@/lib/sharePreview";
 import { ServerViewer } from "@/lib/supabaseServer";
 import { WebAppBrand } from "@/lib/webApp";
 
-// 플랫폼 전체의 뼈대만 둡니다. 채널별 화면(내비게이션·스토어)은 app/[channel]/layout.js,
+// 플랫폼 전체의 뼈대만 둡니다. 맨 위 주메뉴(SiteHeader)는 모든 화면에 고정으로 붙습니다.
+// 채널별 화면(내비게이션·스토어)은 app/[channel]/layout.js,
 // 로그인 등 플랫폼 공용 화면은 app/(platform)/layout.js에 있습니다.
 // 웹앱 설정(app/manifest.js + public의 고정 아이콘, lib/webApp.js) 덕분에 휴대폰에서 "홈 화면에
 // 추가"한 뒤 아이콘으로 열면 주소창 없이 플랫폼 화면만 꽉 차게 보입니다.
@@ -38,7 +40,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-stone-50 text-stone-800">
-        <ViewerProvider viewer={viewer.toJSON()}>{children}</ViewerProvider>
+        <ViewerProvider viewer={viewer.toJSON()}>
+          <SiteHeader />
+          {children}
+        </ViewerProvider>
         <NavigationTracker />
         <TouchFeedbackEnabler />
         <InstallBanner />

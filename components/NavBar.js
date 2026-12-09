@@ -4,19 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Home, Mic } from "lucide-react";
-import AccountMenu from "@/components/auth/AccountMenu";
 import BottomNav from "@/components/BottomNav";
 import { useChannel } from "@/components/ChannelProvider";
-import { titleEn, titleKo } from "@/components/common/titleFonts";
-import { ChannelDisplayName } from "@/lib/channel";
 import { useAppStore } from "@/lib/store";
-import { BrandIcon } from "@/components/common/BrandMark";
 
 // 채널 안의 메뉴 — 실제 주소는 채널마다 /{채널주소}/… 로 붙습니다. 스튜디오 메뉴는
 // 누구에게나 보이고, 들어가면 스튜디오 레이아웃이 로그인·운영자 여부를 확인합니다
 // (로그인 안 했으면 로그인 화면 → 로그인 뒤 스튜디오로 돌아옴).
-// 콘텐츠 화면(배경이미지가 화면 전체에 깔리는 곳)에서는 "한 장의 그림" 같은 느낌을 위해
-// 투명한 아이콘(말풍선 모양 칩)만 남기고, 그 외 화면은 일반 흰색 내비게이션을 씁니다.
+// 맨 위 주메뉴는 모든 화면 공통(app/layout.js의 SiteHeader)이라, 여기서는 아래쪽 메뉴만 둡니다.
+// 콘텐츠 화면(배경이미지가 깔리는 곳)은 아래 가운데 홈 버튼 하나, 그 외 화면은 흰색 아이콘 줄.
 const channelLinks = [
   { sub: "", label: "홈", icon: Home },
   { sub: "studio", label: "스튜디오", icon: Mic },
@@ -38,42 +34,7 @@ export default function NavBar() {
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link href={channel.path()} className="flex items-center gap-2">
-            <BrandIcon size={32} />
-            <ChannelTitle name={channel.name} />
-          </Link>
-
-          <nav className="hidden items-center gap-1 sm:flex sm:gap-2">
-            {links.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
-                    active
-                      ? "bg-night-700 text-white"
-                      : "text-stone-600 hover:bg-stone-100"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <div className="ml-1">
-              <AccountMenu variant="nav" />
-            </div>
-          </nav>
-
-          <div className="sm:hidden">
-            <AccountMenu variant="navIcon" />
-          </div>
-        </div>
-      </header>
-
-      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 backdrop-blur sm:hidden">
+      <nav data-bottom-nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-stretch justify-around px-2 py-1.5">
           {links.map((link) => {
             const active = pathname === link.href;
@@ -111,13 +72,6 @@ function useIsImmersiveContent(pathname) {
 function ImmersiveNav({ channel }) {
   return (
     <>
-      <header data-idle-hide className="sticky top-0 z-10">
-        {/* 채널로 가는 "은" 버튼은 아래 홈 버튼과 겹쳐서 두지 않습니다 — 위에는 계정 버튼만. */}
-        <div className="mx-auto flex max-w-3xl items-center justify-end px-4 py-3">
-          <AccountMenu variant="chip" />
-        </div>
-      </header>
-
       {/* 아래 가운데에는 채널로 돌아가는 버튼 하나만 둡니다(스튜디오 마이크 버튼은 콘텐츠 화면에서 뺌).
           콘텐츠 화면에는 위쪽 채널 버튼이 없어서, 넓은 화면(웹)에서도 보여 줍니다. */}
       <nav data-bottom-nav data-idle-hide className="fixed inset-x-0 bottom-0 z-10">
@@ -168,21 +122,5 @@ function ChannelHomeButton({ channel }) {
         <Home size={20} strokeWidth={2.2} aria-hidden />
       </Link>
     </div>
-  );
-}
-
-/** 상단 채널 이름 — 이름 끝의 "더 라인"은 메인 제목처럼 ", The line"(영문 이탤릭)으로 보여 줍니다. */
-function ChannelTitle({ name }) {
-  const { head } = new ChannelDisplayName(name);
-  return (
-    <span aria-label={name} className={`${titleKo.className} text-lg leading-none text-night-900 sm:text-xl`}>
-      {head === null ? (
-        name
-      ) : (
-        <>
-          {head},&nbsp;<span className={`${titleEn.className} text-[1.3em]`}>The line</span>
-        </>
-      )}
-    </span>
   );
 }

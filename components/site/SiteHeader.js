@@ -26,7 +26,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
+      <header data-hide-while-playing className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[68px] max-w-3xl items-center gap-2 px-4 sm:h-20">
           <Link href={SiteHeaderMenu.HOME} aria-label={`${PLATFORM_TITLE} 메인으로`} className="mr-auto shrink-0">
             <Image
