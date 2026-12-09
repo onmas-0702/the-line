@@ -2,18 +2,20 @@
 
 // 사이트 전체의 상단 주메뉴 — 화면을 내려도 항상 위에 붙어 있습니다.
 //   왼쪽: "은혜의 밤 더라인" 점선 로고 그림(누르면 메인)
-//   오른쪽: 멤버십 가입 · 메뉴(줄 3개 → 전체 화면 서브 메뉴, components/site/SiteMenuPanel.js) · 로그인/마이 페이지
+//   오른쪽: 멤버십 가입 · 메뉴(줄 3개 → 전체 화면 서브 메뉴, components/site/SiteMenuPanel.js) · 로그인(로그인했으면 로그아웃)
 // 이동할 곳은 lib/siteHeader.js(SiteHeaderMenu)가 정합니다.
 
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, UserRound } from "lucide-react";
+import { LogOut, Menu, UserRound } from "lucide-react";
 import SiteMenuPanel from "@/components/site/SiteMenuPanel";
 import { useViewer } from "@/components/ViewerProvider";
 import { PLATFORM_TITLE } from "@/lib/mockData";
 import { SiteHeaderMenu } from "@/lib/siteHeader";
+
+const ICON_BUTTON = "-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-stone-800 transition hover:bg-stone-100";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,13 +54,23 @@ export default function SiteHeader() {
           >
             <Menu size={24} strokeWidth={1.8} />
           </button>
-          <Link
-            href={account.href}
-            aria-label={account.label}
-            className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-stone-800 transition hover:bg-stone-100"
-          >
-            <UserRound size={23} strokeWidth={1.8} />
-          </Link>
+          {account.kind === "logout" ? (
+            <form
+              action={account.action}
+              method="post"
+              onSubmit={(e) => {
+                if (!window.confirm(account.confirm)) e.preventDefault();
+              }}
+            >
+              <button type="submit" aria-label={account.label} className={ICON_BUTTON}>
+                <LogOut size={22} strokeWidth={1.8} />
+              </button>
+            </form>
+          ) : (
+            <Link href={account.href} aria-label={account.label} className={ICON_BUTTON}>
+              <UserRound size={23} strokeWidth={1.8} />
+            </Link>
+          )}
         </div>
       </header>
       {/* 상단바의 흐림 효과 안에 두면 전체 화면으로 안 펼쳐져서 바깥에 둡니다. */}
