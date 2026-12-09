@@ -29,7 +29,7 @@ export default function SiteHeader() {
           <Link
             href={SiteHeaderMenu.HOME}
             aria-label={`${PLATFORM_TITLE} 메인으로`}
-            className={`${titleKo.className} mr-auto whitespace-nowrap text-[19px] leading-none text-night-900 sm:text-[22px]`}
+            className={`${titleKo.className} mr-auto whitespace-nowrap text-[17px] leading-none text-night-900 sm:text-[20px]`}
           >
             은혜의 밤,&nbsp;
             <span className={`${titleEn.className} text-[1.4em]`}>
@@ -39,7 +39,7 @@ export default function SiteHeader() {
 
           <Link
             href={SiteHeaderMenu.MEMBERSHIP.href}
-            className="whitespace-nowrap rounded-full bg-night-700 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-night-800 sm:px-4 sm:text-sm"
+            className="whitespace-nowrap rounded-full bg-night-500 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-night-600 sm:px-4 sm:text-sm"
           >
             {SiteHeaderMenu.MEMBERSHIP.label}
           </Link>
