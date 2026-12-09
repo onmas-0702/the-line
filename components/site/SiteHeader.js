@@ -1,17 +1,17 @@
 "use client";
 
 // 사이트 전체의 상단 주메뉴 — 화면을 내려도 항상 위에 붙어 있습니다.
-//   왼쪽: "은혜의 밤, The line" 글자 로고(누르면 메인)
+//   왼쪽: "은혜의 밤 더라인" 점선 로고 그림(누르면 메인)
 //   오른쪽: 멤버십 가입 · 메뉴(줄 3개 → 전체 화면 서브 메뉴, components/site/SiteMenuPanel.js) · 로그인/마이 페이지
 // 이동할 곳은 lib/siteHeader.js(SiteHeaderMenu)가 정합니다.
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, UserRound } from "lucide-react";
 import SiteMenuPanel from "@/components/site/SiteMenuPanel";
 import { useViewer } from "@/components/ViewerProvider";
-import { titleEn, titleKo } from "@/components/common/titleFonts";
 import { PLATFORM_TITLE } from "@/lib/mockData";
 import { SiteHeaderMenu } from "@/lib/siteHeader";
 
@@ -25,16 +25,16 @@ export default function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4 sm:h-16">
-          <Link
-            href={SiteHeaderMenu.HOME}
-            aria-label={`${PLATFORM_TITLE} 메인으로`}
-            className={`${titleKo.className} mr-auto whitespace-nowrap text-[17px] leading-none text-night-900 sm:text-[20px]`}
-          >
-            은혜의 밤,&nbsp;
-            <span className={`${titleEn.className} text-[1.4em]`}>
-              The line
-            </span>
+        <div className="mx-auto flex h-[68px] max-w-3xl items-center gap-2 px-4 sm:h-20">
+          <Link href={SiteHeaderMenu.HOME} aria-label={`${PLATFORM_TITLE} 메인으로`} className="mr-auto shrink-0">
+            <Image
+              src={SiteHeaderMenu.LOGO.src}
+              alt={PLATFORM_TITLE}
+              width={SiteHeaderMenu.LOGO.width}
+              height={SiteHeaderMenu.LOGO.height}
+              priority
+              className="h-11 w-auto sm:h-[52px]"
+            />
           </Link>
 
           <Link
