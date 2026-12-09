@@ -136,12 +136,12 @@ function ChannelHomeNav({ channel, pathname }) {
 
 const HINT_MS = 3500; // 콘텐츠 화면을 연 직후 말풍선을 잠깐 보여 주는 시간
 
-/** 콘텐츠 화면 아래 가운데의 "채널 홈" 버튼 — 집 모양 아이콘을 동그랗게 보여 주고(누르면 채널 페이지로),
+/** 콘텐츠 화면 아래 가운데의 "채널 홈" 버튼 — 집 모양 아이콘을 동그랗게 보여 주고(누르면 메인 페이지로),
  *  위에 무슨 버튼인지 알려 주는 말풍선을 띄웁니다. 말풍선은 화면을 연 직후 잠깐
  *  나타났다 사라지고(휴대폰), 넓은 화면에서는 마우스를 올리거나 키보드로 고르면 다시 보입니다. */
 function ChannelHomeButton({ channel }) {
   const [isHinting, setIsHinting] = useState(true);
-  const label = `${channel.name} 채널 홈`;
+  const label = "메인으로";
 
   useEffect(() => {
     const timer = setTimeout(() => setIsHinting(false), HINT_MS);
@@ -156,12 +156,12 @@ function ChannelHomeButton({ channel }) {
           isHinting ? "opacity-100" : "opacity-0"
         }`}
       >
-        채널 홈
+        메인으로
         {/* 말풍선 꼬리 */}
         <span className="absolute left-1/2 top-full -translate-x-1/2 border-x-[6px] border-t-[6px] border-x-transparent border-t-[#f3d9a8]/90" />
       </span>
       <Link
-        href={channel.path()}
+        href="/"
         aria-label={label}
         className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur-sm transition"
       >
