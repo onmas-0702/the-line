@@ -33,7 +33,7 @@ export default function SiteHeader() {
               width={SiteHeaderMenu.LOGO.width}
               height={SiteHeaderMenu.LOGO.height}
               priority
-              className="h-11 w-auto sm:h-[52px]"
+              className="h-10 w-auto sm:h-[47px]"
             />
           </Link>
 
