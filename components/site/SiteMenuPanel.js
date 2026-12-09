@@ -1,6 +1,6 @@
 "use client";
 
-// 줄 3개 버튼으로 여는 전체 화면 서브 메뉴 — 더 라인 남색(night-900) 85% 바탕(뒤 메인이 희미하게 비침).
+// 줄 3개 버튼으로 여는 전체 화면 서브 메뉴 — 더 라인 남색(night-900) 95% 바탕(뒤 메인이 희미하게 비침).
 //   맨 위: 멤버십 바로가기 · 닫기(X)
 //   그 아래: 제목 + 서브 메뉴 묶음들(lib/siteHeader.js의 SiteHeaderMenu.SECTIONS)
 // Esc 키나 X로 닫히고, 링크를 누르면 닫힌 뒤 그 화면으로 갑니다.
@@ -27,7 +27,7 @@ export default function SiteMenuPanel({ open, onClose }) {
   if (!open) return null;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="전체 메뉴" className="fixed inset-0 z-50 overflow-y-auto bg-night-900/85 text-white">
+    <div role="dialog" aria-modal="true" aria-label="전체 메뉴" className="fixed inset-0 z-50 overflow-y-auto bg-night-900/95 text-white">
       <div className="mx-auto max-w-3xl px-8 pb-16 pt-8">
         <div className="flex items-center gap-4">
           <Link
