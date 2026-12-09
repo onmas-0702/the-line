@@ -2,7 +2,7 @@
 
 // 사이트 전체의 상단 주메뉴 — 화면을 내려도 항상 위에 붙어 있습니다.
 //   왼쪽: "은혜의 밤, The line" 글자 로고(누르면 메인)
-//   오른쪽: 바로 후원하기 · 메뉴(줄 3개 → 전체 화면 서브 메뉴, components/site/SiteMenuPanel.js) · 로그인/마이 페이지
+//   오른쪽: 멤버십 가입 · 메뉴(줄 3개 → 전체 화면 서브 메뉴, components/site/SiteMenuPanel.js) · 로그인/마이 페이지
 // 이동할 곳은 lib/siteHeader.js(SiteHeaderMenu)가 정합니다.
 
 import Link from "next/link";
@@ -38,10 +38,10 @@ export default function SiteHeader() {
           </Link>
 
           <Link
-            href={SiteHeaderMenu.DONATE.href}
+            href={SiteHeaderMenu.MEMBERSHIP.href}
             className="whitespace-nowrap rounded-full bg-night-700 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-night-800 sm:px-4 sm:text-sm"
           >
-            {SiteHeaderMenu.DONATE.label}
+            {SiteHeaderMenu.MEMBERSHIP.label}
           </Link>
           <button
             type="button"

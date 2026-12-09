@@ -1,13 +1,13 @@
 "use client";
 
 // 줄 3개 버튼으로 여는 전체 화면 서브 메뉴 — 더 라인 남색(night-900) 바탕.
-//   맨 위: 후원 바로가기 · 닫기(X)
+//   맨 위: 멤버십 바로가기 · 닫기(X)
 //   그 아래: 제목 + 서브 메뉴 묶음들(lib/siteHeader.js의 SiteHeaderMenu.SECTIONS)
 // Esc 키나 X로 닫히고, 링크를 누르면 닫힌 뒤 그 화면으로 갑니다.
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { Heart, X } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { SiteHeaderMenu } from "@/lib/siteHeader";
 
 export default function SiteMenuPanel({ open, onClose }) {
@@ -31,12 +31,12 @@ export default function SiteMenuPanel({ open, onClose }) {
       <div className="mx-auto max-w-3xl px-8 pb-16 pt-8">
         <div className="flex items-center gap-4">
           <Link
-            href={SiteHeaderMenu.DONATE_SHORTCUT.href}
+            href={SiteHeaderMenu.MEMBERSHIP_SHORTCUT.href}
             onClick={onClose}
             className="relative flex flex-1 items-center justify-center rounded-full border border-white/80 py-3.5 text-[17px] font-bold transition hover:bg-white/10"
           >
-            <Heart size={22} strokeWidth={1.8} aria-hidden className="absolute left-5" />
-            {SiteHeaderMenu.DONATE_SHORTCUT.label}
+            <Sparkles size={22} strokeWidth={1.8} aria-hidden className="absolute left-5" />
+            {SiteHeaderMenu.MEMBERSHIP_SHORTCUT.label}
           </Link>
           <button type="button" onClick={onClose} aria-label="메뉴 닫기" className="flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-white/10">
             <X size={28} strokeWidth={1.8} />
