@@ -1,39 +1,27 @@
 "use client";
 
 // 더 라인 플랫폼의 대표 페이지(/) — 모바일 우선.
-//   1. 상단 중앙: 플랫폼 표기(로고 자리)
-//   2. 그 아래 오른쪽: 로그인 · 회원가입
-//   3. 중심부: 최신 / 많이 들은 콘텐츠 (옆으로 넘겨보기, 개수 조절) + 배너(스튜디오 "배너" 탭에서 올림)
-//   4. 이미지 갤러리(구독자는 원본·모바일 배경이미지 다운로드, 마이 갤러리 담기)
-//   5. 하단: 제작사 정보 · 환불정책 · 연락처
+//   1. 상단 주메뉴(항상 위에 붙음): 글자 로고 · 바로 후원하기 · 메뉴 · 로그인
+//   2. 안내 글 한 줄
+//   3. 오늘의 메시지 — 가장 최근에 올라온 메시지를 그 이미지로 크게, 누르면 바로 그 메시지로
+//   4. 하단: 회사 정보 · 약관 · 환불정책
+// (예전의 최신/많이 들은 목록·배너·갤러리 구역은 서브 메뉴 쪽으로 옮길 예정)
 
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import GallerySection from "@/components/gallery/GallerySection";
-import BannerCarousel from "@/components/landing/BannerCarousel";
-import FeedRow from "@/components/landing/FeedRow";
-import LandingHeader from "@/components/landing/LandingHeader";
+import { useEffect, useMemo, useState } from "react";
 import PlatformFooter from "@/components/landing/PlatformFooter";
-import MembershipNudge from "@/components/subscription/MembershipNudge";
+import TodayMessage from "@/components/landing/TodayMessage";
+import SiteHeader from "@/components/site/SiteHeader";
 import { AudioRepository } from "@/lib/audioStorage";
 import { Channel, ChannelRepository, ChannelSlug } from "@/lib/channel";
-import { ChannelThumbnails, FeedSections, ListeningHistory } from "@/lib/feed";
+import { ChannelThumbnails, FeedSections } from "@/lib/feed";
 import { PublishSchedule } from "@/lib/publishing";
 import { AudioMapper } from "@/lib/mappers";
 import { SiteSettingsRepository } from "@/lib/siteSettings";
 import { initialAudios } from "@/lib/mockData";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 
-const COUNT_STORAGE_KEY = "the-line:landing:count";
-
-function loadSavedCount() {
-  try {
-    const saved = Number(window.localStorage.getItem(COUNT_STORAGE_KEY));
-    return FeedSections.COUNT_OPTIONS.includes(saved) ? saved : FeedSections.DEFAULT_COUNT;
-  } catch (e) {
-    return FeedSections.DEFAULT_COUNT;
-  }
-}
+/** 메인 안내 글(추후 정식 문구로 교체). */
+const INTRO_TEXT = "하루의 끝자락에서 전하는 3분 은혜";
 
 /** 콘텐츠마다 "눌렀을 때 갈 주소"와 카드 표지 이미지를 붙입니다. 채널을 알 수 없으면
  *  (채널 구조 적용 전, 샘플 데이터) 지금 유일한 제작 채널인 기본 채널로 보냅니다. */
@@ -74,117 +62,28 @@ function usePlatformFeed() {
     };
   }, [repository]);
 
-  // 재생이 시작되면 화면의 청취수도 바로 1 올립니다(서버에는 recordPlay로 반영).
-  function bumpPlays(id) {
-    setAudios((prev) => prev.map((a) => (a.id === id ? { ...a, plays: (a.plays || 0) + 1 } : a)));
-  }
-
-  return { audios, isLoading, repository, bumpPlays };
-}
-
-function CountSelector({ value, onChange }) {
-  return (
-    <div className="flex items-center gap-1 rounded-full bg-stone-100 p-0.5 text-xs" role="group" aria-label="목록 개수">
-      {FeedSections.COUNT_OPTIONS.map((n) => (
-        <button
-          key={n}
-          type="button"
-          onClick={() => onChange(n)}
-          aria-pressed={value === n}
-          className={`rounded-full px-2.5 py-1 tabular-nums transition ${
-            value === n ? "bg-white font-semibold text-stone-900 shadow-sm" : "text-stone-500"
-          }`}
-        >
-          {n}개
-        </button>
-      ))}
-    </div>
-  );
+  return { audios, isLoading };
 }
 
 export default function LandingPage() {
-  const { audios, isLoading, repository, bumpPlays } = usePlatformFeed();
-  const [count, setCount] = useState(FeedSections.DEFAULT_COUNT);
-  const [playingId, setPlayingId] = useState(null);
-  const [history, setHistory] = useState(null);
-  const audioRef = useRef(null);
-
-  // localStorage는 브라우저에서만 읽을 수 있어서, 첫 화면을 그린 직후에 불러옵니다.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setCount(loadSavedCount());
-      setHistory(ListeningHistory.load());
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
-
-  function changeCount(n) {
-    setCount(n);
-    try {
-      window.localStorage.setItem(COUNT_STORAGE_KEY, String(n));
-    } catch (e) {
-      // 저장 불가 — 이번 방문 동안만 적용됩니다.
-    }
-  }
-
-  // 하나의 오디오 엘리먼트를 재사용합니다. 재생 중인 걸 다시 누르면 정지, 다른 걸
-  // 누르면 그걸로 바꿔서 처음부터 재생하고, 그때 청취수와 들은 기록을 남깁니다.
-  function togglePlay(item) {
-    const el = audioRef.current;
-    if (!item?.previewUrl || !el) return;
-    if (playingId === item.id) {
-      el.pause();
-      setPlayingId(null);
-      return;
-    }
-    el.pause();
-    el.src = item.previewUrl;
-    el.currentTime = 0;
-    el.play().catch(() => {});
-    setPlayingId(item.id);
-
-    bumpPlays(item.id);
-    repository.recordPlay(item.id).catch(() => {});
-    setHistory((history ?? ListeningHistory.load()).record(item));
-  }
-
-  const sections = new FeedSections(audios);
-  const rowProps = { playingId, onTogglePlay: togglePlay };
+  const { audios, isLoading } = usePlatformFeed();
+  const today = new FeedSections(audios).today();
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-3xl flex-1 flex-col bg-stone-50">
-      <LandingHeader />
-      <MembershipNudge />
+    <div className="flex min-h-full w-full flex-1 flex-col bg-white">
+      <SiteHeader />
 
-      <main className="mt-4 flex-1">
-        <div className="flex items-center justify-between px-4">
-          <p className="text-xs text-stone-400">{isLoading ? "콘텐츠를 불러오는 중…" : "옆으로 넘겨서 더 보기"}</p>
-          <CountSelector value={count} onChange={changeCount} />
-        </div>
+      <main className="mx-auto w-full max-w-3xl flex-1">
+        <section className="px-6 py-12 text-center sm:py-16">
+          <p className="text-[22px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[26px]">{INTRO_TEXT}</p>
+        </section>
 
-        <FeedRow
-          title="최신 콘텐츠"
-          items={sections.latest(count)}
-          emptyText="아직 등록된 나눔이 없습니다."
-          {...rowProps}
-        />
-        <FeedRow
-          title="많이 들은 콘텐츠"
-          items={sections.popular(count)}
-          ranked
-          emptyText="아직 청취 기록이 없습니다."
-          {...rowProps}
-        />
-        {/* 배너 — 스튜디오 "배너" 탭에서 올린 것(없으면 영역이 보이지 않음) */}
-        <BannerCarousel />
-
-        {/* 이미지 갤러리 — 구독자 이미지 다운로드 서비스(운영 채널 스튜디오 "갤러리" 탭에서 올림) */}
-        <GallerySection />
+        <TodayMessage item={today} isLoading={isLoading} />
       </main>
 
-      <PlatformFooter />
-
-      <audio ref={audioRef} onEnded={() => setPlayingId(null)} className="hidden" />
+      <div className="mx-auto w-full max-w-3xl">
+        <PlatformFooter />
+      </div>
     </div>
   );
 }
