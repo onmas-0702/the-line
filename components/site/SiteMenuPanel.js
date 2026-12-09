@@ -46,7 +46,12 @@ export default function SiteMenuPanel({ open, onClose }) {
         <nav aria-label="서브 메뉴" className="mt-14 space-y-14">
           {SiteHeaderMenu.SECTIONS.map((section) => (
             <section key={section.title}>
-              <h2 className="border-b border-white/80 pb-4 text-[22px] font-bold">{section.title}</h2>
+              <h2
+                className="border-b border-white/80 pb-4 text-[22px] font-bold"
+                style={section.titleSize ? { fontSize: section.titleSize } : undefined}
+              >
+                {section.title}
+              </h2>
               <ul className="mt-5 space-y-5 text-[17px] text-white/90">
                 {section.items.map((item) => (
                   <li key={item.label}>
