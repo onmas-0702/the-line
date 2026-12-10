@@ -43,9 +43,9 @@ export default function ContentPage() {
   const pathname = usePathname();
   const autoPlayed = useRef(false);
   useEffect(() => {
-    if (autoPlayed.current || !item?.previewUrl || !AutoPlayLink.isRequested(searchParams)) return;
+    if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
     autoPlayed.current = true;
-    player.toggle(item);
+    if (AutoPlayLink.isRequested(searchParams)) player.toggle(item); // 홈 화면 앱이면 ▶로 듣기
     router.replace(pathname, { scroll: false });
   }, [item, searchParams, player, router, pathname]);
 

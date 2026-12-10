@@ -6,10 +6,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useChannel } from "@/components/ChannelProvider";
 import { ListeningHistory } from "@/lib/feed";
+import { HomeScreenApp } from "@/lib/playback";
 
 export function useContentPlayer() {
   const { repos } = useChannel();
   const audioRef = useRef(null);
+  const playFrom = useRef(0); // 재생을 요청한 위치 — 여기서 앞으로 나아가야 "재생 중"
   const [current, setCurrent] = useState(null); // 실제로 불러와 재생한 콘텐츠
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -21,6 +23,7 @@ export function useContentPlayer() {
     el.pause();
     el.src = item.previewUrl;
     el.currentTime = 0;
+    playFrom.current = 0;
     el.play().catch(() => {});
     setCurrent(item);
     setElapsed(0);
@@ -56,20 +59,33 @@ export function useContentPlayer() {
     if (!el || !item?.previewUrl) return;
     const isSameLoaded = current?.id === item.id && el.src;
     if (!isSameLoaded) return start(item);
+    // 홈 화면 앱: 오전 10시 방식 그대로(재생기 상태 그대로 재생/일시정지).
+    if (HomeScreenApp.isActive()) {
+      if (el.paused) el.play().catch(() => {});
+      else el.pause();
+      return;
+    }
     if (isPlaying) return el.pause();
     // 화면이 ▶이면 언제나 재생. 아이폰 홈 화면 앱에서 저절로 시작한 재생이 소리 없이 걸려 있으면
     // (paused=false인데 진행 안 됨) 한 번 멈췄다가 이 누름으로 다시 시작합니다.
     if (!el.paused) el.pause();
+    playFrom.current = el.currentTime;
     el.play().catch(() => {});
   }
 
   const audioProps = {
     ref: audioRef,
-    // 소리가 실제로 나기 시작할 때만 재생 중(⏸)으로 표시합니다(재생 요청만 하고 막힌 경우는 ▶ 그대로).
-    onPlaying: () => setIsPlaying(true),
+    // 재생 위치가 실제로 앞으로 움직일 때만 재생 중(⏸)으로 표시합니다. 아이폰 홈 화면 앱은 자동 재생을
+    // 막아도 "재생 시작" 신호를 보내서, 신호만으로는 ⏸가 되었다가 멈춰 버립니다(그때는 ▶ 그대로).
+    // (홈 화면 앱은 오전 10시 방식대로 "재생 시작" 신호에 바로 ⏸)
+    onPlay: () => HomeScreenApp.isActive() && setIsPlaying(true),
     onPause: () => setIsPlaying(false),
     onEnded: () => setIsPlaying(false),
-    onTimeUpdate: (e) => setElapsed(e.currentTarget.currentTime),
+    onTimeUpdate: (e) => {
+      const el = e.currentTarget;
+      setElapsed(el.currentTime);
+      if (!el.paused && el.currentTime > playFrom.current + 0.05) setIsPlaying(true);
+    },
     onLoadedMetadata: (e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0),
     className: "hidden",
   };
