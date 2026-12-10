@@ -1,11 +1,11 @@
 // 메인 가운데의 "오늘의 메시지" — 가장 최근에 공개된 메시지를 그 이미지로 크게 보여 줍니다.
 //   · 카드를 누르면 그 메시지 화면으로
-//   · "지금 듣기"를 누르면 메시지 화면으로 가면서 바로 재생(AutoPlayLink, ?play=1)
+//   · "지금 듣기"를 누르면 그 순간 재생을 시작하고(SharedAudio) 메시지 화면이 이어받음(AutoPlayLink, ?play=1)
 // 매일 새 메시지가 올라오면 저절로 바뀝니다.
 
 import Link from "next/link";
 import { Play } from "lucide-react";
-import { AutoPlayLink } from "@/lib/playback";
+import { AutoPlayLink, SharedAudio } from "@/lib/playback";
 
 export default function TodayMessage({ item, isLoading }) {
   if (!item) {
@@ -32,6 +32,8 @@ export default function TodayMessage({ item, isLoading }) {
       {item.pastorName && <p className="pointer-events-none mt-1 text-sm text-white/70">{item.pastorName}</p>}
       <Link
         href={AutoPlayLink.href(item.href)}
+        // 아이폰은 누르는 순간 시작한 재생만 허락해서, 화면을 넘기기 전에 여기서 재생을 시작합니다.
+        onClick={() => SharedAudio.play(item)}
         className="relative mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-night-900 transition hover:bg-white"
       >
         <Play size={15} fill="currentColor" aria-hidden />
