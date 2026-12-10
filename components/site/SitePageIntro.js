@@ -1,0 +1,26 @@
+// 메인 페이지와 같은 모양의 머리글 — 가운데 굵은 문장(줄마다 한 덩어리) + 아래 작은 링크(선택).
+// 메인(components/landing/LandingPage.js)과 서브 메뉴 페이지들(app/(site))이 함께 씁니다.
+
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+export default function SitePageIntro({ eyebrow, lines, link }) {
+  return (
+    <section className="px-6 py-12 text-center sm:py-16">
+      {eyebrow && <p className="mb-3 text-sm font-semibold text-night-500">{eyebrow}</p>}
+      <h1 className="break-keep text-balance text-[21px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[28px]">
+        {lines.map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </h1>
+      {link && (
+        <Link href={link.href} className="mt-4 inline-flex items-center gap-0.5 text-sm text-stone-700 transition hover:text-stone-900">
+          {link.label}
+          <ChevronRight size={16} aria-hidden />
+        </Link>
+      )}
+    </section>
+  );
+}

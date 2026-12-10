@@ -7,11 +7,10 @@
 //   4. 하단: 회사 정보 · 약관 · 환불정책
 // (예전의 최신/많이 들은 목록·배너·갤러리 구역은 서브 메뉴 쪽으로 옮길 예정)
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight } from "lucide-react";
 import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
+import SitePageIntro from "@/components/site/SitePageIntro";
 import { AudioRepository } from "@/lib/audioStorage";
 import { Channel, ChannelRepository, ChannelSlug } from "@/lib/channel";
 import { ChannelThumbnails, FeedSections } from "@/lib/feed";
@@ -74,22 +73,7 @@ export default function LandingPage() {
   return (
     <div className="flex min-h-full w-full flex-1 flex-col bg-white">
       <main className="mx-auto w-full max-w-3xl flex-1">
-        <section className="px-6 py-12 text-center sm:py-16">
-          <p className="break-keep text-balance text-[21px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[28px]">
-            {INTRO_LINES.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </p>
-          <Link
-            href={MembershipOffer.PATH}
-            className="mt-4 inline-flex items-center gap-0.5 text-sm text-stone-700 transition hover:text-stone-900"
-          >
-            멤버십 참여하기
-            <ChevronRight size={16} aria-hidden />
-          </Link>
-        </section>
+        <SitePageIntro lines={INTRO_LINES} link={{ label: "멤버십 참여하기", href: MembershipOffer.PATH }} />
 
         <TodayMessage item={today} isLoading={isLoading} />
       </main>

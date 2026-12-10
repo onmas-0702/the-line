@@ -3,22 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Bookmark, Check, Images, Megaphone, MessageCircle, NotebookPen } from "lucide-react";
+import { Check } from "lucide-react";
 import { AccessPolicy, Viewer } from "@/lib/access";
 import { AuthPaths } from "@/lib/auth";
-import { FeatureFlags } from "@/lib/featureFlags";
 import { PLATFORM_TITLE } from "@/lib/mockData";
+import { MemberGuide } from "@/lib/memberGuide";
 import { MyPageMenu } from "@/lib/myPage";
 import { MembershipOffer, PaymentGateway, Plan, SubscriptionPaths, SubscriptionStatus, SubscriptionTerms } from "@/lib/subscription";
 
-const BENEFITS = [
-  { icon: Megaphone, text: "운영자 공지를 마이 페이지에서 바로 확인" },
-  { icon: Bookmark, text: "좋아요·담아두기한 메시지를 모아 보고 검색" },
-  { icon: NotebookPen, text: "메시지마다 나만의 감상일기 기록" },
-  { icon: Images, text: "이미지 갤러리 원본·모바일 배경이미지 다운로드, 마이 갤러리" },
-  { icon: MessageCircle, text: "카카오톡 오픈채팅 커뮤니티 참여", enabled: FeatureFlags.OPEN_CHAT },
-  { icon: BookOpen, text: "모든 메시지 듣기·댓글은 무료회원도 그대로" },
-].filter((benefit) => benefit.enabled !== false);
+const BENEFITS = MemberGuide.MEMBERSHIP_BENEFITS; // 회원 안내(/members)와 같은 목록
 
 export default function PricingView({ viewer: viewerData, plans: planData }) {
   const viewer = useMemo(() => Viewer.fromJSON(viewerData), [viewerData]);
