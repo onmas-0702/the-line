@@ -44,9 +44,9 @@ export default function ContentPage() {
   const pathname = usePathname();
   const autoPlayed = useRef(false);
   useEffect(() => {
-    if (autoPlayed.current || !item?.previewUrl || !AutoPlayLink.isRequested(searchParams)) return;
+    if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
     autoPlayed.current = true;
-    player.resume(item);
+    if (AutoPlayLink.isRequested(searchParams)) player.resume(item);
     router.replace(pathname, { scroll: false });
   }, [item, searchParams, player, router, pathname]);
 
