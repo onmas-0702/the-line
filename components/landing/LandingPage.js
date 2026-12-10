@@ -2,12 +2,14 @@
 
 // 더 라인 플랫폼의 대표 페이지(/) — 모바일 우선.
 //   1. 상단 주메뉴(app/layout.js의 SiteHeader — 모든 화면 공통)
-//   2. 안내 글 한 줄
+//   2. 안내 글 + 멤버십 참여하기
 //   3. 오늘의 메시지 — 가장 최근에 올라온 메시지를 그 이미지로 크게, 누르면 바로 그 메시지로
 //   4. 하단: 회사 정보 · 약관 · 환불정책
 // (예전의 최신/많이 들은 목록·배너·갤러리 구역은 서브 메뉴 쪽으로 옮길 예정)
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
 import { AudioRepository } from "@/lib/audioStorage";
@@ -17,10 +19,11 @@ import { PublishSchedule } from "@/lib/publishing";
 import { AudioMapper } from "@/lib/mappers";
 import { SiteSettingsRepository } from "@/lib/siteSettings";
 import { initialAudios } from "@/lib/mockData";
+import { MembershipOffer } from "@/lib/subscription";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 
-/** 메인 안내 글(추후 정식 문구로 교체). */
-const INTRO_TEXT = "하루의 끝자락에서 전하는 3분 은혜";
+/** 메인 안내 글 — 줄마다 한 덩어리(휴대폰에서 길면 그 안에서 한 번 더 줄바꿈). */
+const INTRO_LINES = ["The line은 하루의 끝에서", "3분의 은혜를 나누어 복음의 생명을 전합니다."];
 
 /** 콘텐츠마다 "눌렀을 때 갈 주소"와 카드 표지 이미지를 붙입니다. 채널을 알 수 없으면
  *  (채널 구조 적용 전, 샘플 데이터) 지금 유일한 제작 채널인 기본 채널로 보냅니다. */
@@ -72,7 +75,20 @@ export default function LandingPage() {
     <div className="flex min-h-full w-full flex-1 flex-col bg-white">
       <main className="mx-auto w-full max-w-3xl flex-1">
         <section className="px-6 py-12 text-center sm:py-16">
-          <p className="text-[22px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[26px]">{INTRO_TEXT}</p>
+          <p className="break-keep text-balance text-[21px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[28px]">
+            {INTRO_LINES.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </p>
+          <Link
+            href={MembershipOffer.PATH}
+            className="mt-4 inline-flex items-center gap-0.5 text-sm text-stone-700 transition hover:text-stone-900"
+          >
+            멤버십 참여하기
+            <ChevronRight size={16} aria-hidden />
+          </Link>
         </section>
 
         <TodayMessage item={today} isLoading={isLoading} />
