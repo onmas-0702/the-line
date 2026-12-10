@@ -6,18 +6,17 @@
 // 채널의 다른 콘텐츠가 담백한 목록으로 이어지고, 누르면 그 콘텐츠 화면으로 넘어갑니다.
 // 배경 이미지가 하나도 없으면 흰 배경 위의 기본 모습(호박색)으로 보여줍니다.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Pause, Play } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
 import ContentEngagement from "@/components/content/ContentEngagement";
 import PlaybackProgress from "@/components/content/PlaybackProgress";
-import PlaybackLogPanel from "@/components/content/PlaybackLogPanel";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
 import { TimeFormat } from "@/lib/audio";
 import { NextContent } from "@/lib/channelProfile";
-import { AutoPlayLink, IdleScreen, PlaybackLog, PlayingScreen } from "@/lib/playback";
+import { IdleScreen, PlayingScreen } from "@/lib/playback";
 import { useAppStore } from "@/lib/store";
 
 
@@ -37,25 +36,6 @@ export default function ContentPage() {
   const backgroundUrl = item ? artwork.thumbnailFor(item) : null;
   const isImmersive = Boolean(backgroundUrl);
   const { isPlaying, isLoaded, elapsed, duration, remaining } = player.stateOf(item);
-
-  // 메인의 "지금 듣기"로 들어오면(?play=1) 바로 재생합니다(아이폰·아이패드는 ▶를 눌러 듣기).
-  // 주소에서 표시는 지웁니다.
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const autoPlayed = useRef(false);
-  // 재생 진단 표시(?debug=1 또는 제목 5번 누르기) — 저장소는 화면이 열린 뒤에 읽습니다.
-  const [debugOn, setDebugOn] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setDebugOn(PlaybackLog.isOn(searchParams)), 0);
-    return () => clearTimeout(timer);
-  }, [searchParams]);
-  useEffect(() => {
-    if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
-    autoPlayed.current = true;
-    if (AutoPlayLink.isRequested(searchParams)) player.toggle(item);
-    router.replace(pathname, { scroll: false });
-  }, [item, searchParams, player, router, pathname]);
 
   // 재생하는 동안은 맨 위 주메뉴를 숨깁니다(멈추거나 화면을 떠나면 다시 보임).
   useEffect(() => {
@@ -99,16 +79,7 @@ export default function ContentPage() {
       )}
 
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-10 text-center">
-        <h1
-          data-idle-hide
-          onClick={() => {
-            const next = PlaybackLog.tap(debugOn);
-            if (next !== null) setDebugOn(next);
-          }}
-          className={`max-w-xs text-xl font-semibold leading-snug ${text}`}
-        >
-          {item.title}
-        </h1>
+        <h1 data-idle-hide className={`max-w-xs text-xl font-semibold leading-snug ${text}`}>{item.title}</h1>
         {(item.pastorName || item.scriptureReference) && (
           <p data-idle-hide className={`-mt-2 text-xs ${subText}`}>
             {[item.pastorName, item.scriptureReference].filter(Boolean).join(" · ")}
@@ -163,7 +134,6 @@ export default function ContentPage() {
       )}
 
       <audio {...player.audioProps} />
-      {debugOn && <PlaybackLogPanel />}
     </div>
   );
 }

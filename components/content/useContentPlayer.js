@@ -6,7 +6,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useChannel } from "@/components/ChannelProvider";
 import { ListeningHistory } from "@/lib/feed";
-import { PlaybackLog } from "@/lib/playback";
 
 export function useContentPlayer() {
   const { repos } = useChannel();
@@ -22,10 +21,7 @@ export function useContentPlayer() {
     el.pause();
     el.src = item.previewUrl;
     el.currentTime = 0;
-    PlaybackLog.add(`start ${PlaybackLog.describe(el)}`);
-    el.play()
-      .then(() => PlaybackLog.add("play 성공"))
-      .catch((e) => PlaybackLog.add(`play 실패 ${e?.name}: ${e?.message}`));
+    el.play().catch(() => {});
     setCurrent(item);
     setElapsed(0);
     setDuration(0);
@@ -57,11 +53,10 @@ export function useContentPlayer() {
   /** 같은 콘텐츠면 재생/일시정지, 다른 콘텐츠면 처음부터 재생. */
   function toggle(item) {
     const el = audioRef.current;
-    PlaybackLog.add(`▶ 누름 url=${item?.previewUrl ? "있음" : "없음"} ${PlaybackLog.describe(el)}`);
     if (!el || !item?.previewUrl) return;
     const isSameLoaded = current?.id === item.id && el.src;
     if (!isSameLoaded) return start(item);
-    if (el.paused) el.play().catch((e) => PlaybackLog.add(`play 실패 ${e?.name}: ${e?.message}`));
+    if (el.paused) el.play().catch(() => {});
     else el.pause();
   }
 
@@ -71,14 +66,8 @@ export function useContentPlayer() {
     onPause: () => setIsPlaying(false),
     onEnded: () => setIsPlaying(false),
     onTimeUpdate: (e) => setElapsed(e.currentTarget.currentTime),
-    onError: (e) => PlaybackLog.add(`error ${PlaybackLog.describe(e.currentTarget)}`),
-    onStalled: (e) => PlaybackLog.add(`stalled ${PlaybackLog.describe(e.currentTarget)}`),
-    onWaiting: (e) => PlaybackLog.add(`waiting ${PlaybackLog.describe(e.currentTarget)}`),
     onLoadedMetadata: (e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0),
-    // display:none이면 아이폰 홈 화면 앱이 일시정지 뒤 재생기를 쉬게 만들 수 있어, 자리는 남기고 보이지만 않게 둡니다.
-    className: "pointer-events-none fixed left-0 top-0 h-px w-px opacity-0",
-    playsInline: true,
-    preload: "metadata",
+    className: "hidden",
   };
 
   /** item이 지금 불러와진 콘텐츠일 때의 재생 상태. */
