@@ -37,16 +37,16 @@ export default function ContentPage() {
   const isImmersive = Boolean(backgroundUrl);
   const { isPlaying, isLoaded, elapsed, duration, remaining } = player.stateOf(item);
 
-  // 메인의 "지금 듣기"로 들어오면(?play=1) 메인에서 누르는 순간 시작한 재생을 이어받고(아이폰),
-  // 시작 전이면 여기서 재생을 시도합니다. 주소에서 표시는 지웁니다.
+  // 메인의 "지금 듣기"로 들어오면(?play=1) 메인에서 시작한 재생을 이어받거나 바로 재생합니다.
+  // 주소에서 표시는 지웁니다.
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const autoPlayed = useRef(false);
   useEffect(() => {
-    if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
+    if (autoPlayed.current || !item?.previewUrl || !AutoPlayLink.isRequested(searchParams)) return;
     autoPlayed.current = true;
-    if (AutoPlayLink.isRequested(searchParams)) player.resume(item);
+    player.autoPlay(item);
     router.replace(pathname, { scroll: false });
   }, [item, searchParams, player, router, pathname]);
 
@@ -146,6 +146,7 @@ export default function ContentPage() {
         </div>
       )}
 
+      <audio {...player.audioProps} />
     </div>
   );
 }
