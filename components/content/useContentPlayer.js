@@ -56,13 +56,17 @@ export function useContentPlayer() {
     if (!el || !item?.previewUrl) return;
     const isSameLoaded = current?.id === item.id && el.src;
     if (!isSameLoaded) return start(item);
-    if (el.paused) el.play().catch(() => {});
-    else el.pause();
+    if (isPlaying) return el.pause();
+    // 화면이 ▶이면 언제나 재생. 아이폰 홈 화면 앱에서 저절로 시작한 재생이 소리 없이 걸려 있으면
+    // (paused=false인데 진행 안 됨) 한 번 멈췄다가 이 누름으로 다시 시작합니다.
+    if (!el.paused) el.pause();
+    el.play().catch(() => {});
   }
 
   const audioProps = {
     ref: audioRef,
-    onPlay: () => setIsPlaying(true),
+    // 소리가 실제로 나기 시작할 때만 재생 중(⏸)으로 표시합니다(재생 요청만 하고 막힌 경우는 ▶ 그대로).
+    onPlaying: () => setIsPlaying(true),
     onPause: () => setIsPlaying(false),
     onEnded: () => setIsPlaying(false),
     onTimeUpdate: (e) => setElapsed(e.currentTarget.currentTime),
