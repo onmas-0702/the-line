@@ -3,59 +3,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Home, Mic } from "lucide-react";
-import BottomNav from "@/components/BottomNav";
+import { Home } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
 import { useAppStore } from "@/lib/store";
 
-// 채널 안의 메뉴 — 실제 주소는 채널마다 /{채널주소}/… 로 붙습니다. 스튜디오 메뉴는
-// 누구에게나 보이고, 들어가면 스튜디오 레이아웃이 로그인·운영자 여부를 확인합니다
-// (로그인 안 했으면 로그인 화면 → 로그인 뒤 스튜디오로 돌아옴).
-// 맨 위 주메뉴는 모든 화면 공통(app/layout.js의 SiteHeader)이라, 여기서는 아래쪽 메뉴만 둡니다.
-// 콘텐츠 화면(배경이미지가 깔리는 곳)은 아래 가운데 홈 버튼 하나, 그 외 화면은 흰색 아이콘 줄.
-const channelLinks = [
-  { sub: "", label: "홈", icon: Home },
-  { sub: "studio", label: "스튜디오", icon: Mic },
-];
+// 채널 화면의 아래쪽 메뉴 — 맨 위 주메뉴는 모든 화면 공통(app/layout.js의 SiteHeader)이고,
+// 여기서는 배경이미지가 깔린 콘텐츠 화면에만 아래 가운데 "메인으로"(집 모양) 버튼 하나를 둡니다.
 
 export default function NavBar() {
   const pathname = usePathname();
   const { channel } = useChannel();
-  const links = channelLinks.map((link) => ({ ...link, href: channel.path(link.sub) }));
-
+  // 아래쪽 메뉴는 배경이미지가 깔린 콘텐츠 화면의 "메인으로" 버튼 하나만 남깁니다
+  // (스튜디오·그 밖의 채널 화면은 맨 위 주메뉴만).
   const isImmersive = useIsImmersiveContent(pathname);
-  if (isImmersive) {
-    return <ImmersiveNav channel={channel} />;
-  }
-  // 채널 메인·스튜디오는 위 메뉴줄 없이, 메뉴는 아래 아이콘 줄로(메인은 대표이미지가 맨 위를 꽉 채움).
-  if (channel.isHomePath(pathname) || channel.isStudioPath(pathname)) {
-    return <ChannelHomeNav channel={channel} pathname={pathname} />;
-  }
-
-  return (
-    <>
-      <nav data-bottom-nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-stretch justify-around px-2 py-1.5">
-          {links.map((link) => {
-            const active = pathname === link.href;
-            const Icon = link.icon;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[11px] font-medium transition ${
-                  active ? "text-night-700" : "text-stone-500"
-                }`}
-              >
-                <Icon size={20} strokeWidth={active ? 2.4 : 2} />
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-    </>
-  );
+  return isImmersive ? <ImmersiveNav channel={channel} /> : null;
 }
 
 /** 지금 화면이 배경이미지가 깔린 콘텐츠 화면인지. */
@@ -81,11 +42,6 @@ function ImmersiveNav({ channel }) {
       </nav>
     </>
   );
-}
-
-/** 채널 메인·스튜디오 아래의 아이콘 줄(components/BottomNav.js). */
-function ChannelHomeNav({ channel, pathname }) {
-  return <BottomNav homeHref={channel.path()} studioHref={channel.studioPath()} pathname={pathname} />;
 }
 
 const HINT_MS = 3500; // 콘텐츠 화면을 연 직후 말풍선을 잠깐 보여 주는 시간

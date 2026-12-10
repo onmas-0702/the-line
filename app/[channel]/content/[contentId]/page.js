@@ -70,8 +70,8 @@ export default function ContentPage() {
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
         <p className="text-sm text-stone-400">{isHydrated ? "콘텐츠를 찾을 수 없습니다." : "콘텐츠를 불러오는 중…"}</p>
         {isHydrated && (
-          <Link href={channel.path()} className="text-sm font-medium text-night-700 hover:underline">
-            {channel.name} 채널로 가기
+          <Link href="/" className="text-sm font-medium text-night-700 hover:underline">
+            메인으로 가기
           </Link>
         )}
       </div>

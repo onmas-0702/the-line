@@ -37,7 +37,7 @@ export default async function ChannelLayout({ children, params }) {
             그때만 맨 아래 줄 밑에 자리를 비워 겹치지 않게 합니다. */}
         <div className="group/channel flex flex-1 flex-col">
           <NavBar />
-          <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 pb-24 sm:pb-6">{children}</main>
+          <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 group-has-[[data-bottom-nav]]/channel:pb-24">{children}</main>
           <footer className="hidden border-t border-stone-200 py-4 text-center text-xs text-stone-400 sm:block sm:group-has-[[data-bottom-nav]]/channel:pb-20">
             {ChannelDisplayName.footerText(channel.name, PLATFORM_NAME)}
           </footer>
