@@ -51,6 +51,8 @@ export function useContentPlayer() {
     const el = SharedAudio.element();
     if (!el || !item) return;
     if (!SharedAudio.isLoaded(item.id)) return start(item);
+    // 화면을 옮기는 사이 멈췄다면 한 번 더 재생을 시도합니다(이미 누르기로 재생을 허락받은 재생기라 됩니다).
+    if (el.paused && !el.ended) el.play().catch(() => {});
     setCurrent(item);
     setIsPlaying(!el.paused);
     setElapsed(el.currentTime);
