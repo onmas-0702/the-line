@@ -6,9 +6,9 @@
 // 채널의 다른 콘텐츠가 담백한 목록으로 이어지고, 누르면 그 콘텐츠 화면으로 넘어갑니다.
 // 배경 이미지가 하나도 없으면 흰 배경 위의 기본 모습(호박색)으로 보여줍니다.
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Pause, Play } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
 import ContentEngagement from "@/components/content/ContentEngagement";
@@ -16,7 +16,7 @@ import PlaybackProgress from "@/components/content/PlaybackProgress";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
 import { TimeFormat } from "@/lib/audio";
 import { NextContent } from "@/lib/channelProfile";
-import { AutoPlayLink, IdleScreen, PlayingScreen } from "@/lib/playback";
+import { IdleScreen, PlayingScreen } from "@/lib/playback";
 import { useAppStore } from "@/lib/store";
 
 
@@ -36,18 +36,6 @@ export default function ContentPage() {
   const backgroundUrl = item ? artwork.thumbnailFor(item) : null;
   const isImmersive = Boolean(backgroundUrl);
   const { isPlaying, isLoaded, elapsed, duration, remaining } = player.stateOf(item);
-
-  // 메인의 "지금 듣기"로 들어오면(?play=1) 화면이 열리자마자 한 번 재생하고, 주소에서 표시는 지웁니다.
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const autoPlayed = useRef(false);
-  useEffect(() => {
-    if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
-    autoPlayed.current = true;
-    if (AutoPlayLink.isRequested(searchParams)) player.toggle(item); // 홈 화면 앱이면 ▶로 듣기
-    router.replace(pathname, { scroll: false });
-  }, [item, searchParams, player, router, pathname]);
 
   // 재생하는 동안은 맨 위 주메뉴를 숨깁니다(멈추거나 화면을 떠나면 다시 보임).
   useEffect(() => {

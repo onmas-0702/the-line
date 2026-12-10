@@ -135,7 +135,7 @@ export default function RecordPage() {
           source: workbench.hasRecordedClip ? "recorded" : "uploaded",
         });
         const result = await repos.audios.upload({
-          wavBlob: render.mixBlob(),
+          mixFile: await render.mixFile(),
           voiceBlob: render.voiceBlob(),
           editSettings: render.settings,
           scriptFile,
