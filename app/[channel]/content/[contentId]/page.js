@@ -13,10 +13,11 @@ import { Pause, Play } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
 import ContentEngagement from "@/components/content/ContentEngagement";
 import PlaybackProgress from "@/components/content/PlaybackProgress";
+import PlaybackLogPanel from "@/components/content/PlaybackLogPanel";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
 import { TimeFormat } from "@/lib/audio";
 import { NextContent } from "@/lib/channelProfile";
-import { AutoPlayLink, IdleScreen, PlayingScreen } from "@/lib/playback";
+import { AutoPlayLink, IdleScreen, PlaybackLog, PlayingScreen } from "@/lib/playback";
 import { useAppStore } from "@/lib/store";
 
 
@@ -147,6 +148,7 @@ export default function ContentPage() {
       )}
 
       <audio {...player.audioProps} />
+      {PlaybackLog.isOn(searchParams) && <PlaybackLogPanel />}
     </div>
   );
 }
