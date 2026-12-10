@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { BrandIcon } from "@/components/common/BrandMark";
 import { SubscriptionPaths } from "@/lib/subscription";
-import { InstallPrompt } from "@/lib/webApp";
+import { InstallPrompt, WebAppBrand } from "@/lib/webApp";
 
 const STEP_ICONS = {
   share: Share,
