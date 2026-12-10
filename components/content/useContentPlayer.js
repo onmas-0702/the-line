@@ -75,7 +75,10 @@ export function useContentPlayer() {
     onStalled: (e) => PlaybackLog.add(`stalled ${PlaybackLog.describe(e.currentTarget)}`),
     onWaiting: (e) => PlaybackLog.add(`waiting ${PlaybackLog.describe(e.currentTarget)}`),
     onLoadedMetadata: (e) => setDuration(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0),
-    className: "hidden",
+    // display:none이면 아이폰 홈 화면 앱이 일시정지 뒤 재생기를 쉬게 만들 수 있어, 자리는 남기고 보이지만 않게 둡니다.
+    className: "pointer-events-none fixed left-0 top-0 h-px w-px opacity-0",
+    playsInline: true,
+    preload: "metadata",
   };
 
   /** item이 지금 불러와진 콘텐츠일 때의 재생 상태. */

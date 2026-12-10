@@ -6,7 +6,7 @@
 // 채널의 다른 콘텐츠가 담백한 목록으로 이어지고, 누르면 그 콘텐츠 화면으로 넘어갑니다.
 // 배경 이미지가 하나도 없으면 흰 배경 위의 기본 모습(호박색)으로 보여줍니다.
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Pause, Play } from "lucide-react";
@@ -44,6 +44,12 @@ export default function ContentPage() {
   const router = useRouter();
   const pathname = usePathname();
   const autoPlayed = useRef(false);
+  // 재생 진단 표시(?debug=1 또는 제목 5번 누르기) — 저장소는 화면이 열린 뒤에 읽습니다.
+  const [debugOn, setDebugOn] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebugOn(PlaybackLog.isOn(searchParams)), 0);
+    return () => clearTimeout(timer);
+  }, [searchParams]);
   useEffect(() => {
     if (autoPlayed.current || !item?.previewUrl || searchParams?.get(AutoPlayLink.PARAM) !== "1") return;
     autoPlayed.current = true;
@@ -93,7 +99,16 @@ export default function ContentPage() {
       )}
 
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-10 text-center">
-        <h1 data-idle-hide className={`max-w-xs text-xl font-semibold leading-snug ${text}`}>{item.title}</h1>
+        <h1
+          data-idle-hide
+          onClick={() => {
+            const next = PlaybackLog.tap(debugOn);
+            if (next !== null) setDebugOn(next);
+          }}
+          className={`max-w-xs text-xl font-semibold leading-snug ${text}`}
+        >
+          {item.title}
+        </h1>
         {(item.pastorName || item.scriptureReference) && (
           <p data-idle-hide className={`-mt-2 text-xs ${subText}`}>
             {[item.pastorName, item.scriptureReference].filter(Boolean).join(" · ")}
@@ -148,7 +163,7 @@ export default function ContentPage() {
       )}
 
       <audio {...player.audioProps} />
-      {PlaybackLog.isOn(searchParams) && <PlaybackLogPanel />}
+      {debugOn && <PlaybackLogPanel />}
     </div>
   );
 }
