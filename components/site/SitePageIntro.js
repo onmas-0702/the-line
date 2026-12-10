@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-export default function SitePageIntro({ eyebrow, lines, link }) {
+export default function SitePageIntro({ eyebrow, lines, link, children }) {
   return (
     <section className="px-6 py-12 text-center sm:py-16">
       {eyebrow && <p className="mb-3 text-sm font-semibold text-night-500">{eyebrow}</p>}
@@ -15,12 +15,18 @@ export default function SitePageIntro({ eyebrow, lines, link }) {
           </span>
         ))}
       </h1>
-      {link && (
-        <Link href={link.href} className="mt-4 inline-flex items-center gap-0.5 text-sm text-stone-700 transition hover:text-stone-900">
-          {link.label}
-          <ChevronRight size={16} aria-hidden />
-        </Link>
-      )}
+      {link && <IntroLink {...link} />}
+      {children && <div className="mt-4">{children}</div>}
     </section>
+  );
+}
+
+/** 머리글 아래 작은 링크("멤버십 참여하기 >"). */
+export function IntroLink({ href, label, className = "mt-4" }) {
+  return (
+    <Link href={href} className={`${className} inline-flex items-center gap-0.5 text-sm text-stone-700 transition hover:text-stone-900`}>
+      {label}
+      <ChevronRight size={16} aria-hidden />
+    </Link>
   );
 }

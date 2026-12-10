@@ -10,7 +10,8 @@
 import { useEffect, useMemo, useState } from "react";
 import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
-import SitePageIntro from "@/components/site/SitePageIntro";
+import SitePageIntro, { IntroLink } from "@/components/site/SitePageIntro";
+import MembershipCta from "@/components/subscription/MembershipCta";
 import { AudioRepository } from "@/lib/audioStorage";
 import { Channel, ChannelRepository, ChannelSlug } from "@/lib/channel";
 import { ChannelThumbnails, FeedSections } from "@/lib/feed";
@@ -73,7 +74,11 @@ export default function LandingPage() {
   return (
     <div className="flex min-h-full w-full flex-1 flex-col bg-white">
       <main className="mx-auto w-full max-w-3xl flex-1">
-        <SitePageIntro lines={INTRO_LINES} link={{ label: "멤버십 참여하기", href: MembershipOffer.PATH }} />
+        <SitePageIntro lines={INTRO_LINES}>
+          <MembershipCta>
+            <IntroLink label="멤버십 참여하기" href={MembershipOffer.PATH} className="" />
+          </MembershipCta>
+        </SitePageIntro>
 
         <TodayMessage item={today} isLoading={isLoading} />
       </main>
