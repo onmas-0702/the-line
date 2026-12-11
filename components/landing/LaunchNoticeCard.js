@@ -11,7 +11,7 @@ export default function LaunchNoticeCard() {
     >
       {/* 글자가 잘 보이도록 살짝 어둡게 */}
       <span aria-hidden className="absolute inset-0 -z-10 bg-black/35" />
-      <p className="text-center text-2xl font-semibold tracking-tight [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] sm:text-3xl">
+      <p className="text-center text-[22px] font-semibold tracking-tight [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] sm:text-[28px]">
         {LaunchNotice.MESSAGE}
       </p>
     </div>
