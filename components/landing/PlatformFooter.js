@@ -53,8 +53,8 @@ export default function PlatformFooter() {
       <div className="mt-3 space-y-1">
         <InfoLine label="상호" value={info.companyName} />
         <InfoLine label="대표자" value={info.representative} />
-        <InfoLine label="사업자등록번호" value={info.businessNumber} />
-        <InfoLine label="통신판매업 신고" value={info.mailOrderNumber} placeholder="신고 준비 중" />
+        <InfoLine label="사업자등록번호" value={info.businessNumber} placeholder="준비 중" />
+        <InfoLine label="통신판매업 신고" value={info.mailOrderNumber} placeholder="준비 중" />
         <InfoLine label="주소" value={info.address} />
         <InfoLine label="전화" value={info.phone} href={info.phone ? `tel:${info.phone}` : undefined} />
         <InfoLine label="이메일" value={info.email} href={info.email ? `mailto:${info.email}` : undefined} />
