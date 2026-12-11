@@ -12,6 +12,8 @@ import { InstallGuideLink } from "@/components/InstallBanner";
 import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
 import SitePageIntro, { IntroLink } from "@/components/site/SitePageIntro";
+import LaunchNoticeCard from "@/components/landing/LaunchNoticeCard";
+import { LaunchNotice } from "@/lib/launchNotice";
 import { AudioRepository } from "@/lib/audioStorage";
 import { Channel, ChannelRepository, ChannelSlug } from "@/lib/channel";
 import { ChannelThumbnails, FeedSections } from "@/lib/feed";
@@ -78,7 +80,7 @@ export default function LandingPage() {
           <IntroLink label="멤버십 참여하기" href={MembershipOffer.PATH} className="" />
         </SitePageIntro>
 
-        <TodayMessage item={today} isLoading={isLoading} />
+        {LaunchNotice.isActive() ? <LaunchNoticeCard /> : <TodayMessage item={today} isLoading={isLoading} />}
         {/* 홈 화면에 추가 안내 — 휴대폰에서 아직 추가하지 않았을 때만 보입니다(누르면 브라우저별 단계 안내 창). */}
         <div className="mt-6 flex justify-center px-4">
           <InstallGuideLink className="rounded-full border border-night-200 bg-white px-4 py-2 text-sm font-medium text-night-800 shadow-sm transition hover:bg-night-50" />
