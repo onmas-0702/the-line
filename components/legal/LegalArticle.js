@@ -1,5 +1,5 @@
 // 이용약관(환불정책 포함)·개인정보처리방침 화면 — 문서 내용(lib/legalDocuments.js의 LegalDocument)을 그대로 그립니다.
-// 맨 위 이전 버튼, 아래 메뉴(홈)는 PlatformChrome이 그립니다(마이 페이지와 같은 구조).
+// 맨 위 이전 버튼만 있고 아래 메뉴는 없습니다(맨 위 주메뉴는 모든 화면 공통).
 
 import BackButton from "@/components/common/BackButton";
 
