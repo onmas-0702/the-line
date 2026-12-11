@@ -36,7 +36,7 @@ export default function MembershipNudge() {
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-stone-900">가입을 환영해요. 멤버십으로 더 가까이 함께해요</p>
         <p className="mt-0.5 text-xs leading-relaxed text-stone-600">
-          이미지 갤러리 원본·모바일 배경이미지 받기, 담아두기·감상일기, 운영자 공지를 함께 누릴 수 있어요.
+          담아두기·감상일기, 운영자 공지를 함께 누릴 수 있어요.
         </p>
         <Link
           href={MembershipOffer.PATH}
