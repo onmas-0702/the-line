@@ -3,15 +3,12 @@ import { Check } from "lucide-react";
 import SitePageIntro from "@/components/site/SitePageIntro";
 import MembershipCta from "@/components/subscription/MembershipCta";
 import { MemberGuide } from "@/lib/memberGuide";
-import { PlanRepository } from "@/lib/subscription";
 
 export const metadata = { title: MemberGuide.TITLE };
 
-// 회원 안내(서브 메뉴 "참여 > 회원") — 무료회원 · 멤버십 회원 · 후원회원(준비 중).
-// 가격은 요금제 화면과 같은 DB(plans)에서 읽습니다.
-export default async function MembersPage() {
-  const { plans } = await new PlanRepository().listMembership();
-  const types = MemberGuide.types(plans);
+// 회원 안내(서브 메뉴 "참여 > 회원 안내") — 후원회원 · 멤버십 회원 · 구독회원. 문구는 lib/memberGuide.js.
+export default function MembersPage() {
+  const types = MemberGuide.types();
 
   return (
     <>
