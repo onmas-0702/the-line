@@ -36,7 +36,7 @@ export default function AboutPage() {
 
       {/* 세 가지 선 */}
       <section>
-        <SectionLabel tag="THREE LINES" title="The line은" />
+        <SectionLabel tag="THREE LINES" title="THE LINE은" />
         <ul className="divide-y divide-stone-200 border-y border-stone-200">
           {AboutTheLine.LINES.map(({ from, to }, index) => (
             <li key={`${from}-${to}`} className="flex items-center gap-4 py-5">
