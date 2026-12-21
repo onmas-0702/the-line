@@ -13,6 +13,7 @@ import { useViewer } from "@/components/ViewerProvider";
 import { AccessPolicy, FeatureGate } from "@/lib/access";
 import { AudioMarkKind, AudioMarks, CommentDraft, CommentText, JournalDraft } from "@/lib/engagement";
 import { BlockList, ReportDraft, ReportReason } from "@/lib/moderation";
+import { ShareTarget } from "@/lib/contentSharing";
 import { ContentShare } from "@/lib/playback";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 
@@ -152,7 +153,7 @@ function ActionIcons({ item, tone, panel, commentCount, onToggle }) {
   }
 
   async function share() {
-    const outcome = await ContentShare.share({ title: item.title, url: window.location.href });
+    const outcome = await ContentShare.share({ title: item.title, url: ShareTarget.freshUrl(window.location.href) });
     const note = outcome === "copied" ? "주소를 복사했어요." : outcome === "failed" ? "공유하지 못했어요." : "";
     setShareNote(note);
     if (note) setTimeout(() => setShareNote(""), 2500);

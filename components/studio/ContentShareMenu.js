@@ -30,14 +30,14 @@ export default function ContentShareMenu({ target, onNotice }) {
 
   async function sendKakao() {
     setIsOpen(false);
-    const outcome = await KakaoShare.send(target);
+    const outcome = await KakaoShare.send(target.fresh());
     if (outcome === "copied") onNotice(MESSAGES.kakaoCopied);
     if (outcome === "failed") onNotice(MESSAGES.failed);
   }
 
   async function copyLink() {
     setIsOpen(false);
-    const outcome = await LinkCopy.copy(target.url);
+    const outcome = await LinkCopy.copy(target.fresh().url);
     onNotice(outcome === "copied" ? MESSAGES.copied : MESSAGES.failed);
   }
 
