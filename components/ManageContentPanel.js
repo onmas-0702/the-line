@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { AlertCircle, CalendarClock, ChevronDown, Globe, Loader2, Lock, Pencil, Trash2, X } from "lucide-react";
 import ContentCoverPicker from "@/components/ContentCoverPicker";
 import ContentThumbnail from "@/components/ContentThumbnail";
+import ContentShareMenu from "@/components/studio/ContentShareMenu";
+import { ShareTarget } from "@/lib/contentSharing";
 import { useChannel } from "@/components/ChannelProvider";
 import AudioWorkbench from "@/components/studio/AudioWorkbench";
 import { useAudioWorkbench } from "@/components/studio/useAudioWorkbench";
@@ -379,7 +381,7 @@ function VisibilityEditor({ item, onCancel, onSaved }) {
 
 export default function ManageContentPanel() {
   const { audios, artwork, removeAudioLocal, updateAudioLocal } = useAppStore();
-  const { repos } = useChannel();
+  const { channel, repos } = useChannel();
   const [editingId, setEditingId] = useState(null);
   const [visibilityId, setVisibilityId] = useState(null); // 공개 상태만 바꾸는 칸이 열린 콘텐츠
   const [deletingId, setDeletingId] = useState(null);
@@ -465,6 +467,17 @@ export default function ManageContentPanel() {
                 />
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
+                <ContentShareMenu
+                  target={
+                    new ShareTarget({
+                      title: item.title,
+                      url: ShareTarget.absolute(channel.contentPath(item.id)),
+                      imageUrl: artwork.thumbnailFor(item) || "",
+                      description: [item.pastorName, item.church].filter(Boolean).join(" · "),
+                    })
+                  }
+                  onNotice={setNotice}
+                />
                 <button
                   type="button"
                   onClick={() => {
