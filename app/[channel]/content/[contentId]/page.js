@@ -14,6 +14,7 @@ import { useChannel } from "@/components/ChannelProvider";
 import ContentEngagement from "@/components/content/ContentEngagement";
 import PlaybackProgress from "@/components/content/PlaybackProgress";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
+import { useLinkedContent } from "@/components/content/useLinkedContent";
 import { TimeFormat } from "@/lib/audio";
 import { NextContent } from "@/lib/channelProfile";
 import { AutoPlayLink, IdleScreen, PlayingScreen } from "@/lib/playback";
@@ -26,7 +27,10 @@ export default function ContentPage() {
   const { channel } = useChannel();
   const player = useContentPlayer();
 
-  const item = audios.find((a) => a.id === contentId) || null;
+  // 목록(공개된 것)에서 먼저 찾고, 없으면 링크로 한 번 더(비공개 — 링크를 아는 사람은 들을 수 있음).
+  const listed = audios.find((a) => a.id === contentId) || null;
+  const linked = useLinkedContent(contentId, { found: Boolean(listed), ready: isHydrated });
+  const item = listed || linked.item;
   // 아래에는 다음 콘텐츠 하나만 보여줍니다(NextContent).
   const others = useMemo(() => {
     const next = new NextContent().after(audios, contentId);
@@ -68,8 +72,8 @@ export default function ContentPage() {
   if (!item) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
-        <p className="text-sm text-stone-400">{isHydrated ? "콘텐츠를 찾을 수 없습니다." : "콘텐츠를 불러오는 중…"}</p>
-        {isHydrated && (
+        <p className="text-sm text-stone-400">{isHydrated && !linked.isLoading ? "콘텐츠를 찾을 수 없습니다." : "콘텐츠를 불러오는 중…"}</p>
+        {isHydrated && !linked.isLoading && (
           <Link href="/" className="text-sm font-medium text-night-700 hover:underline">
             메인으로 가기
           </Link>
