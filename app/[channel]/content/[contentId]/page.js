@@ -12,6 +12,7 @@ import { useParams, usePathname, useRouter, useSearchParams } from "next/navigat
 import { Pause, Play } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
 import ContentEngagement from "@/components/content/ContentEngagement";
+import ContentHomeButton from "@/components/content/ContentHomeButton";
 import PlaybackProgress from "@/components/content/PlaybackProgress";
 import { useContentPlayer } from "@/components/content/useContentPlayer";
 import { useLinkedContent } from "@/components/content/useLinkedContent";
@@ -87,6 +88,7 @@ export default function ContentPage() {
 
   return (
     <div className="flex min-h-[calc(75vh-3.5rem)] flex-col">
+      {isImmersive && <ContentHomeButton />}
       {isImmersive && (
         <div aria-hidden className="fixed inset-0 -z-10 bg-stone-800">
           <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${backgroundUrl})` }} />
