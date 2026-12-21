@@ -1,6 +1,6 @@
 "use client";
 
-// 콘텐츠 배경이미지 고르기 — 새 이미지 올리기 / 라이브러리에서 고르기 / 채널 기본 이미지로.
+// 콘텐츠 배경이미지 고르기 — 새 이미지 올리기 / 라이브러리·갤러리에서 고르기 / 채널 기본 이미지로.
 // 고른 결과는 ContentCoverChoice(불변)로 onChange에 넘기고, 실제 저장(라이브러리 보관)은
 // 저장 버튼을 누를 때 ContentCoverChoice.commit()이 합니다.
 
@@ -17,11 +17,11 @@ import { useAppStore } from "@/lib/store";
 
 const SPEC = ImageSpec.CONTENT_COVER;
 
-function LibrarySheet({ onPick, onClose }) {
+function LibrarySheet({ onPick, onPickGallery, onClose }) {
   const { channel, repos } = useChannel();
   const viewer = useViewer();
   const [tab, setTab] = useState("mine");
-  const [state, setState] = useState({ status: "loading", mine: [], shared: [], importedIds: new Set() });
+  const [state, setState] = useState({ status: "loading", mine: [], shared: [], gallery: [], importedIds: new Set() });
   const [busyId, setBusyId] = useState(null);
 
   // 열릴 때 내 라이브러리와 공용 라이브러리를 한 번 불러옵니다.
@@ -30,10 +30,12 @@ function LibrarySheet({ onPick, onClose }) {
     Promise.all([
       repos.library.listForChannel({ kind: AssetKind.BACKGROUND_IMAGE }),
       repos.library.listShared({ kind: AssetKind.BACKGROUND_IMAGE }),
-    ]).then(([mine, shared]) => {
+      repos.gallery.list(),
+    ]).then(([mine, shared, gallery]) => {
       if (cancelled) return;
-      if (!mine.ok && !shared.ok) {
-        setState({ status: "unavailable", mine: [], shared: [], importedIds: new Set() });
+      const galleryImages = (gallery.images || []).filter((image) => image.displayUrl);
+      if (!mine.ok && !shared.ok && !gallery.ok) {
+        setState({ status: "unavailable", mine: [], shared: [], gallery: [], importedIds: new Set() });
         return;
       }
       const owned = mine.owned || [];
@@ -43,6 +45,7 @@ function LibrarySheet({ onPick, onClose }) {
         mine: [...owned, ...imported].filter((a) => a.displayUrl && a.status === "active"),
         // 운영 채널은 자기 자산이 곧 공용 자산이라 "공용" 탭에서 자기 것을 빼고 보여줍니다.
         shared: (shared.assets || []).filter((a) => a.displayUrl && a.ownerChannelId !== channel.id),
+        gallery: galleryImages,
         importedIds: new Set(imported.map((a) => a.id)),
       });
     });
@@ -61,7 +64,14 @@ function LibrarySheet({ onPick, onClose }) {
     onPick(asset);
   }
 
-  const list = tab === "mine" ? state.mine : state.shared;
+  /** 갤러리 이미지를 받아 새 배경이미지로(받는 동안 그 칸에 "불러오는 중"). */
+  async function pickGallery(image) {
+    setBusyId(image.id);
+    await onPickGallery(image);
+    setBusyId(null);
+  }
+
+  const list = tab === "mine" ? state.mine : tab === "shared" ? state.shared : state.gallery;
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 sm:items-center" role="dialog" aria-modal>
@@ -76,6 +86,7 @@ function LibrarySheet({ onPick, onClose }) {
           {[
             ["mine", "내 라이브러리"],
             ["shared", "공용 라이브러리"],
+            ["gallery", "갤러리"],
           ].map(([value, label]) => (
             <button
               key={value}
@@ -99,10 +110,33 @@ function LibrarySheet({ onPick, onClose }) {
           )}
           {state.status === "ready" && list.length === 0 && (
             <p className="py-10 text-center text-xs text-stone-400">
-              {tab === "mine" ? "아직 보관된 배경이미지가 없어요. 새 이미지를 올리면 여기에 모여요." : "아직 공용 배경이미지가 없어요."}
+              {tab === "mine"
+                ? "아직 보관된 배경이미지가 없어요. 새 이미지를 올리면 여기에 모여요."
+                : tab === "shared"
+                  ? "아직 공용 배경이미지가 없어요."
+                  : "아직 갤러리에 이미지가 없어요. 스튜디오 \"갤러리\" 탭에서 올릴 수 있어요."}
             </p>
           )}
-          {state.status === "ready" && list.length > 0 && (
+          {state.status === "ready" && tab === "gallery" && list.length > 0 && (
+            <div className="grid grid-cols-3 gap-2">
+              {list.map((image) => (
+                <button
+                  key={image.id}
+                  type="button"
+                  onClick={() => pickGallery(image)}
+                  disabled={busyId !== null}
+                  className="relative aspect-square overflow-hidden rounded-xl bg-stone-100 bg-cover bg-center disabled:opacity-50"
+                  style={{ backgroundImage: `url(${image.thumbUrl || image.displayUrl})` }}
+                  title={image.title}
+                >
+                  {busyId === image.id && (
+                    <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/55 py-0.5 text-[10px] text-white">불러오는 중…</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+          {state.status === "ready" && tab !== "gallery" && list.length > 0 && (
             <div className="grid grid-cols-3 gap-2">
               {list.map((asset) => {
                 const canUse = tab === "mine" || AccessPolicy.canImportAsset(viewer, channel, asset);
@@ -237,6 +271,16 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
           onPick={(asset) => {
             onChange(ContentCoverChoice.fromAsset(asset));
             setIsLibraryOpen(false);
+          }}
+          onPickGallery={async (image) => {
+            setError("");
+            try {
+              onChange(await ContentCoverChoice.fromGalleryImage(image));
+              setIsLibraryOpen(false);
+            } catch (err) {
+              setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+              setIsLibraryOpen(false);
+            }
           }}
           onClose={() => setIsLibraryOpen(false)}
         />
