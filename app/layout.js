@@ -4,7 +4,9 @@ import TouchFeedbackEnabler from "@/components/common/TouchFeedback";
 import InstallBanner from "@/components/InstallBanner";
 import SiteHeader from "@/components/site/SiteHeader";
 import SharedAudioElement from "@/components/common/SharedAudioElement";
+import AppBadgeReset from "@/components/notifications/AppBadgeReset";
 import DispatchTick from "@/components/notifications/DispatchTick";
+import PushPrompt from "@/components/notifications/PushPrompt";
 import ViewerProvider from "@/components/ViewerProvider";
 import { FontScaleGuard } from "@/lib/fontScale";
 import { PLATFORM_NAME } from "@/lib/mockData";
@@ -49,12 +51,14 @@ export default async function RootLayout({ children }) {
         <ViewerProvider viewer={viewer.toJSON()}>
           <SiteHeader />
           {children}
+          <PushPrompt />
         </ViewerProvider>
         <NavigationTracker />
         <TouchFeedbackEnabler />
         <SharedAudioElement />
         <InstallBanner />
         <DispatchTick />
+        <AppBadgeReset />
       </body>
     </html>
   );

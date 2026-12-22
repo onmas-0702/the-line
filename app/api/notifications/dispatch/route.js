@@ -6,6 +6,7 @@
 import { PublicationNotifier, PushConfig } from "@/lib/publicationNotifier";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 async function run() {
   const config = new PushConfig();

@@ -3,7 +3,7 @@
 // 공개 상태 고르기 — 동그란 선택 세 줄: [바로 공개] / [비공개] / [예약 공개].
 // 예약 공개를 고르면 그 아래에 날짜 칸 · 시각 칸(15분 간격 목록) · "한국 시간" 표시가 펼쳐집니다.
 // 값은 PublishSchedule(불변). 날짜·시각 계산은 lib/publishing.js가 한국 시간 기준으로 합니다.
-// 예약 시각이 되면 콘텐츠가 자동으로 공개되고, 알림을 켠 구독자에게 알림이 갑니다.
+// 예약 시각이 되면 콘텐츠가 자동으로 공개되고, 알림을 켠 회원에게 알림이 갑니다.
 
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, ChevronDown, Clock, Globe } from "lucide-react";
@@ -14,7 +14,7 @@ export default function PublishTimePicker({
   onChange,
   disabled = false,
   nowLabel = "바로 공개",
-  nowHint = "올리는 즉시 공개되고, 알림을 켠 구독자에게 알림이 가요.",
+  nowHint = "올리는 즉시 공개되고, 알림을 켠 회원에게 알림이 가요.",
 }) {
   const problem = value.problem();
 
@@ -58,7 +58,7 @@ export default function PublishTimePicker({
               <p className="text-xs text-red-600">{problem}</p>
             ) : (
               <p className="text-xs text-night-700">
-                <b className="font-semibold">{value.label}</b>에 공개되고, 알림을 켠 구독자에게 알림이 가요.
+                <b className="font-semibold">{value.label}</b>에 공개되고, 알림을 켠 회원에게 알림이 가요.
               </p>
             )}
           </div>

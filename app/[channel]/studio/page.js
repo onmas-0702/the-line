@@ -59,7 +59,7 @@ export default function RecordPage() {
   const scriptFile = script.fileToSave;
   // 콘텐츠 배경이미지 — 고르지 않으면 채널 기본 배경 이미지를 씁니다(로고는 쓰지 않음).
   const [coverChoice, setCoverChoice] = useState(() => ContentCoverChoice.none());
-  // 공개 시점 — 바로 공개 / 예약 공개(그 시각에 공개 + 구독자 알림)
+  // 공개 시점 — 바로 공개 / 예약 공개(그 시각에 공개 + 회원 알림)
   const [publish, setPublish] = useState(() => PublishSchedule.now());
 
   const [savedMessage, setSavedMessage] = useState(""); // 저장 완료 안내(바로 공개 / 예약)
@@ -160,7 +160,7 @@ export default function RecordPage() {
 
       setSavedMessage(
         publish.isScheduled && isSupabaseConfigured
-          ? `예약했어요. ${publish.label}에 공개되고, 알림을 켠 구독자에게 알림이 가요. (콘텐츠 관리에서 바꿀 수 있어요)`
+          ? `예약했어요. ${publish.label}에 공개되고, 알림을 켠 회원에게 알림이 가요. (콘텐츠 관리에서 바꿀 수 있어요)`
           : publish.isPrivate
             ? "비공개로 저장했어요. 운영자에게만 보이고, 콘텐츠 관리에서 언제든 공개할 수 있어요."
             : "저장되었습니다. 홈 화면에서 바로 확인할 수 있어요."

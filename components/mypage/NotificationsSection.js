@@ -3,10 +3,11 @@
 // 마이 페이지 → 알림 — (1) 휴대폰 알림 켜기/끄기, (2) 최근 공개된 메시지 목록("새" 표시).
 // 이 화면을 열면 지금까지의 알림을 읽은 것으로 표시합니다(상단 종 모양 배지가 사라짐).
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { BellRing, BellOff, Loader2 } from "lucide-react";
 import { LoadState, useLoaded, useMyPageRepos } from "@/components/mypage/useMyPageData";
+import { usePushNotifications } from "@/components/notifications/usePushNotifications";
 import { useViewer } from "@/components/ViewerProvider";
 import { WebPushDevice } from "@/lib/notifications";
 import { PublishSchedule } from "@/lib/publishing";
@@ -20,60 +21,7 @@ const STATE_MESSAGES = {
 };
 
 function PushCard() {
-  const viewer = useViewer();
-  const repos = useMyPageRepos();
-  const [state, setState] = useState(null);
-  const [isBusy, setIsBusy] = useState(false);
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-    WebPushDevice.status()
-      .then((s) => !cancelled && setState(s.state))
-      .catch(() => !cancelled && setState(WebPushDevice.State.UNSUPPORTED));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  async function turnOn() {
-    setIsBusy(true);
-    setMessage("");
-    try {
-      const result = await WebPushDevice.enable();
-      if (!result.ok) {
-        setMessage(result.reason);
-        setState((await WebPushDevice.status()).state);
-        return;
-      }
-      const saved = await repos.pushSubscriptions.save(viewer.userId, result.subscription, navigator.userAgent);
-      if (!saved.ok) {
-        await WebPushDevice.disable();
-        setMessage(`알림을 켜지 못했어요: ${saved.reason}`);
-        return;
-      }
-      setState(WebPushDevice.State.ON);
-      setMessage("이 기기에서 새 메시지 알림을 받아요.");
-    } catch (e) {
-      setMessage(`알림을 켜지 못했어요: ${e?.message || "알 수 없는 오류"}`);
-    } finally {
-      setIsBusy(false);
-    }
-  }
-
-  async function turnOff() {
-    setIsBusy(true);
-    setMessage("");
-    try {
-      const { endpoint } = await WebPushDevice.disable();
-      if (endpoint) await repos.pushSubscriptions.remove(endpoint);
-      setState(WebPushDevice.State.OFF);
-      setMessage("이 기기의 알림을 껐어요.");
-    } finally {
-      setIsBusy(false);
-    }
-  }
-
+  const { state, isBusy, message, turnOn, turnOff } = usePushNotifications();
   const isOn = state === WebPushDevice.State.ON;
   const canToggle = state === WebPushDevice.State.ON || state === WebPushDevice.State.OFF;
 

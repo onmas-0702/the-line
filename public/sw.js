@@ -4,6 +4,21 @@
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
+// 홈 화면 아이콘의 새 글 숫자 — 알림이 올 때마다 하나씩 올리고, 더 라인을 열면 지웁니다(lib/appBadge.js).
+const BADGE_STORE = "the-line-badge";
+const BADGE_KEY = "/__badge-count";
+
+async function raiseBadge() {
+  if (!self.navigator.setAppBadge) return;
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  if (windows.some((client) => client.visibilityState === "visible")) return; // 지금 보고 있으면 올리지 않음
+  const store = await caches.open(BADGE_STORE);
+  const saved = await store.match(BADGE_KEY);
+  const count = (saved ? Number(await saved.text()) || 0 : 0) + 1;
+  await store.put(BADGE_KEY, new Response(String(count)));
+  await self.navigator.setAppBadge(count);
+}
+
 self.addEventListener("push", (event) => {
   let data = {};
   try {
@@ -13,13 +28,16 @@ self.addEventListener("push", (event) => {
   }
   const title = data.title || "은혜의 밤 더 라인";
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body: data.body || "새 메시지가 올라왔어요.",
-      icon: "/icon",
-      badge: "/icon",
-      tag: data.tag,
-      data: { url: data.url || "/" },
-    })
+    Promise.all([
+      self.registration.showNotification(title, {
+        body: data.body || "새 메시지가 올라왔어요.",
+        icon: "/icons/icon-192.png",
+        badge: "/icons/badge-96.png", // 안드로이드 상태 표시줄의 작은 흰 그림
+        tag: data.tag,
+        data: { url: data.url || "/" },
+      }),
+      raiseBadge().catch(() => {}), // 숫자를 못 올려도 알림은 그대로 보여줌
+    ])
   );
 });
 

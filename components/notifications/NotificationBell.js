@@ -1,6 +1,6 @@
 "use client";
 
-// 상단 종 모양 — 구독자에게 새로 공개된 메시지 개수를 보여주고, 누르면 마이 페이지 → 알림으로.
+// 상단 종 모양 — 로그인한 회원에게 새로 공개된 메시지 개수를 보여주고, 누르면 마이 페이지 → 알림으로.
 // 개수는 NotificationInbox(공개 시각 > 마지막으로 본 시각)로 계산합니다.
 
 import { useEffect, useMemo, useState } from "react";

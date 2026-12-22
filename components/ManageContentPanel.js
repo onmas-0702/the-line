@@ -278,7 +278,7 @@ function EditForm({ item, onCancel, onSave }) {
   );
 }
 
-const PUBLIC_HINT = "누구나 볼 수 있어요. 처음 공개될 때 알림을 켠 구독자에게 알림이 가요.";
+const PUBLIC_HINT = "누구나 볼 수 있어요. 처음 공개될 때 알림을 켠 회원에게 알림이 가요.";
 
 /** 공개 상태를 바꾼 뒤 화면(스토어)에 반영할 값. */
 class VisibilityPatch {
