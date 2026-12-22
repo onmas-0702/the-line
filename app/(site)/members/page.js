@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { PageHeader, SiteText } from "@/components/site/SiteType";
+import { SiteText, SloganHeader } from "@/components/site/SiteType";
 import MembershipCta from "@/components/subscription/MembershipCta";
 import { MemberGuide } from "@/lib/memberGuide";
 
@@ -12,9 +12,7 @@ export default function MembersPage() {
 
   return (
     <>
-      <div className="px-4">
-        <PageHeader eyebrow={MemberGuide.TITLE} lines={["말씀과 함께하는 하루,", "나에게 맞는 방법으로 함께합니다."]} />
-      </div>
+      <SloganHeader slogan={MemberGuide.SLOGAN} size="sm" />
 
       <div className="space-y-4 px-4">
         {types.map((type) => (
@@ -34,13 +32,13 @@ function MemberTypeCard({ type }) {
     <>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className={SiteText.item}>{type.name}</h2>
-        <p className="shrink-0 text-base font-semibold text-night-500">{type.price}</p>
+        <p className="shrink-0 text-[0.95rem] font-semibold text-night-500">{type.price}</p>
       </div>
-      <p className={`mt-2 break-keep ${SiteText.body}`}>{type.summary}</p>
+      <p className={`mt-2 break-keep ${SiteText.small}`}>{type.summary}</p>
       {type.features.length > 0 && (
         <ul className="mt-4 space-y-2">
           {type.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2 text-base text-stone-700">
+            <li key={feature} className="flex items-start gap-2 text-[0.95rem] text-stone-700">
               <Check size={16} className="mt-1 shrink-0 text-night-500" aria-hidden />
               {feature}
             </li>
