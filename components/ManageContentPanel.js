@@ -13,7 +13,7 @@ import { TimeFormat } from "@/lib/audio";
 import { AudioMetadata } from "@/lib/audioStorage";
 import { ContentCoverChoice } from "@/lib/contentCover";
 import { useAppStore } from "@/lib/store";
-import { PublishSchedule } from "@/lib/publishing";
+import { ManageOrder, PublishSchedule } from "@/lib/publishing";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 import PublishTimePicker from "@/components/studio/PublishTimePicker";
 import ScriptAttachField from "@/components/studio/ScriptAttachField";
@@ -436,7 +436,7 @@ export default function ManageContentPanel() {
         </div>
       )}
 
-      {audios.map((item) => {
+      {ManageOrder.sort(audios).map((item) => {
         const isEditing = editingId === item.id;
         return (
           <div key={item.id} className="rounded-xl border border-stone-200 bg-white p-4">
