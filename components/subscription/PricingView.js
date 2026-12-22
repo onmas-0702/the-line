@@ -25,7 +25,8 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
   const selected = plans.find((p) => p.code === selectedCode) || plans[0];
 
   const gateway = useMemo(() => PaymentGateway.current(), []);
-  const canStart = AccessPolicy.canStartSubscription(viewer);
+  const isPending = gateway.isPending; // 결제를 열기 전 — 화면은 같고 결제 부분만 "(준비중)"
+  const canStart = !isPending && AccessPolicy.canStartSubscription(viewer);
   const needsPhone = Boolean(gateway.needsPhone?.(selected));
   // 연간 1회 결제는 결제창을 미리 준비해 둡니다(누른 뒤 기다렸다가 열면 브라우저가 팝업을 막음).
   const [prepared, setPrepared] = useState(null); // { planCode, prepared } | null
@@ -104,7 +105,8 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
         ))}
       </ul>
 
-      {AccessPolicy.isAdmin(viewer) && !viewer.isSubscriber ? (
+      {/* 결제를 열기 전에는 관리자도 방문자와 같은 화면을 봅니다 */}
+      {!isPending && AccessPolicy.isAdmin(viewer) && !viewer.isSubscriber ? (
         <div className="rounded-2xl border border-[#e8c58e] bg-[#fbf1df] p-4 text-center text-sm text-night-800">
           관리자 계정은 멤버십 없이 모든 기능을 이용할 수 있습니다.{" "}
           <Link href={MyPageMenu.BASE_PATH} className="font-medium underline">
@@ -128,7 +130,10 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
                   }`}
                 >
                   {active && <Check size={16} className="absolute right-3 top-3 text-night-700" />}
-                  <p className="text-sm font-medium text-stone-600">{plan.isYearly ? "연간" : "월간"}</p>
+                  <p className="text-sm font-medium text-stone-600">
+                    {plan.isYearly ? "연간" : "월간"}
+                    {isPending && <span className="ml-1 text-xs font-normal text-stone-400">{MembershipOffer.PENDING_LABEL}</span>}
+                  </p>
                   <p className="mt-1 text-lg font-semibold text-stone-900">{plan.priceLabel}</p>
                   <p className="text-xs text-stone-400">/ {plan.intervalLabel}</p>
                   {savings > 0 && <p className="mt-2 text-xs font-medium text-night-700">{savings.toLocaleString("ko-KR")}원 절약</p>}
@@ -139,14 +144,14 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
           {selected && (
             <div ref={checkoutRef} className="scroll-mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
-              <p className="text-xs font-semibold text-stone-700">결제 전 확인 사항</p>
+              <p className="text-xs font-semibold text-stone-700">결제 전 확인 사항{isPending && ` ${MembershipOffer.PENDING_LABEL}`}</p>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-stone-600">
                 {SubscriptionTerms.lines(selected, { recurring: gateway.isRecurring }).map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-              <label className="mt-3 flex items-start gap-2 text-xs text-stone-700">
-                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-night-700" />
+              <label className={`mt-3 flex items-start gap-2 text-xs ${isPending ? "text-stone-400" : "text-stone-700"}`}>
+                <input type="checkbox" disabled={isPending} checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-night-700" />
                 위 내용과 <Link href="/terms" className="underline">이용약관</Link>·환불정책을 확인했고{" "}
                 {gateway.isRecurring && !selected.isYearly ? "정기결제에" : "결제에"} 동의합니다.
               </label>
@@ -174,7 +179,11 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
             </p>
           )}
 
-          {AccessPolicy.canStartSubscription(viewer) ? (
+          {isPending ? (
+            <button type="button" disabled className="w-full cursor-not-allowed rounded-xl bg-stone-200 py-3 text-sm font-semibold text-stone-500">
+              {MembershipOffer.JOIN_LABEL}하기 {MembershipOffer.PENDING_LABEL}
+            </button>
+          ) : canStart ? (
             <button
               type="button"
               onClick={checkout}
@@ -191,7 +200,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
               로그인하고 {MembershipOffer.JOIN_LABEL}하기
             </Link>
           )}
-          {!gateway.isRecurring && AccessPolicy.canStartSubscription(viewer) && (
+          {!gateway.isRecurring && canStart && (
             <p className="text-center text-xs leading-relaxed text-stone-500">
               결제 창의 구매자 이메일에 가입한 이메일({viewer.email || "로그인한 이메일"})을 적어야 합니다. 결제를
               확인한 뒤 그 계정에 멤버십을 적용합니다.
