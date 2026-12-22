@@ -13,12 +13,12 @@ export default function ManagementPage() {
       <div className="space-y-20 px-4">
         {/* 주요사업 — 남색 원 아이콘과 이름. 휴대폰은 두 개씩, 넓은 화면은 네 개를 한 줄로. */}
         <section>
-          <SectionTitle className="mb-10">주요사업</SectionTitle>
-          <ul className="grid grid-cols-2 gap-y-12 sm:grid-cols-4">
+          <SectionTitle className="mb-6 sm:mb-10">주요사업</SectionTitle>
+          <ul className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
             {TheLineManagement.BUSINESSES.map((business) => (
               <li key={business.key} className="flex flex-col items-center text-center">
-                <BusinessIcon name={business.key} className="h-28 w-28 sm:h-32 sm:w-32" />
-                <p className={`mt-4 break-keep ${SiteText.item}`}>{business.name}</p>
+                <BusinessIcon name={business.key} className="h-[6.8rem] w-[6.8rem] sm:h-[7.76rem] sm:w-[7.76rem]" />
+                <p className={`mt-3 break-keep ${SiteText.item}`}>{business.name}</p>
               </li>
             ))}
           </ul>

@@ -29,7 +29,7 @@ export const SiteText = Object.freeze({
   label: "text-[0.95rem] text-stone-500",
 });
 
-const LINE_HEIGHT = { md: "h-16 sm:h-24", sm: "h-10 sm:h-14" };
+const LINE_HEIGHT = { md: "h-12 sm:h-24", sm: "h-10 sm:h-14" };
 const SLOGAN_GAP = { md: "my-8 sm:my-10", sm: "my-5 sm:my-7" };
 
 /** slogan: Slogan(lib/slogan.js). size "sm"은 아래 내용이 먼저 보여야 하는 페이지용(선만 짧음). */
@@ -37,7 +37,7 @@ export function SloganHeader({ slogan, size = "md" }) {
   const line = <span aria-hidden className={`${LINE_HEIGHT[size]} w-px bg-night-300`} />;
   const dot = <span aria-hidden className="h-2 w-2 rounded-full bg-night-500" />;
   return (
-    <header className="flex flex-col items-center px-4 pb-14 text-center">
+    <header className="flex flex-col items-center px-4 pb-10 text-center sm:pb-14">
       {line}
       {dot}
       <h1 className={`${SLOGAN_GAP[size]} break-keep text-[#8c8580] ${SiteText.slogan}`}>
