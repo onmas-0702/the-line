@@ -34,6 +34,7 @@ self.addEventListener("push", (event) => {
         icon: "/icons/icon-192.png",
         badge: "/icons/badge-96.png", // 안드로이드 상태 표시줄의 작은 흰 그림
         tag: data.tag,
+        renotify: Boolean(data.tag), // 같은 글을 다시 예약해 알릴 때도 소리·진동이 나게
         data: { url: data.url || "/" },
       }),
       raiseBadge().catch(() => {}), // 숫자를 못 올려도 알림은 그대로 보여줌
