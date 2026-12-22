@@ -21,12 +21,12 @@ DOMAIN = "theline.it.kr"
 
 # lib/mockData.js 의 사업자 정보와 같게 유지합니다.
 BUSINESS = {
-    "상호": "푸룸(PURUM)",
-    "대표": "정문규",
-    "사업자등록번호": "747-06-00377",
-    "통신판매업 신고": "제2026-경남양산-0946호",
-    "주소": "경상남도 양산시 하북면 신평강변4길 7, 102호",
-    "고객문의": "mun9s@hanmail.net",
+    "상호": "THE LINE(은혜의 밤, The line)",
+    "대표": "김오룡",
+    "고유번호": "609-82-90362",
+    "통신판매업 신고": "준비 중",
+    "주소": "경남 양산시 하북면 신평5길 6",
+    "고객문의": "support@theline.it.kr",
 }
 
 NAVY = "#1f2d5c"
@@ -159,7 +159,7 @@ TEMPLATE = """<!-- Supabase → Authentication → Email Templates → "{supabas
           <!-- 버튼이 안 될 때 -->
           <tr>
             <td style="padding:24px 36px 34px 36px; font-family:{SANS}; color:{FAINT}; font-size:12px; line-height:1.7; word-break:keep-all;">
-              버튼이 눌리지 않으면 아래 주소를 복사해 브라우저 주소창에 붙여 넣어 주세요.<br>
+              버튼이 눌리지 않으면 아래 주소를 복사해 브라우저 주소창에 붙여 넣으시기 바랍니다.<br>
               <a href="{link}" style="color:{MUTED}; word-break:break-all;">{link}</a>
             </td>
           </tr>
@@ -168,7 +168,7 @@ TEMPLATE = """<!-- Supabase → Authentication → Email Templates → "{supabas
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
           <tr>
             <td align="center" style="padding:22px 12px 0 12px; font-family:{SANS}; font-size:11px; color:{FAINT}; line-height:1.8; word-break:keep-all;">
-              이 메일은 발신 전용입니다. 궁금한 점은 아래 고객문의 메일로 보내 주세요.<br><br>
+              이 메일은 발신 전용입니다. 궁금한 점은 아래 고객문의 메일로 보내시기 바랍니다.<br><br>
               {business}<br><br>
               <a href="https://{domain}" style="color:{MUTED}; text-decoration:none;">{domain}</a>
             </td>
@@ -188,21 +188,21 @@ EMAILS = [
         subject=f"[{BRAND}] 회원가입 이메일 인증",
         link_type="signup",
         preheader=f"{BRAND}에 오신 것을 환영합니다. 버튼 한 번으로 가입이 마무리됩니다.",
-        heading="이메일 인증을 완료해 주세요",
+        heading="이메일 인증 안내",
         body_html=(
             f'<strong style="color:{INK};">{{{{ .Email }}}}</strong> 주소로 {BRAND} 회원가입을 신청하셨습니다.<br>'
             "아래 버튼을 누르면 이메일 인증이 끝나고, 바로 로그인된 상태로 이어집니다."
         ),
         button="이메일 인증하기",
         expiry="이 링크는 1시간 동안, 한 번만 사용할 수 있습니다.",
-        not_you="직접 신청하지 않으셨다면 이 메일을 무시하세요. 가입은 진행되지 않습니다.",
+        not_you="직접 신청하지 않으셨다면 이 메일을 무시하시기 바랍니다. 가입은 진행되지 않습니다.",
     ),
     AuthEmail(
         file="reset-password.html",
         supabase_name="Reset Password",
         subject=f"[{BRAND}] 비밀번호 재설정 안내",
         link_type="recovery",
-        preheader="비밀번호 재설정을 요청하셨습니다. 버튼을 눌러 새 비밀번호를 정해 주세요.",
+        preheader="비밀번호 재설정을 요청하셨습니다. 버튼을 누르면 새 비밀번호를 정할 수 있습니다.",
         heading="비밀번호 재설정 안내",
         body_html=(
             f'<strong style="color:{INK};">{{{{ .Email }}}}</strong> 계정의 비밀번호 재설정을 요청하셨습니다.<br>'
@@ -210,14 +210,14 @@ EMAILS = [
         ),
         button="새 비밀번호 정하기",
         expiry="이 링크는 1시간 동안, 한 번만 사용할 수 있습니다.",
-        not_you="직접 요청하지 않으셨다면 이 메일을 무시하세요. 지금 비밀번호는 그대로 유지됩니다.",
+        not_you="직접 요청하지 않으셨다면 이 메일을 무시하시기 바랍니다. 지금 비밀번호는 그대로 유지됩니다.",
     ),
     AuthEmail(
         file="change-email.html",
         supabase_name="Change Email Address",
         subject=f"[{BRAND}] 이메일 주소 변경 확인",
         link_type="email_change",
-        preheader="계정 이메일 주소 변경을 확인해 주세요.",
+        preheader="계정 이메일 주소 변경을 확인하는 메일입니다.",
         heading="이메일 주소 변경 확인",
         body_html=(
             f'계정 이메일을 <strong style="color:{INK};">{{{{ .Email }}}}</strong>에서 '
@@ -226,7 +226,7 @@ EMAILS = [
         ),
         button="변경 확인하기",
         expiry="이 링크는 1시간 동안, 한 번만 사용할 수 있습니다.",
-        not_you="직접 요청하지 않으셨다면 이 메일을 무시하시고, 비밀번호를 바꿔 계정을 지켜 주세요.",
+        not_you="직접 요청하지 않으셨다면 이 메일을 무시하시고, 비밀번호를 바꾸시기 바랍니다.",
     ),
 ]
 

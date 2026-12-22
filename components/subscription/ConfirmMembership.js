@@ -27,5 +27,5 @@ export default function ConfirmMembership({ oid }) {
       </p>
     );
   }
-  return <p className="text-sm text-stone-500">카드 등록을 마쳤어요. 첫 결제를 진행하고 있어요…</p>;
+  return <p className="text-sm text-stone-500">카드 등록을 마쳤습니다. 첫 결제를 진행하고 있습니다…</p>;
 }

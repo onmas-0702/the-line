@@ -15,7 +15,7 @@ export default function SupportPage() {
       <BackButton fallbackHref="/" />
       <div>
         <h1 className="text-lg font-semibold text-stone-900">고객지원</h1>
-        <p className="mt-1 text-sm text-stone-500">궁금한 점이나 불편한 점이 있으면 언제든 알려 주세요.</p>
+        <p className="mt-1 text-sm text-stone-500">궁금한 점이나 불편한 점은 언제든 문의할 수 있습니다.</p>
       </div>
 
       <section className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4">

@@ -12,7 +12,7 @@ export default function MembersPage() {
 
   return (
     <>
-      <SitePageIntro eyebrow="회원" lines={["말씀과 함께하는 하루,", "나에게 맞는 방법으로 함께해요."]} />
+      <SitePageIntro eyebrow="회원" lines={["말씀과 함께하는 하루,", "나에게 맞는 방법으로 함께합니다."]} />
 
       <div className="space-y-4 px-4">
         {types.map((type) => (

@@ -34,9 +34,9 @@ export default function MembershipNudge() {
     <aside className="mx-4 mt-4 flex items-start gap-3 rounded-2xl border border-night-200 bg-night-50 p-3.5" aria-label="멤버십 안내">
       <Sparkles size={18} className="mt-0.5 shrink-0 text-night-700" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-stone-900">가입을 환영해요. 멤버십으로 더 가까이 함께해요</p>
+        <p className="text-sm font-semibold text-stone-900">가입을 환영합니다. 멤버십으로 함께할 수 있습니다.</p>
         <p className="mt-0.5 text-xs leading-relaxed text-stone-600">
-          담아두기·감상일기, 운영자 공지를 함께 누릴 수 있어요.
+          멤버십 회원은 THE LINE의 정보와 공지, 재정보고를 받습니다.
         </p>
         <Link
           href={MembershipOffer.PATH}

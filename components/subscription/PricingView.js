@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { AccessPolicy, Viewer } from "@/lib/access";
 import { AuthPaths } from "@/lib/auth";
-import { PLATFORM_TITLE } from "@/lib/mockData";
 import { MemberGuide } from "@/lib/memberGuide";
 import { MyPageMenu } from "@/lib/myPage";
 import { MembershipOffer, PaymentGateway, Plan, SubscriptionPaths, SubscriptionTerms } from "@/lib/subscription";
@@ -67,15 +66,15 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
   async function checkout() {
     setMessage("");
-    if (!agreed) return setMessage("결제 안내를 확인하고 동의해 주세요.");
+    if (!agreed) return setMessage("결제 안내를 확인하고 동의해야 합니다.");
     if (busy) return;
-    if (needsPhone && buyerTel.replace(/\D/g, "").length < 9) return setMessage("연락처를 입력해 주세요. 자동 결제 승인에 필요해요.");
+    if (needsPhone && buyerTel.replace(/\D/g, "").length < 9) return setMessage("연락처를 입력해야 합니다. 자동 결제 승인에 필요합니다.");
     if (needsPreparation) {
       const ready = prepared?.planCode === selected.code ? prepared.prepared : null;
-      if (!ready) return setMessage(prepareError || "결제창을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요.");
+      if (!ready) return setMessage(prepareError || "결제창을 준비하고 있습니다. 잠시 뒤 다시 누르시기 바랍니다.");
       setPrepared(null); // 준비한 주문은 한 번만 씁니다
       // 결제창을 닫으면 결과가 오지 않으므로 기다리는 동안 버튼을 잠그지 않습니다. 다음 시도를 위해 새로 준비해 둬요.
-      setMessage("결제창에서 결제를 진행해 주세요.");
+      setMessage("결제창에서 결제를 진행하시기 바랍니다.");
       setPrepareKey((k) => k + 1);
       gateway.payOneTime(ready).then((outcome) => {
         setMessage(outcome.ok ? outcome.notice || "" : outcome.reason);
@@ -94,7 +93,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
     <div className="mx-auto max-w-md space-y-6 py-6">
       <div className="text-center">
         <h1 className="text-xl font-semibold text-stone-900">{MembershipOffer.JOIN_LABEL}</h1>
-        <p className="mt-2 text-sm text-stone-500">{PLATFORM_TITLE}을 더 가까이에서 함께해 주세요.</p>
+        <p className="mt-2 text-sm text-stone-500">정관에 동의하고 THE LINE의 사업에 함께하는 회원입니다.</p>
       </div>
 
       <ul className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4">
@@ -107,7 +106,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
       {AccessPolicy.isAdmin(viewer) && !viewer.isSubscriber ? (
         <div className="rounded-2xl border border-[#e8c58e] bg-[#fbf1df] p-4 text-center text-sm text-night-800">
-          관리자 계정은 멤버십 없이 모든 기능을 이용할 수 있어요.{" "}
+          관리자 계정은 멤버십 없이 모든 기능을 이용할 수 있습니다.{" "}
           <Link href={MyPageMenu.BASE_PATH} className="font-medium underline">
             마이 페이지로 가기
           </Link>
@@ -140,7 +139,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
           {selected && (
             <div ref={checkoutRef} className="scroll-mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-4">
-              <p className="text-xs font-semibold text-stone-700">결제 전에 꼭 확인해 주세요</p>
+              <p className="text-xs font-semibold text-stone-700">결제 전 확인 사항</p>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-stone-600">
                 {SubscriptionTerms.lines(selected, { recurring: gateway.isRecurring }).map((line) => (
                   <li key={line}>{line}</li>
@@ -165,7 +164,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
                 placeholder="010-0000-0000"
                 className="mt-1 block w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-night-600"
               />
-              <span className="mt-1 block font-normal text-stone-400">카드 자동 결제 승인에만 쓰여요.</span>
+              <span className="mt-1 block font-normal text-stone-400">카드 자동 결제 승인에만 사용합니다.</span>
             </label>
           )}
 
@@ -194,8 +193,8 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
           )}
           {!gateway.isRecurring && AccessPolicy.canStartSubscription(viewer) && (
             <p className="text-center text-xs leading-relaxed text-stone-500">
-              결제 창의 구매자 이메일에 가입한 이메일({viewer.email || "로그인한 이메일"})을 적어 주세요. 결제를
-              확인한 뒤 그 계정에 멤버십을 열어 드려요.
+              결제 창의 구매자 이메일에 가입한 이메일({viewer.email || "로그인한 이메일"})을 적어야 합니다. 결제를
+              확인한 뒤 그 계정에 멤버십을 적용합니다.
             </p>
           )}
         </>
