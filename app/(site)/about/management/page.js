@@ -17,8 +17,8 @@ export default function ManagementPage() {
           <ul className="grid grid-cols-2 gap-y-8 sm:grid-cols-4">
             {TheLineManagement.BUSINESSES.map((business) => (
               <li key={business.key} className="flex flex-col items-center text-center">
-                <BusinessIcon name={business.key} className="h-[6.8rem] w-[6.8rem] sm:h-[7.76rem] sm:w-[7.76rem]" />
-                <p className={`mt-3 break-keep ${SiteText.item}`}>{business.name}</p>
+                <BusinessIcon name={business.key} className="h-[6.46rem] w-[6.46rem] sm:h-[7.37rem] sm:w-[7.37rem]" />
+                <p className={`mt-3 break-keep ${SiteText.iconLabel}`}>{business.name}</p>
               </li>
             ))}
           </ul>

@@ -15,8 +15,10 @@ export const SiteText = Object.freeze({
   pageTitle: "text-[1.425rem] font-bold leading-[1.35] tracking-tight text-night-600 sm:text-[1.6625rem]",
   /** 묶음 제목 */
   sectionTitle: "text-[1.425rem] font-bold leading-snug tracking-tight text-night-600",
-  /** 목록의 주인공 글자(세 가지 선의 낱말, 주요사업 이름, 회원 종류) */
+  /** 목록의 주인공 글자(세 가지 선의 낱말, 회원 종류) */
   item: "text-[1.1875rem] font-bold leading-snug tracking-tight text-stone-800",
+  /** 아이콘 아래 이름(주요사업) */
+  iconLabel: "text-[1.0625rem] font-bold leading-snug tracking-tight text-stone-800",
   /** 목록의 큰 숫자 */
   number: "text-[1.9rem] font-light leading-none tabular-nums text-night-500",
   /** 본문 */
