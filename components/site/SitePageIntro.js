@@ -1,5 +1,5 @@
 // 메인 페이지와 같은 모양의 머리글 — 가운데 굵은 문장(줄마다 한 덩어리) + 아래 작은 링크(선택).
-// 메인(components/landing/LandingPage.js)과 서브 메뉴 페이지들(app/(site))이 함께 씁니다.
+// 메인(components/landing/LandingPage.js)이 씁니다. 서브 메뉴 페이지의 제목은 components/site/SiteType.js의 PageHeader.
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";

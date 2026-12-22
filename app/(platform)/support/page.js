@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown, Mail, Phone } from "lucide-react";
 import BackButton from "@/components/common/BackButton";
+import { SiteText } from "@/components/site/SiteType";
 import { SupportContact, SupportFaq } from "@/lib/support";
 
 export const metadata = {
@@ -14,7 +15,7 @@ export default function SupportPage() {
     <div className="space-y-6">
       <BackButton fallbackHref="/" />
       <div>
-        <h1 className="text-lg font-semibold text-stone-900">고객지원</h1>
+        <h1 className={SiteText.pageTitle}>고객지원</h1>
         <p className="mt-1 text-sm text-stone-500">궁금한 점이나 불편한 점은 언제든 문의할 수 있습니다.</p>
       </div>
 

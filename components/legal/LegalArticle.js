@@ -2,13 +2,14 @@
 // 맨 위 이전 버튼만 있고 아래 메뉴는 없습니다(맨 위 주메뉴는 모든 화면 공통).
 
 import BackButton from "@/components/common/BackButton";
+import { SiteText } from "@/components/site/SiteType";
 
 export default function LegalArticle({ document: doc }) {
   return (
     <article className="mx-auto max-w-2xl space-y-6 text-sm leading-relaxed text-stone-700">
       <BackButton fallbackHref="/" />
       <header className="space-y-1.5">
-        <h1 className="text-xl font-semibold text-stone-900">{doc.title}</h1>
+        <h1 className={SiteText.pageTitle}>{doc.title}</h1>
         <p className="text-xs text-stone-400">시행일 {doc.effectiveDate}</p>
         {doc.intro && <p className="pt-1">{doc.intro}</p>}
       </header>

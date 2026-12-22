@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import SitePageIntro from "@/components/site/SitePageIntro";
+import { PageHeader, SiteText } from "@/components/site/SiteType";
 import MembershipCta from "@/components/subscription/MembershipCta";
 import { MemberGuide } from "@/lib/memberGuide";
 
@@ -12,7 +12,9 @@ export default function MembersPage() {
 
   return (
     <>
-      <SitePageIntro eyebrow="회원" lines={["말씀과 함께하는 하루,", "나에게 맞는 방법으로 함께합니다."]} />
+      <div className="px-4">
+        <PageHeader eyebrow={MemberGuide.TITLE} lines={["말씀과 함께하는 하루,", "나에게 맞는 방법으로 함께합니다."]} />
+      </div>
 
       <div className="space-y-4 px-4">
         {types.map((type) => (
@@ -31,15 +33,15 @@ function MemberTypeCard({ type }) {
   const body = (
     <>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-lg font-bold text-stone-900">{type.name}</h2>
-        <p className="shrink-0 text-sm font-semibold text-night-500">{type.price}</p>
+        <h2 className={SiteText.item}>{type.name}</h2>
+        <p className="shrink-0 text-base font-semibold text-night-500">{type.price}</p>
       </div>
-      <p className="mt-2 break-keep text-sm leading-relaxed text-stone-600">{type.summary}</p>
+      <p className={`mt-2 break-keep ${SiteText.body}`}>{type.summary}</p>
       {type.features.length > 0 && (
         <ul className="mt-4 space-y-2">
           {type.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2 text-sm text-stone-700">
-              <Check size={16} className="mt-0.5 shrink-0 text-night-500" aria-hidden />
+            <li key={feature} className="flex items-start gap-2 text-base text-stone-700">
+              <Check size={16} className="mt-1 shrink-0 text-night-500" aria-hidden />
               {feature}
             </li>
           ))}

@@ -42,7 +42,7 @@ export default function MeditationContents() {
 
   return (
     <>
-      <p className="px-4 text-xs text-stone-400">{isLoading ? "콘텐츠를 불러오는 중…" : "옆으로 넘겨서 더 보기"}</p>
+      <p className="px-4 text-sm text-stone-500">{isLoading ? "콘텐츠를 불러오는 중…" : "옆으로 넘겨서 더 보기"}</p>
       <FeedRow title="최신 콘텐츠" items={sections.latest(audios.length)} emptyText="아직 공개된 콘텐츠가 없습니다." {...rowProps} />
       <FeedRow
         title="많이 들은 콘텐츠"

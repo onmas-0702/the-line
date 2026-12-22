@@ -43,20 +43,20 @@ export default function SiteMenuPanel({ open, onClose }) {
           </button>
         </div>
 
-        <nav aria-label="서브 메뉴" className="mt-14 space-y-14">
+        <nav aria-label="서브 메뉴" className="mt-10 space-y-10">
           {SiteHeaderMenu.SECTIONS.map((section) => (
             <section key={section.title}>
               <h2
-                className="border-b border-white/80 pb-4 text-[1.375rem] font-bold"
+                className="border-b border-white/80 pb-3 text-[1.375rem] font-bold"
                 style={section.titleSize ? { fontSize: section.titleSize } : undefined}
               >
                 {section.title}
               </h2>
-              <ul className="mt-5 space-y-5 text-[1.0625rem] text-white/90">
+              <ul className="mt-3.5 space-y-1.5 text-[1.0625rem] text-white/90">
                 {section.items.map((item) => (
                   <li key={item.label}>
                     {item.href ? (
-                      <Link href={item.href} onClick={onClose} className="transition hover:text-white">
+                      <Link href={item.href} onClick={onClose} className="block transition hover:text-white">
                         {item.label}
                       </Link>
                     ) : (
