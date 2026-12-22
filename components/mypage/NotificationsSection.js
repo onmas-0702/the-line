@@ -139,7 +139,7 @@ export default function NotificationsSection() {
                       {PublishSchedule.label(new Date(item.publishAt))} 공개{item.channelName ? ` · ${item.channelName}` : ""}
                     </span>
                   </span>
-                  {unread && <span className="shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-600">새</span>}
+                  {unread && <span className="shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-[0.625rem] font-semibold text-red-600">새</span>}
                 </Link>
               </li>
             );

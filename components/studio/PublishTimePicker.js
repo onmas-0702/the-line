@@ -50,7 +50,7 @@ export default function PublishTimePicker({
             <div className="flex flex-wrap items-center gap-2">
               <DateField value={value} onChange={onChange} disabled={disabled} />
               <TimeField value={value} onChange={onChange} disabled={disabled} />
-              <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">
+              <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-[0.6875rem] font-medium text-stone-500">
                 <Globe size={12} aria-hidden /> 한국 시간
               </span>
             </div>

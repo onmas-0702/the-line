@@ -46,7 +46,7 @@ export default function SiteHeader() {
           ) : (
             <Link
               href={primary.href}
-              className="whitespace-nowrap rounded-full bg-night-500 px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-night-600 sm:px-4 sm:text-sm"
+              className="whitespace-nowrap rounded-full bg-night-500 px-3.5 py-2 text-[0.8125rem] font-semibold text-white shadow-sm transition hover:bg-night-600 sm:px-4 sm:text-sm"
             >
               {primary.label}
             </Link>

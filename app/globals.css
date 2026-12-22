@@ -47,6 +47,12 @@
   --color-night-950: #0b1530;
 }
 
+/* 휴대폰 글자 크기 설정이 디자인을 바꾸지 않게(안드로이드 앱 안 브라우저는 lib/fontScale.js가 보정). */
+html {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

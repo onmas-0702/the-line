@@ -130,7 +130,7 @@ function LibrarySheet({ onPick, onPickGallery, onClose }) {
                   title={image.title}
                 >
                   {busyId === image.id && (
-                    <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/55 py-0.5 text-[10px] text-white">불러오는 중…</span>
+                    <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/55 py-0.5 text-[0.625rem] text-white">불러오는 중…</span>
                   )}
                 </button>
               ))}
@@ -151,7 +151,7 @@ function LibrarySheet({ onPick, onPickGallery, onClose }) {
                     title={asset.name}
                   >
                     {tab === "shared" && !state.importedIds.has(asset.id) && (
-                      <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/55 py-0.5 text-[10px] text-white">
+                      <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/55 py-0.5 text-[0.625rem] text-white">
                         {busyId === asset.id ? "가져오는 중…" : "가져와서 쓰기"}
                       </span>
                     )}
@@ -210,7 +210,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
           role="img"
           aria-label="배경이미지 미리보기"
         />
-        <p className="mt-1.5 text-center text-[11px] text-stone-400">
+        <p className="mt-1.5 text-center text-[0.6875rem] text-stone-400">
           {value.hasImage ? "이 콘텐츠의 배경이미지" : "채널 기본 배경 이미지"}
         </p>
       </div>
@@ -244,7 +244,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
             </button>
           )}
         </div>
-        <p className="text-[11px] leading-relaxed text-stone-400">
+        <p className="text-[0.6875rem] leading-relaxed text-stone-400">
           카드 표지·재생 화면에 쓰여요. 정사각형으로 맞춰 보여주고, 올린 원본은 그대로 라이브러리에
           보관돼서 다음 콘텐츠에서도 다시 고를 수 있어요.
         </p>

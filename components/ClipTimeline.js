@@ -62,7 +62,7 @@ function VolumeBadge({ gain, active, tone }) {
   return (
     <span
       className={`pointer-events-none absolute left-full ml-0.5 -translate-y-1/2 whitespace-nowrap rounded px-1 tabular-nums shadow-sm transition ${
-        active ? `${colors} text-[11px] font-semibold` : "bg-white/85 text-[10px] text-stone-600"
+        active ? `${colors} text-[0.6875rem] font-semibold` : "bg-white/85 text-[0.625rem] text-stone-600"
       }`}
       style={{ top: `${ClipGain.handleTopPercent(gain)}%` }}
     >
@@ -757,7 +757,7 @@ export default function ClipTimeline({
           >
             <ZoomOut size={13} />
           </button>
-          <span className="w-11 text-center text-[11px] tabular-nums text-stone-400">{zoomLevel}%</span>
+          <span className="w-11 text-center text-[0.6875rem] tabular-nums text-stone-400">{zoomLevel}%</span>
           <button
             type="button"
             onClick={() => setZoomLevel(TimelineZoom.in)}
@@ -792,7 +792,7 @@ export default function ClipTimeline({
           </div>
           {/* 트랙 이름 — 확대해서 옆으로 스크롤해도 왼쪽에 붙어 있습니다. */}
           <div className="h-5">
-            <span className="sticky left-0 inline-flex items-center gap-1 text-[10px] font-semibold text-night-700">
+            <span className="sticky left-0 inline-flex items-center gap-1 text-[0.625rem] font-semibold text-night-700">
               <AudioLines size={11} /> 오디오 트랙
             </span>
           </div>
@@ -813,7 +813,7 @@ export default function ClipTimeline({
                 title="배경음악만 먼저 나오는 구간 — 오른쪽 손잡이를 드래그해서 길이를 조정하세요"
               >
                 {axis.percentOf(leadSeconds) > 6 && (
-                  <span className="pointer-events-none px-1 text-center text-[10px] leading-tight text-sky-500">
+                  <span className="pointer-events-none px-1 text-center text-[0.625rem] leading-tight text-sky-500">
                     배경음악
                     <br />
                     {voiceOffsetSeconds.toFixed(1)}초
@@ -831,7 +831,7 @@ export default function ClipTimeline({
                   <div
                     key={seg.id}
                     style={box}
-                    className={`absolute inset-y-0 flex items-center justify-center overflow-hidden rounded-md border-2 border-dashed text-[10px] text-stone-400 ${
+                    className={`absolute inset-y-0 flex items-center justify-center overflow-hidden rounded-md border-2 border-dashed text-[0.625rem] text-stone-400 ${
                       isSelected ? "border-night-600 bg-night-50" : "border-stone-300 bg-stone-50"
                     }`}
                     title="빈 공간 — 선택 후 삭제하면 옆 클립끼리 이어붙습니다"
@@ -948,7 +948,7 @@ export default function ClipTimeline({
                       );
                     })}
 
-                  <div className="pointer-events-none absolute bottom-1 right-1 rounded bg-white/70 px-1 text-[10px] tabular-nums text-stone-500">
+                  <div className="pointer-events-none absolute bottom-1 right-1 rounded bg-white/70 px-1 text-[0.625rem] tabular-nums text-stone-500">
                     {isTrimming ? TimeFormat.precise(seg.duration) : TimeFormat.duration(seg.duration)}
                   </div>
                 </div>
@@ -961,7 +961,7 @@ export default function ClipTimeline({
                   left: `${axis.percentOf(leadSeconds + voiceSeconds)}%`,
                   width: `${axis.percentOf(musicEnd - leadSeconds - voiceSeconds)}%`,
                 }}
-                className="pointer-events-none absolute inset-y-0 flex items-center justify-center rounded-md border-2 border-dashed border-sky-100 text-center text-[10px] leading-tight text-sky-400"
+                className="pointer-events-none absolute inset-y-0 flex items-center justify-center rounded-md border-2 border-dashed border-sky-100 text-center text-[0.625rem] leading-tight text-sky-400"
                 title="목소리가 끝난 뒤 배경음악만 이어지다 서서히 작아지는 구간"
               >
                 {axis.percentOf(musicEnd - leadSeconds - voiceSeconds) > 6 && "배경음악만"}
@@ -1064,7 +1064,7 @@ export default function ClipTimeline({
             return (
               <div className="mt-1 rounded-lg border border-dashed border-sky-200 bg-sky-50/40 p-1.5">
                 <div className="mb-1 h-4">
-                  <span className="sticky left-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-sky-700">
+                  <span className="sticky left-1.5 inline-flex items-center gap-1 text-[0.625rem] font-semibold text-sky-700">
                     <Music size={11} /> 배경음악 트랙
                   </span>
                 </div>
@@ -1113,7 +1113,7 @@ export default function ClipTimeline({
             >
               <div className={`mx-auto h-full w-px ${cutHover.valid ? "bg-red-600" : "bg-stone-400"}`} />
               <div
-                className={`absolute left-1/2 top-1 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-white shadow ${
+                className={`absolute left-1/2 top-1 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.625rem] font-medium tabular-nums text-white shadow ${
                   cutHover.valid ? "bg-red-600" : "bg-stone-400"
                 }`}
               >

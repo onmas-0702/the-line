@@ -6,6 +6,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SharedAudioElement from "@/components/common/SharedAudioElement";
 import DispatchTick from "@/components/notifications/DispatchTick";
 import ViewerProvider from "@/components/ViewerProvider";
+import { FontScaleGuard } from "@/lib/fontScale";
 import { PLATFORM_NAME } from "@/lib/mockData";
 import { SharePreview } from "@/lib/sharePreview";
 import { ServerViewer } from "@/lib/supabaseServer";
@@ -39,7 +40,11 @@ export default async function RootLayout({ children }) {
   // 로그인한 사람(Viewer)을 서버에서 한 번 읽어 모든 화면에 나눠줍니다.
   const viewer = await ServerViewer.current();
   return (
-    <html lang="ko" className="h-full antialiased">
+    // suppressHydrationWarning: 아래 스크립트가 화면이 그려지기 전에 html의 글자 크기를 바꿀 수 있습니다.
+    <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FontScaleGuard.script() }} />
+      </head>
       <body className="min-h-full flex flex-col bg-stone-50 text-stone-800">
         <ViewerProvider viewer={viewer.toJSON()}>
           <SiteHeader />

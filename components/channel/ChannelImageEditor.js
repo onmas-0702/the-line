@@ -198,14 +198,14 @@ export function ChannelImagePanel({ slot }) {
       <div className={`mt-4 flex gap-4 ${previewWidth === "w-full" ? "flex-col" : "items-start"}`}>
         <div className={previewWidth}>
           <SlotPreview slot={slot} url={editor.currentUrl} />
-          <p className="mt-1.5 text-center text-[11px] text-stone-400">
+          <p className="mt-1.5 text-center text-[0.6875rem] text-stone-400">
             {editor.currentUrl ? `현재 ${slot.label}` : "등록된 이미지 없음"}
           </p>
         </div>
         {editor.pending && (
           <div className={previewWidth}>
             <SlotPreview slot={slot} url={editor.pending.url} />
-            <p className="mt-1.5 text-center text-[11px] text-stone-400">새 이미지 (이렇게 들어가요)</p>
+            <p className="mt-1.5 text-center text-[0.6875rem] text-stone-400">새 이미지 (이렇게 들어가요)</p>
           </div>
         )}
       </div>

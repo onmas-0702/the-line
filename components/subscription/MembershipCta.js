@@ -10,7 +10,7 @@ import { MyPageMenu } from "@/lib/myPage";
 import { MembershipOffer } from "@/lib/subscription";
 
 const SIZES = {
-  sm: "px-3.5 py-2 text-[13px] sm:px-4 sm:text-sm",
+  sm: "px-3.5 py-2 text-[0.8125rem] sm:px-4 sm:text-sm",
   md: "px-4 py-2 text-sm",
 };
 

@@ -31,13 +31,13 @@ function TrackRow({ track, selected, onSelect, previewing, onPreview, onDelete, 
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm text-stone-800">{track.name}</span>
             <span
-              className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] ${
+              className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[0.625rem] ${
                 classification.isClassified ? "bg-night-100 text-night-800" : "bg-stone-100 text-stone-500"
               }`}
             >
               {classification.label}
             </span>
-            {previewing && <span className="ml-1.5 text-[11px] text-night-600">미리듣기 중…</span>}
+            {previewing && <span className="ml-1.5 text-[0.6875rem] text-night-600">미리듣기 중…</span>}
           </span>
         </div>
         <span className="mt-1 shrink-0 text-xs tabular-nums text-stone-400">{track.duration}</span>
@@ -272,7 +272,7 @@ export default function TrackLibrary({
           <span className="inline-flex items-center gap-1.5" aria-label={`전체 ${tracks.length}곡 ${isAllView && isAllOpen ? "접기" : "펼치기"}`}>
             전체
             <span
-              className={`min-w-[1.25rem] rounded-full px-1.5 py-px text-center text-[10px] font-semibold tabular-nums ${
+              className={`min-w-[1.25rem] rounded-full px-1.5 py-px text-center text-[0.625rem] font-semibold tabular-nums ${
                 isAllView ? "bg-white/20 text-white" : "bg-stone-100 text-stone-500"
               }`}
             >
@@ -315,7 +315,7 @@ export default function TrackLibrary({
 
         {pinned && (
           <div className="p-2.5 pb-0">
-            <p className="mb-1.5 px-0.5 text-[11px] font-semibold text-sky-700">트랙에 올린 곡</p>
+            <p className="mb-1.5 px-0.5 text-[0.6875rem] font-semibold text-sky-700">트랙에 올린 곡</p>
             {renderRow(pinned.track)}
           </div>
         )}
@@ -335,7 +335,7 @@ export default function TrackLibrary({
               )}
               {groups.map((group) => (
                 <div key={group.key}>
-                  {isAllView && <p className="mb-1.5 px-0.5 text-[11px] font-semibold text-stone-500">{group.label}</p>}
+                  {isAllView && <p className="mb-1.5 px-0.5 text-[0.6875rem] font-semibold text-stone-500">{group.label}</p>}
                   <div className="space-y-1.5">{group.items.map(({ track }) => renderRow(track))}</div>
                 </div>
               ))}
@@ -349,7 +349,7 @@ export default function TrackLibrary({
             type="button"
             onClick={() => setIsAllOpen((open) => !open)}
             aria-expanded={isAllOpen}
-            className="group/fold flex w-full items-center justify-center gap-1.5 border-t border-stone-200/80 bg-white/70 py-2 text-[11px] font-medium text-stone-500 transition hover:text-night-700"
+            className="group/fold flex w-full items-center justify-center gap-1.5 border-t border-stone-200/80 bg-white/70 py-2 text-[0.6875rem] font-medium text-stone-500 transition hover:text-night-700"
           >
             {isAllOpen ? "목록 접기" : `${tracks.length}곡 모두 보기`}
             <ChevronDown

@@ -10,7 +10,7 @@ import { useViewer } from "@/components/ViewerProvider";
 import { AuthPaths } from "@/lib/auth";
 import { MyPageMenu } from "@/lib/myPage";
 
-const ITEM_CLASS = "flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[11px] font-medium transition";
+const ITEM_CLASS = "flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[0.6875rem] font-medium transition";
 
 function itemClass(active) {
   return `${ITEM_CLASS} ${active ? "text-night-700" : "text-stone-500 hover:text-stone-700"}`;

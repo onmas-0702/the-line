@@ -33,7 +33,7 @@ export default function SiteMenuPanel({ open, onClose }) {
           <Link
             href={SiteHeaderMenu.MEMBERSHIP_SHORTCUT.href}
             onClick={onClose}
-            className="relative flex flex-1 items-center justify-center rounded-full border border-white/80 py-3.5 text-[17px] font-bold transition hover:bg-white/10"
+            className="relative flex flex-1 items-center justify-center rounded-full border border-white/80 py-3.5 text-[1.0625rem] font-bold transition hover:bg-white/10"
           >
             <Sparkles size={22} strokeWidth={1.8} aria-hidden className="absolute left-5" />
             {SiteHeaderMenu.MEMBERSHIP_SHORTCUT.label}
@@ -47,12 +47,12 @@ export default function SiteMenuPanel({ open, onClose }) {
           {SiteHeaderMenu.SECTIONS.map((section) => (
             <section key={section.title}>
               <h2
-                className="border-b border-white/80 pb-4 text-[22px] font-bold"
+                className="border-b border-white/80 pb-4 text-[1.375rem] font-bold"
                 style={section.titleSize ? { fontSize: section.titleSize } : undefined}
               >
                 {section.title}
               </h2>
-              <ul className="mt-5 space-y-5 text-[17px] text-white/90">
+              <ul className="mt-5 space-y-5 text-[1.0625rem] text-white/90">
                 {section.items.map((item) => (
                   <li key={item.label}>
                     {item.href ? (

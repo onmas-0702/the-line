@@ -167,7 +167,7 @@ function StaffRow({ member, repo, onChanged }) {
           <p className="text-sm font-medium text-stone-800">
             {member.displayName || "이름 없음"}
             <span
-              className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+              className={`ml-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${
                 member.isOwner ? "bg-night-100 text-night-800" : "bg-stone-100 text-stone-600"
               }`}
             >

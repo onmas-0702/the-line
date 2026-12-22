@@ -16,7 +16,7 @@ import { MembershipOffer } from "@/lib/subscription";
 
 // 누르거나 마우스를 올리면 사이트 공통 "촛불 반전"(globals.css)으로 은은하게 밝아집니다.
 const LANDING_BUTTON =
-  "inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-black/25 px-3.5 py-1.5 text-[13px] font-medium tracking-tight text-white backdrop-blur-sm transition duration-300";
+  "inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-black/25 px-3.5 py-1.5 text-[0.8125rem] font-medium tracking-tight text-white backdrop-blur-sm transition duration-300";
 
 const STYLES = {
   // 플랫폼 메인 — 가는 선 아이콘 + 글자, 모두 같은 색의 테두리 버튼

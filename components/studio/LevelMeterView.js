@@ -52,10 +52,10 @@ export default function LevelMeterView({ getMeter, active }) {
       className="flex w-[58px] shrink-0 flex-col items-center rounded-xl border border-stone-200 bg-white px-1.5 pb-2 pt-1.5 shadow-sm"
       aria-label="데시벨 미터"
     >
-      <span className="text-[9px] font-medium uppercase tracking-wider text-stone-400">dB</span>
+      <span className="text-[0.5625rem] font-medium uppercase tracking-wider text-stone-400">dB</span>
       <span
         ref={readoutRef}
-        className="mt-0.5 h-4 text-[11px] font-semibold tabular-nums leading-4 text-night-700 data-[clip=true]:text-red-500"
+        className="mt-0.5 h-4 text-[0.6875rem] font-semibold tabular-nums leading-4 text-night-700 data-[clip=true]:text-red-500"
       >
         −∞
       </span>
@@ -67,7 +67,7 @@ export default function LevelMeterView({ getMeter, active }) {
           {MeterScale.TICKS.map((db) => (
             <span
               key={db}
-              className="absolute left-0 -translate-y-1/2 text-[8px] tabular-nums leading-none text-stone-400"
+              className="absolute left-0 -translate-y-1/2 text-[0.5rem] tabular-nums leading-none text-stone-400"
               style={{ top: `${(1 - MeterScale.fraction(db)) * 100}%` }}
             >
               {MeterScale.tickLabel(db)}
@@ -77,7 +77,7 @@ export default function LevelMeterView({ getMeter, active }) {
       </div>
 
       {/* 막대 줄과 같은 배치(막대 폭 + 눈금 자리)라서 L/R이 막대 바로 아래에 옵니다. */}
-      <div className="mt-1.5 flex w-full justify-center gap-1 text-[9px] font-medium leading-none text-stone-400">
+      <div className="mt-1.5 flex w-full justify-center gap-1 text-[0.5625rem] font-medium leading-none text-stone-400">
         <div className="flex shrink-0 justify-between" style={{ width: CANVAS_WIDTH }}>
           <span className="text-center" style={{ width: BAR_WIDTH }}>L</span>
           <span className="text-center" style={{ width: BAR_WIDTH }}>R</span>

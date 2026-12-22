@@ -125,7 +125,7 @@ function UploadCard({ onUploaded }) {
                 role="img"
                 aria-label="썸네일 미리보기"
               />
-              <p className="mt-1 text-center text-[11px] text-stone-400">썸네일</p>
+              <p className="mt-1 text-center text-[0.6875rem] text-stone-400">썸네일</p>
             </div>
             <div className="w-16">
               <div
@@ -134,9 +134,9 @@ function UploadCard({ onUploaded }) {
                 role="img"
                 aria-label="모바일 배경이미지 미리보기"
               />
-              <p className="mt-1 text-center text-[11px] text-stone-400">모바일 배경</p>
+              <p className="mt-1 text-center text-[0.6875rem] text-stone-400">모바일 배경</p>
             </div>
-            <p className="pb-5 text-[11px] text-stone-400">
+            <p className="pb-5 text-[0.6875rem] text-stone-400">
               원본 {upload.width}×{upload.height}px
             </p>
           </div>

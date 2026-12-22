@@ -18,8 +18,8 @@ export function coverTone(name = "") {
 
 // 크기별 모서리·여백·순위·재생 길이 글자 — 작은 카드에서도 비율이 맞게.
 const SIZES = {
-  md: { box: "rounded-2xl p-2.5", rank: "left-3 top-2 text-2xl", duration: "px-2 py-0.5 text-[11px]" },
-  sm: { box: "rounded-xl p-1.5", rank: "left-2 top-1 text-base", duration: "px-1.5 py-px text-[10px]" },
+  md: { box: "rounded-2xl p-2.5", rank: "left-3 top-2 text-2xl", duration: "px-2 py-0.5 text-[0.6875rem]" },
+  sm: { box: "rounded-xl p-1.5", rank: "left-2 top-1 text-base", duration: "px-1.5 py-px text-[0.625rem]" },
 };
 
 export default function ContentThumbnail({ item, imageUrl, rank = null, showDuration = true, size = "md", className = "" }) {

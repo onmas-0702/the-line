@@ -34,11 +34,11 @@ function FeedCard({ item, rank, isPlaying, onTogglePlay }) {
         <h3 className="mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-stone-900 group-hover:text-night-800">
           {item.title}
         </h3>
-        <p className="mt-0.5 truncate text-[11px] text-night-700">
+        <p className="mt-0.5 truncate text-[0.6875rem] text-night-700">
           {item.pastorName}
           {item.church ? ` · ${item.church}` : ""}
         </p>
-        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-400">
+        <p className="mt-0.5 flex items-center gap-1 text-[0.6875rem] text-stone-400">
           <Headphones size={11} /> {item.plays || 0}회
         </p>
       </Link>

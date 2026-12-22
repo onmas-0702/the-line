@@ -79,14 +79,14 @@ export default function WallpaperFramePicker({
           }`}
           style={{ left: pct(crop.x, width), top: pct(crop.y, height), width: pct(crop.width, width), height: pct(crop.height, height) }}
         >
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/50 px-2 py-0.5 text-[11px] text-white">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/50 px-2 py-0.5 text-[0.6875rem] text-white">
             {label}
           </span>
         </div>
       </div>
       {horizontal || vertical ? (
         <div className="flex items-center gap-2">
-          <span className="w-8 shrink-0 text-[11px] text-stone-400">{horizontal ? "왼쪽" : "위"}</span>
+          <span className="w-8 shrink-0 text-[0.6875rem] text-stone-400">{horizontal ? "왼쪽" : "위"}</span>
           <input
             type="range"
             min={0}
@@ -111,10 +111,10 @@ export default function WallpaperFramePicker({
             className="flex-1 accent-night-700"
             aria-label={`${label} 위치`}
           />
-          <span className="w-10 shrink-0 text-right text-[11px] text-stone-400">{horizontal ? "오른쪽" : "아래"}</span>
+          <span className="w-10 shrink-0 text-right text-[0.6875rem] text-stone-400">{horizontal ? "오른쪽" : "아래"}</span>
         </div>
       ) : null}
-      <p className="text-[11px] text-stone-400">{hint}</p>
+      <p className="text-[0.6875rem] text-stone-400">{hint}</p>
     </div>
   );
 }

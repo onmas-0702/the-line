@@ -97,7 +97,7 @@ function ToolButton({ icon: Icon, glyph, label, shortcut, onClick, disabled, tit
       disabled={disabled}
       title={title}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-sm transition disabled:cursor-not-allowed disabled:border-stone-200 disabled:bg-white disabled:text-stone-300 disabled:shadow-none ${
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium shadow-sm transition disabled:cursor-not-allowed disabled:border-stone-200 disabled:bg-white disabled:text-stone-300 disabled:shadow-none ${
         active ? "border-sky-600 bg-sky-600 text-white" : "border-sky-200 bg-white text-sky-800 hover:bg-sky-50"
       }`}
     >
@@ -105,7 +105,7 @@ function ToolButton({ icon: Icon, glyph, label, shortcut, onClick, disabled, tit
       {label}
       {shortcut && (
         <kbd
-          className={`rounded px-1 font-sans text-[9px] font-semibold ${
+          className={`rounded px-1 font-sans text-[0.5625rem] font-semibold ${
             active ? "bg-white/20 text-white" : "bg-sky-100 text-sky-700"
           } ${disabled ? "opacity-50" : ""}`}
         >
@@ -345,7 +345,7 @@ export default function MusicTrackLane({
   return (
     <div className="mt-1 rounded-lg bg-sky-50/60 p-1.5">
       <div className="mb-1 flex min-h-4 flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="sticky left-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-sky-700">
+        <span className="sticky left-1.5 inline-flex items-center gap-1 text-[0.625rem] font-semibold text-sky-700">
           <Music size={11} /> 배경음악 트랙
           <span className="font-medium text-sky-600">
             · {backgroundName || "배경음악"} · {TimeFormat.precise(trackStart)}~{TimeFormat.precise(trackEnd)} · 조각 {layout.length}개 · 볼륨{" "}
@@ -373,7 +373,7 @@ export default function MusicTrackLane({
                 onSelect(null);
                 onRemoveMusic();
               }}
-              className="ml-1 rounded-full border border-sky-300 bg-white px-1.5 py-px text-[10px] font-medium text-sky-700 hover:border-rose-300 hover:text-rose-600"
+              className="ml-1 rounded-full border border-sky-300 bg-white px-1.5 py-px text-[0.625rem] font-medium text-sky-700 hover:border-rose-300 hover:text-rose-600"
               title="배경음악을 통째로 빼요. 라이브러리에서 다시 고를 수 있어요"
             >
               배경음악 빼기
@@ -383,7 +383,7 @@ export default function MusicTrackLane({
             <button
               type="button"
               onClick={onReset}
-              className="ml-1 rounded-full border border-sky-300 bg-white px-1.5 py-px text-[10px] font-medium text-sky-700"
+              className="ml-1 rounded-full border border-sky-300 bg-white px-1.5 py-px text-[0.625rem] font-medium text-sky-700"
               title={resetTitle}
             >
               {resetLabel}
@@ -452,7 +452,7 @@ export default function MusicTrackLane({
             title={dissolveTitle}
           />
           {clipboard && (
-            <span className="text-[10px] text-sky-600/80">복사됨 · {TimeFormat.precise(clipboard.lengthSeconds)}</span>
+            <span className="text-[0.625rem] text-sky-600/80">복사됨 · {TimeFormat.precise(clipboard.lengthSeconds)}</span>
           )}
         </span>
       </div>
@@ -603,7 +603,7 @@ export default function MusicTrackLane({
                 <BowTie />
                 <DissolveHandle side="end" onMouseDown={(e) => actions.startDissolveDrag(e, piece.id, "end")} />
                 {(isSel || isResizing) && (
-                  <span className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-stone-800 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow">
+                  <span className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-stone-800 px-1.5 py-0.5 text-[0.625rem] font-semibold text-white shadow">
                     {MusicArrangement.frameLabel(fadeIn)}
                   </span>
                 )}
@@ -637,7 +637,7 @@ export default function MusicTrackLane({
       </div>
 
       {!isArranged && layout.length > 1 && (
-        <p className="mt-1 text-[10px] text-sky-700/70">
+        <p className="mt-1 text-[0.625rem] text-sky-700/70">
           곡이 짧아서 자동으로 {layout.length}번 이어졌어요. 조각을 골라 자르기·삭제·디졸브를 하면 원하는 대로 다듬을 수 있어요.
         </p>
       )}

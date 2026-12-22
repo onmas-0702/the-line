@@ -8,7 +8,7 @@ export const metadata = { title: AboutTheLine.TITLE };
 function SectionLabel({ tag, title }) {
   return (
     <div className="mb-5">
-      <p className="text-[11px] font-semibold tracking-[0.2em] text-night-500">{tag}</p>
+      <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-night-500">{tag}</p>
       <h2 className="mt-1 text-xl font-bold tracking-tight text-stone-900">{title}</h2>
     </div>
   );
@@ -24,8 +24,8 @@ export default function AboutPage() {
         style={{ backgroundImage: `url(${AboutTheLine.HERO_IMAGE})`, backgroundPosition: "center 62%" }}
       >
         <span aria-hidden className="absolute inset-0 -z-10 bg-black/55" />
-        <p className="text-[11px] font-semibold tracking-[0.25em] text-white/70">{AboutTheLine.TITLE}</p>
-        <h1 className="mt-3 break-keep text-[22px] font-bold leading-[1.4] tracking-tight sm:text-[34px]">
+        <p className="text-[0.6875rem] font-semibold tracking-[0.25em] text-white/70">{AboutTheLine.TITLE}</p>
+        <h1 className="mt-3 break-keep text-[1.375rem] font-bold leading-[1.4] tracking-tight sm:text-[2.125rem]">
           {AboutTheLine.HERO_LINES.map((line) => (
             <span key={line} className="block">
               {line}
@@ -52,7 +52,7 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 break-keep text-[15px] text-stone-600">
+        <p className="mt-5 break-keep text-[0.9375rem] text-stone-600">
           하나님과 나를, 말씀과 삶을, 사람과 사람을 잇는 선.
           <br />
           <span className="font-semibold text-stone-900">{AboutTheLine.LINES_CLOSING}</span>
@@ -63,27 +63,11 @@ export default function AboutPage() {
       <section className="grid gap-3 sm:grid-cols-2">
         {AboutTheLine.PRINCIPLES.map((item) => (
           <article key={item.title} className="rounded-3xl bg-stone-100 p-6">
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-night-500">{item.tag}</p>
+            <p className="text-[0.6875rem] font-semibold tracking-[0.2em] text-night-500">{item.tag}</p>
             <h2 className="mt-1 text-sm font-semibold text-stone-500">{item.title}</h2>
-            <p className="mt-4 break-keep text-[17px] font-semibold leading-relaxed text-stone-900">{item.text}</p>
+            <p className="mt-4 break-keep text-[1.0625rem] font-semibold leading-relaxed text-stone-900">{item.text}</p>
           </article>
         ))}
-      </section>
-
-      {/* 조직 */}
-      <section>
-        <SectionLabel tag="ORGANIZATION" title="조직" />
-        <ol className="relative ml-1.5 border-l border-stone-200">
-          {AboutTheLine.ORGANIZATION.map((role, index) => (
-            <li key={role} className="relative pb-5 pl-6 last:pb-0">
-              <span
-                aria-hidden
-                className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${index === 0 ? "bg-night-600" : "border border-night-300 bg-white"}`}
-              />
-              <span className={`text-[15px] ${index === 0 ? "font-bold text-stone-900" : "font-medium text-stone-700"}`}>{role}</span>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* 기본 정보 */}
@@ -93,7 +77,7 @@ export default function AboutPage() {
           {AboutTheLine.FACTS.map((fact) => (
             <div key={fact.label} className="flex items-center justify-between gap-4 py-4">
               <dt className="text-sm text-stone-500">{fact.label}</dt>
-              <dd className="text-right text-[15px] font-semibold text-stone-900">
+              <dd className="text-right text-[0.9375rem] font-semibold text-stone-900">
                 {fact.href ? (
                   <a href={fact.href} className="inline-flex items-center gap-1 hover:text-night-600">
                     {fact.value}
@@ -113,7 +97,7 @@ export default function AboutPage() {
         className="flex items-center justify-between rounded-3xl border border-stone-200 px-6 py-5 transition hover:border-stone-300 hover:bg-stone-50"
       >
         <span>
-          <span className="block text-[11px] font-semibold tracking-[0.2em] text-night-500">NEXT</span>
+          <span className="block text-[0.6875rem] font-semibold tracking-[0.2em] text-night-500">NEXT</span>
           <span className="mt-1 block text-base font-bold text-stone-900">{TheLineManagement.TITLE}</span>
         </span>
         <ChevronRight size={20} className="text-stone-400" aria-hidden />

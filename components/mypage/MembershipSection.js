@@ -175,7 +175,7 @@ export default function MembershipSection() {
             ))}
           </ul>
         )}
-        <p className="mt-3 text-[11px] text-stone-400">
+        <p className="mt-3 text-[0.6875rem] text-stone-400">
           환불·결제 문의는 <Link href={SupportContact.PATH} className="underline">고객지원</Link>으로 알려 주세요.
         </p>
       </section>

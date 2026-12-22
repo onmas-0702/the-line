@@ -71,7 +71,7 @@ function BannerFields({ title, onTitle, link, onLink, disabled }) {
             className={`${INPUT} pl-9`}
           />
         </div>
-        <p className="mt-1 text-[11px] text-stone-400">{BannerLink.GUIDE}</p>
+        <p className="mt-1 text-[0.6875rem] text-stone-400">{BannerLink.GUIDE}</p>
       </div>
     </div>
   );
@@ -197,7 +197,7 @@ function BannerRow({ banner, index, count, busy, onMove, onToggle, onEdit, onDel
         <BannerPicture imageUrl={banner.imageUrl} title={banner.title} className="w-36 shrink-0 sm:w-44" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-stone-800">{banner.title || "글 없음"}</p>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-stone-400">
+          <p className="mt-0.5 flex items-center gap-1 truncate text-[0.6875rem] text-stone-400">
             {banner.hasLink ? (
               <>
                 {banner.isExternal ? <ExternalLink size={11} /> : <Link2 size={11} />}
@@ -208,7 +208,7 @@ function BannerRow({ banner, index, count, busy, onMove, onToggle, onEdit, onDel
             )}
           </p>
           <span
-            className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+            className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${
               banner.isActive ? "bg-emerald-50 text-emerald-700" : "bg-stone-100 text-stone-500"
             }`}
           >

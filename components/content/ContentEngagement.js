@@ -350,7 +350,7 @@ function CommentPanel({ item, tone, comments, allComments, onChange: setComments
                 <Send size={15} strokeWidth={1.5} />
               </button>
             </div>
-            <p className={`mt-1 text-right text-[11px] ${tone.muted}`}>
+            <p className={`mt-1 text-right text-[0.6875rem] ${tone.muted}`}>
               {draft.length}/{CommentDraft.MAX_LENGTH}
             </p>
             {error && <p className="text-xs text-red-400">{error}</p>}

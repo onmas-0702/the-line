@@ -56,7 +56,7 @@ export default function PlatformFooter() {
         <InfoLine label={info.businessNumberLabel || "사업자등록번호"} value={info.businessNumber} placeholder="준비 중" />
         <InfoLine label="통신판매업 신고" value={info.mailOrderNumber} placeholder="준비 중" />
         <InfoLine label="주소" value={info.address} />
-        <InfoLine label="전화" value={info.phone} href={info.phone ? `tel:${info.phone}` : undefined} />
+        {info.phone && <InfoLine label="전화" value={info.phone} href={`tel:${info.phone}`} />}
         <InfoLine label="이메일" value={info.email} href={info.email ? `mailto:${info.email}` : undefined} />
         <InfoLine label="호스팅 제공자" value={info.hostingProvider} />
       </div>
@@ -70,7 +70,7 @@ export default function PlatformFooter() {
         </ul>
       </details>
 
-      <p className="mt-5 text-[11px] text-stone-400">
+      <p className="mt-5 text-[0.6875rem] text-stone-400">
         © {new Date().getFullYear()} {info.companyName || PLATFORM_TITLE}. All rights reserved.
       </p>
     </footer>

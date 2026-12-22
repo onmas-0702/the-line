@@ -24,7 +24,7 @@ export default function ScriptAttachField({ value, onChange, onReject, disabled 
         ) : (
           <>원고 파일을 끌어다 놓거나 눌러서 고르세요 (.txt, .docx, .pdf, .hwp)</>
         )}
-        {name && <span className="text-[11px] text-stone-400">다른 파일을 놓으면 바뀌어요</span>}
+        {name && <span className="text-[0.6875rem] text-stone-400">다른 파일을 놓으면 바뀌어요</span>}
       </FileDropZone>
       {value.mode === "remove" && (
         <p className="mt-1.5 text-xs text-stone-500">저장하면 원고 &quot;{value.currentName}&quot;이(가) 빠져요.</p>

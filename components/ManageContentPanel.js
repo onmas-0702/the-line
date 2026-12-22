@@ -201,7 +201,7 @@ function EditForm({ item, onCancel, onSave }) {
             }
           />
         )}
-        <p className="text-[11px] text-stone-400">
+        <p className="text-[0.6875rem] text-stone-400">
           지금 {item.duration}
           {workbench.isDirty && <span className="text-night-700"> · 오디오가 바뀌었어요(저장하면 반영돼요)</span>}
         </p>
@@ -318,7 +318,7 @@ function VisibilityBadge({ item, isOpen, onToggle }) {
       onClick={onToggle}
       aria-expanded={isOpen}
       title="공개 상태 바꾸기"
-      className={`mt-1.5 inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset transition ${tone}`}
+      className={`mt-1.5 inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ring-1 ring-inset transition ${tone}`}
     >
       <Icon size={12} className="shrink-0" aria-hidden />
       <span className="truncate">{text}</span>

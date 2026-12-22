@@ -67,7 +67,7 @@ export function SavedDraftsList({ drafts }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-stone-800">
                     {draft.title}
-                    {isCurrent && <span className="ml-1.5 text-[11px] font-normal text-night-600">(지금 작업 중)</span>}
+                    {isCurrent && <span className="ml-1.5 text-[0.6875rem] font-normal text-night-600">(지금 작업 중)</span>}
                   </p>
                   <p className="text-xs text-stone-400">
                     {savedLabel(draft.updatedAt)} 저장 · 클립 {draft.clipCount}개

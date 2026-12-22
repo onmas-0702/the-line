@@ -116,7 +116,7 @@ export default function MemberAdminView() {
             <p className="py-16 text-center text-sm text-stone-400">조건에 맞는 회원이 없어요.</p>
           ) : (
             <>
-              <div className="hidden grid-cols-[1.6fr_0.7fr_1fr_0.8fr_0.8fr] gap-2 border-b border-stone-100 px-4 py-2 text-[11px] font-medium text-stone-400 sm:grid">
+              <div className="hidden grid-cols-[1.6fr_0.7fr_1fr_0.8fr_0.8fr] gap-2 border-b border-stone-100 px-4 py-2 text-[0.6875rem] font-medium text-stone-400 sm:grid">
                 <span>회원</span>
                 <span>구분</span>
                 <span>구독</span>
@@ -150,7 +150,7 @@ export default function MemberAdminView() {
 function StatCard({ label, value, tone = "stone" }) {
   return (
     <div className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
-      <p className="text-[11px] text-stone-500">{label}</p>
+      <p className="text-[0.6875rem] text-stone-500">{label}</p>
       <p className={`mt-0.5 text-xl font-semibold tabular-nums ${tone === "rose" ? "text-rose-600" : "text-stone-900"}`}>{value.toLocaleString("ko-KR")}</p>
     </div>
   );
@@ -164,7 +164,7 @@ const TIER_STYLE = {
 };
 
 function TierBadge({ member }) {
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${TIER_STYLE[member.tierLabel]}`}>{member.tierLabel}</span>;
+  return <span className={`inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${TIER_STYLE[member.tierLabel]}`}>{member.tierLabel}</span>;
 }
 
 function MemberRow({ member, isSelected, onSelect }) {
@@ -180,7 +180,7 @@ function MemberRow({ member, isSelected, onSelect }) {
         <span className="min-w-0">
           <span className="block truncate text-sm font-medium text-stone-900">
             {member.displayName}
-            {member.reportedCount > 0 && <span className="ml-1.5 text-[11px] font-normal text-rose-500">신고 {member.reportedCount}</span>}
+            {member.reportedCount > 0 && <span className="ml-1.5 text-[0.6875rem] font-normal text-rose-500">신고 {member.reportedCount}</span>}
           </span>
           <span className="block truncate text-xs text-stone-500">{member.email}</span>
         </span>
@@ -196,7 +196,7 @@ function MemberRow({ member, isSelected, onSelect }) {
 }
 
 function Pager({ view, onPage }) {
-  if (view.pageCount <= 1) return <p className="border-t border-stone-100 px-4 py-2 text-[11px] text-stone-400">{view.total}명</p>;
+  if (view.pageCount <= 1) return <p className="border-t border-stone-100 px-4 py-2 text-[0.6875rem] text-stone-400">{view.total}명</p>;
   return (
     <div className="flex items-center justify-between border-t border-stone-100 px-4 py-2 text-xs text-stone-500">
       <span>
@@ -332,7 +332,7 @@ function MemberDetail({ member, onClose, onChanged }) {
       ) : isSuspending ? (
         <form onSubmit={suspend} className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/40 p-3">
           <p className="text-xs font-semibold text-stone-900">이 회원의 이용을 정지할까요?</p>
-          <p className="text-[11px] leading-relaxed text-stone-600">정지하면 로그인할 수 없고, 이미 열려 있는 화면도 길어야 1시간 안에 로그아웃돼요. 언제든 풀 수 있어요.</p>
+          <p className="text-[0.6875rem] leading-relaxed text-stone-600">정지하면 로그인할 수 없고, 이미 열려 있는 화면도 길어야 1시간 안에 로그아웃돼요. 언제든 풀 수 있어요.</p>
           <textarea
             value={draft.reason}
             onChange={(e) => setDraft(draft.with({ reason: e.target.value }))}
@@ -401,7 +401,7 @@ function MemberTrial({ member, onChanged }) {
         <Gift size={14} className="text-night-700" />
         <p className="text-xs font-semibold text-stone-900">체험 멤버십 (테스트용)</p>
       </div>
-      <p className="text-[11px] leading-relaxed text-stone-600">
+      <p className="text-[0.6875rem] leading-relaxed text-stone-600">
         {active
           ? `${MemberRecord.date(member.endsAt)}까지 체험 중이에요. 기간을 다시 고르면 오늘부터 새로 계산해요.`
           : "결제 없이 정한 기간 동안 구독자와 같은 혜택을 줘요. 기간이 지나면 저절로 일반 회원으로 돌아가요."}
@@ -432,7 +432,7 @@ function MemberTrial({ member, onChanged }) {
         </button>
       </div>
       {message && (
-        <p role="status" className="text-[11px] text-stone-700">
+        <p role="status" className="text-[0.6875rem] text-stone-700">
           {message}
         </p>
       )}
@@ -513,7 +513,7 @@ function MemberPayments({ member }) {
                     placeholder="환불 사유"
                     className="w-full rounded-md border border-stone-300 bg-white px-2 py-1 text-xs outline-none"
                   />
-                  <p className="text-[11px] text-rose-700">환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝나요.</p>
+                  <p className="text-[0.6875rem] text-rose-700">환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝나요.</p>
                   <div className="flex gap-1">
                     <button type="button" onClick={() => setRefunding(null)} className="flex-1 rounded-full border border-stone-300 bg-white py-1">
                       취소

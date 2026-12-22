@@ -35,7 +35,7 @@ export default function NotificationBell({ className, iconOnly = false, withLabe
       <Bell size={iconOnly ? 16 : 15} strokeWidth={withLabel ? 1.5 : 2} aria-hidden />
       {withLabel && "알림"}
       {badge && (
-        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold leading-none text-white">
+        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[0.625rem] font-semibold leading-none text-white">
           {badge}
         </span>
       )}

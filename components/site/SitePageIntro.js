@@ -8,7 +8,7 @@ export default function SitePageIntro({ eyebrow, lines, link, children }) {
   return (
     <section className="px-6 py-12 text-center sm:py-16">
       {eyebrow && <p className="mb-3 text-sm font-semibold text-night-500">{eyebrow}</p>}
-      <h1 className="break-keep text-balance text-[21px] font-bold leading-snug tracking-tight text-stone-900 sm:text-[28px]">
+      <h1 className="break-keep text-balance text-[1.3125rem] font-bold leading-snug tracking-tight text-stone-900 sm:text-[1.75rem]">
         {lines.map((line) => (
           <span key={line} className="block">
             {line}
