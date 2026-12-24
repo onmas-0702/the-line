@@ -3,12 +3,13 @@ import { Check } from "lucide-react";
 import { SiteText, SloganHeader } from "@/components/site/SiteType";
 import MembershipCta from "@/components/subscription/MembershipCta";
 import { MemberGuide } from "@/lib/memberGuide";
+import { ServerViewer } from "@/lib/supabaseServer";
 
 export const metadata = { title: MemberGuide.TITLE };
 
 // 회원 안내(서브 메뉴 "참여 > 회원 안내") — 후원회원 · 멤버십 회원 · 일반회원. 문구는 lib/memberGuide.js.
-export default function MembersPage() {
-  const types = MemberGuide.types();
+export default async function MembersPage() {
+  const types = MemberGuide.typesFor(await ServerViewer.current());
 
   return (
     <>
