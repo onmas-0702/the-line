@@ -16,7 +16,6 @@ export default function PricingView({ viewer: viewerData, plans: planData, isRen
   const features = useFeatures();
   const viewer = useMemo(() => Viewer.fromJSON(viewerData), [viewerData]);
   const plans = useMemo(() => planData.map((p) => new Plan(p)), [planData]);
-  const monthly = plans.find((p) => !p.isYearly);
   const [selectedCode, setSelectedCode] = useState(plans.find((p) => p.isYearly)?.code || plans[0]?.code);
   const [agreed, setAgreed] = useState(false);
   const [message, setMessage] = useState("");
@@ -122,7 +121,6 @@ export default function PricingView({ viewer: viewerData, plans: planData, isRen
           <div className={`grid gap-3 ${plans.length > 1 ? "grid-cols-2" : ""}`}>
             {plans.map((plan) => {
               const active = plan.code === selected?.code;
-              const savings = plan.savingsAgainst(monthly);
               return (
                 <button
                   key={plan.code}
@@ -140,7 +138,6 @@ export default function PricingView({ viewer: viewerData, plans: planData, isRen
                   </p>
                   <p className="mt-1 text-lg font-semibold text-stone-900">{plan.priceLabel}</p>
                   <p className="text-xs text-stone-400">/ {plan.intervalLabel}</p>
-                  {savings > 0 && <p className="mt-2 text-xs font-medium text-night-700">{savings.toLocaleString("ko-KR")}원 절약</p>}
                 </button>
               );
             })}
