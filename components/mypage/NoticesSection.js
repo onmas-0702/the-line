@@ -49,10 +49,10 @@ function NoticeWriter() {
   return <NoticeEditor repo={repo} showHeading={false} />;
 }
 
-/** 구독자 — 공지 읽기. */
+/** 멤버십 회원 — 회원 전용 공지 읽기. */
 function NoticeList() {
   const repos = useMyPageRepos();
-  const { result, isLoading } = useLoaded(() => repos.notices.list(), [repos]);
+  const { result, isLoading } = useLoaded(() => repos.notices.listForMembers(), [repos]);
   const notices = result?.notices || [];
   const [openId, setOpenId] = useState(null);
 

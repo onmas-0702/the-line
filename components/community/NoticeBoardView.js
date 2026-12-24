@@ -2,21 +2,11 @@
 // 데이터는 페이지가 lib/community.js의 NoticeRepository로 읽어서 넘깁니다.
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Lock, Pin } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pin } from "lucide-react";
 import { SiteText } from "@/components/site/SiteType";
-import { AuthPaths } from "@/lib/auth";
 import { NoticeBoard } from "@/lib/community";
 
 const BUTTON = "inline-flex rounded-full border border-stone-300 bg-white px-5 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50";
-
-function AudienceBadge({ notice }) {
-  if (!notice.audienceBadge) return null;
-  return (
-    <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-stone-100 px-1.5 py-0.5 text-[0.6875rem] font-medium text-stone-600">
-      <Lock size={10} aria-hidden /> {notice.audienceBadge}
-    </span>
-  );
-}
 
 function NoticeRow({ notice, number }) {
   return (
@@ -28,7 +18,6 @@ function NoticeRow({ notice, number }) {
         <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
           <span className="flex min-w-0 flex-1 items-center gap-1.5">
             <span className={`truncate text-[1.0094rem] text-stone-800 ${notice.isPinned ? "font-semibold" : ""}`}>{notice.title}</span>
-            <AudienceBadge notice={notice} />
             {notice.isRecent && <span className="shrink-0 text-[0.6875rem] font-bold text-night-500">NEW</span>}
           </span>
           <time className="shrink-0 text-xs tabular-nums text-stone-400 sm:text-sm">{notice.dateLabel}</time>
@@ -69,7 +58,7 @@ function Pagination({ board }) {
   );
 }
 
-export function NoticeBoardView({ result, isSignedIn }) {
+export function NoticeBoardView({ result }) {
   const { board } = result;
   const empty = !result.ok ? "공지사항을 불러오지 못했습니다. 잠시 뒤 다시 열어 주시기 바랍니다." : "등록된 공지사항이 없습니다.";
   return (
@@ -86,15 +75,6 @@ export function NoticeBoardView({ result, isSignedIn }) {
           <p className="break-keep py-16 text-center text-sm text-stone-500">{empty}</p>
         )}
       </div>
-      {!isSignedIn && (
-        <p className="mt-4 break-keep text-sm text-stone-500">
-          회원 전용 공지는{" "}
-          <Link href={AuthPaths.login(NoticeBoard.PATH)} className="font-medium text-night-700 underline underline-offset-2">
-            로그인
-          </Link>
-          하면 볼 수 있습니다.
-        </p>
-      )}
       <Pagination board={board} />
     </div>
   );
@@ -127,8 +107,8 @@ export function NoticeArticle({ notice, newer, older }) {
       <article className="mt-3 border-t-2 border-night-600">
         <header className="border-b border-stone-200 px-1 py-5 sm:px-3">
           <h1 className={`break-keep [overflow-wrap:anywhere] ${SiteText.item}`}>{notice.title}</h1>
-          <p className="mt-2 flex items-center gap-2 text-sm tabular-nums text-stone-400">
-            {notice.dateLabel} <AudienceBadge notice={notice} />
+          <p className="mt-2 text-sm tabular-nums text-stone-400">
+            {notice.dateLabel}
           </p>
         </header>
         <p className="min-h-40 whitespace-pre-wrap px-1 py-7 text-[1.0094rem] leading-relaxed text-stone-700 [overflow-wrap:anywhere] sm:px-3">{notice.body}</p>
@@ -142,20 +122,15 @@ export function NoticeArticle({ notice, newer, older }) {
   );
 }
 
-/** 지워졌거나 볼 권한이 없는 공지 — 어느 쪽인지는 알려 주지 않습니다(DB가 구분해 주지 않음). */
-export function NoticeUnavailable({ ok, isSignedIn, path }) {
+/** 지워졌거나 회원 전용으로 바뀐 공지. */
+export function NoticeUnavailable({ ok }) {
   return (
     <div className="px-4 pt-10">
       <h1 className={SiteText.pageTitle}>{NoticeBoard.TITLE}</h1>
       <div className="mt-6 border-b border-t-2 border-b-stone-200 border-t-night-600 py-16 text-center">
         <p className="break-keep text-sm leading-relaxed text-stone-600">
-          {ok ? "삭제되었거나 회원 전용인 공지입니다." : "공지를 불러오지 못했습니다. 잠시 뒤 다시 열어 주시기 바랍니다."}
+          {ok ? "삭제되었거나 공지사항에서 볼 수 없는 글입니다." : "공지를 불러오지 못했습니다. 잠시 뒤 다시 열어 주시기 바랍니다."}
         </p>
-        {ok && !isSignedIn && (
-          <Link href={AuthPaths.login(path)} className="mt-5 inline-flex rounded-full bg-night-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-night-600">
-            로그인하고 보기
-          </Link>
-        )}
       </div>
       <BackToList />
     </div>
