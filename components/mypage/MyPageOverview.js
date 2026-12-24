@@ -38,7 +38,7 @@ export default function MyPageOverview() {
         </dl>
         <div className="mt-4 flex gap-3 text-xs">
           <Link href={AuthPaths.UPDATE_PASSWORD} className="text-stone-500 hover:underline">
-            비밀번호 바꾸기
+            비밀번호 변경
           </Link>
         </div>
       </section>

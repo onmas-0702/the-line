@@ -6,13 +6,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CreditCard, Receipt } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { BillingApi, MembershipRepository, MembershipSummary } from "@/lib/billing";
-import { SubscriptionPaths } from "@/lib/subscription";
+import { FeatureKey } from "@/lib/features";
+import { MembershipOffer, SubscriptionPaths } from "@/lib/subscription";
 import { SupportContact } from "@/lib/support";
+import { YearlyRenewal } from "@/lib/yearlyRenewal";
 
 export default function MembershipSection() {
   const viewer = useViewer();
+  const isPaymentOpen = useFeatures().isOn(FeatureKey.MEMBERSHIP_PAYMENT);
   const [repo] = useState(() => new MembershipRepository());
   const [state, setState] = useState(null); // { summary, payments }
   const [isConfirming, setIsConfirming] = useState(false);
@@ -88,12 +92,13 @@ export default function MembershipSection() {
         {!summary.autoRenew && summary.isActive && (
           <p className="rounded-lg bg-stone-100 px-3 py-2 text-xs text-stone-600">
             연간 멤버십은 1회 결제이므로 자동으로 다시 결제되지 않습니다. 이용 종료일 전에 재결제하시면 지속적으로 참여 가능합니다.
+            {YearlyRenewal.appliesTo(summary) && !summary.canRenew && ` 재결제는 이용 종료일 ${YearlyRenewal.OPEN_DAYS}일 전부터 할 수 있습니다.`}
           </p>
         )}
-        {summary.cancelAtPeriodEnd && summary.isActive && (
-          <p className="rounded-lg bg-stone-100 px-3 py-2 text-xs text-stone-600">
-            해지를 예약했습니다. {date(summary.periodEnd)}까지 이용할 수 있고, 그 뒤로는 결제되지 않습니다.
-          </p>
+        {summary.canRenew && isPaymentOpen && (
+          <Link href={SubscriptionPaths.PRICING} className="block w-full rounded-full bg-night-700 py-2 text-center text-sm font-semibold text-white">
+            {MembershipOffer.RENEW_LABEL}하기
+          </Link>
         )}
         {message && (
           <p role="status" className="rounded-lg bg-night-50 px-3 py-2 text-xs text-night-800">

@@ -465,7 +465,11 @@ function MemberPayments({ member }) {
     setBusy(false);
     if (!result.ok) return setMessage(result.message);
     setRefunding(null);
-    setMessage("환불했습니다. 이 회원의 멤버십은 끝났습니다. 새로고침하면 상태가 바뀌어 보입니다.");
+    setMessage(
+      result.keepsMembership
+        ? "재결제를 환불했습니다. 지금 이용 기간은 그대로입니다."
+        : "환불했습니다. 이 회원의 멤버십은 끝났습니다. 새로고침하면 상태가 바뀌어 보입니다."
+    );
     const reloaded = await MemberAdminApi.payments(member.id);
     if (reloaded.ok) setPayments(reloaded.payments);
   }
@@ -513,7 +517,11 @@ function MemberPayments({ member }) {
                     placeholder="환불 사유"
                     className="w-full rounded-md border border-stone-300 bg-white px-2 py-1 text-xs outline-none"
                   />
-                  <p className="text-[0.6875rem] text-rose-700">환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝납니다.</p>
+                  <p className="text-[0.6875rem] text-rose-700">
+                    {p.isUpcoming
+                      ? "아직 시작하지 않은 재결제입니다. 전액만 환불할 수 있고, 지금 이용 기간은 그대로입니다."
+                      : "환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝납니다."}
+                  </p>
                   <div className="flex gap-1">
                     <button type="button" onClick={() => setRefunding(null)} className="flex-1 rounded-full border border-stone-300 bg-white py-1">
                       취소

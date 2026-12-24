@@ -22,10 +22,10 @@ export default async function PricingCompletePage({ searchParams }) {
   return (
     <div className="mx-auto max-w-md space-y-4 py-10 text-center">
       {ok ? <CheckCircle2 size={40} className="mx-auto text-emerald-500" /> : <XCircle size={40} className="mx-auto text-rose-500" />}
-      <h1 className="text-lg font-semibold text-stone-900">{ok ? "멤버십 가입을 마쳤습니다" : "결제를 마치지 못했습니다"}</h1>
+      <h1 className="text-lg font-semibold text-stone-900">{ok ? "멤버십 결제를 마쳤습니다" : "결제를 마치지 못했습니다"}</h1>
       <p className="text-sm leading-relaxed text-stone-500">
         {ok
-          ? "지금부터 멤버십 회원입니다. 다음 결제일과 결제 내역은 아래 버튼에서 확인할 수 있습니다."
+          ? "THE LINE과 함께해 주셔서 감사합니다. 이용 기간과 결제 내역은 아래 버튼에서 확인할 수 있습니다."
           : message || "카드 등록이나 결제가 취소되었습니다. 결제된 금액은 없습니다."}
       </p>
       <div className="flex justify-center gap-2 pt-2">

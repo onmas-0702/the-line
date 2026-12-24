@@ -11,7 +11,8 @@ import { MemberGuide } from "@/lib/memberGuide";
 import { MyPageMenu } from "@/lib/myPage";
 import { MembershipOffer, PaymentGateway, Plan, SubscriptionPaths, SubscriptionTerms } from "@/lib/subscription";
 
-export default function PricingView({ viewer: viewerData, plans: planData }) {
+/** isRenewal: 연간 회원의 재결제 — 연간만 보이고 제목·버튼이 재결제로 바뀝니다. */
+export default function PricingView({ viewer: viewerData, plans: planData, isRenewal = false }) {
   const features = useFeatures();
   const viewer = useMemo(() => Viewer.fromJSON(viewerData), [viewerData]);
   const plans = useMemo(() => planData.map((p) => new Plan(p)), [planData]);
@@ -26,7 +27,8 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
   const gateway = useMemo(() => PaymentGateway.current(features), [features]);
   const isPending = gateway.isPending; // 결제를 열기 전 — 화면은 같고 결제 부분만 "(준비중)"
-  const canStart = !isPending && AccessPolicy.canStartSubscription(viewer);
+  const actionLabel = isRenewal ? MembershipOffer.RENEW_LABEL : MembershipOffer.JOIN_LABEL;
+  const canStart = !isPending && (isRenewal || AccessPolicy.canStartSubscription(viewer));
   const needsPhone = Boolean(gateway.needsPhone?.(selected));
   // 연간 1회 결제는 결제창을 미리 준비해 둡니다(누른 뒤 기다렸다가 열면 브라우저가 팝업을 막음).
   const [prepared, setPrepared] = useState(null); // { planCode, prepared } | null
@@ -93,8 +95,10 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
   return (
     <div className="mx-auto max-w-md space-y-6 py-6">
       <div className="text-center">
-        <h1 className="text-xl font-semibold text-stone-900">{MembershipOffer.JOIN_LABEL}</h1>
-        <p className="mt-2 text-sm text-stone-500">정관에 동의하고 THE LINE의 사업에 함께하는 회원입니다.</p>
+        <h1 className="text-xl font-semibold text-stone-900">{actionLabel}</h1>
+        <p className="mt-2 break-keep text-sm text-stone-500">
+          {isRenewal ? "지금 이용 기간이 끝난 뒤부터 1년이 이어집니다." : "정관에 동의하고 THE LINE의 사업에 함께하는 회원입니다."}
+        </p>
       </div>
 
       <ul className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4">
@@ -115,7 +119,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={`grid gap-3 ${plans.length > 1 ? "grid-cols-2" : ""}`}>
             {plans.map((plan) => {
               const active = plan.code === selected?.code;
               const savings = plan.savingsAgainst(monthly);
@@ -152,8 +156,10 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
               </ul>
               <label className={`mt-3 flex items-start gap-2 text-xs ${isPending ? "text-stone-400" : "text-stone-700"}`}>
                 <input type="checkbox" disabled={isPending} checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-night-700" />
-                위 내용과 <Link href="/terms" className="underline">이용약관</Link>·환불정책을 확인했고{" "}
-                {gateway.isRecurring && !selected.isYearly ? "정기결제에" : "결제에"} 동의합니다.
+                <span className="break-keep">
+                  위 내용과 <Link href="/terms" className="underline">이용약관</Link>·환불정책을 확인했고{" "}
+                  {gateway.isRecurring && !selected.isYearly ? "정기결제에" : "결제에"} 동의합니다.
+                </span>
               </label>
             </div>
           )}
@@ -181,7 +187,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
 
           {isPending ? (
             <button type="button" disabled className="w-full cursor-not-allowed rounded-xl bg-stone-200 py-3 text-sm font-semibold text-stone-500">
-              {MembershipOffer.JOIN_LABEL}하기 {MembershipOffer.PENDING_LABEL}
+              {actionLabel}하기 {MembershipOffer.PENDING_LABEL}
             </button>
           ) : canStart ? (
             <button
@@ -190,7 +196,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
               disabled={busy}
               className="w-full rounded-xl bg-night-700 py-3 text-sm font-semibold text-white transition hover:bg-night-800 disabled:opacity-60"
             >
-              {busy ? "결제창을 여는 중…" : selected ? `${selected.priceLabel} ${MembershipOffer.JOIN_LABEL}하기` : `${MembershipOffer.JOIN_LABEL}하기`}
+              {busy ? "결제창을 여는 중…" : selected ? `${selected.priceLabel} ${actionLabel}하기` : `${actionLabel}하기`}
             </button>
           ) : (
             <Link
