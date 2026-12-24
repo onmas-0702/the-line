@@ -33,7 +33,7 @@ export function useChannelImageEditor(slot) {
       setPending({ blob, url: URL.createObjectURL(blob) });
     } catch (err) {
       setPending(null);
-      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
     } finally {
       setIsProcessing(false);
     }
@@ -50,7 +50,7 @@ export function useChannelImageEditor(slot) {
       } else {
         const result = await repos.siteSettings.uploadImage(slot, pending.blob);
         if (!result.ok) {
-          setError(`적용에 실패했어요: ${result.reason}`);
+          setError(`적용에 실패했습니다: ${result.reason}`);
           return;
         }
         setChannelImage(slot, result.url);
@@ -133,7 +133,7 @@ export function ImageEditOverlay({ slot, compact = false, className = "" }) {
           <button
             type="button"
             onClick={() => {
-              if (window.confirm(`${slot.label}를 지울까요?`)) editor.remove();
+              if (window.confirm(`${slot.label}를 지우시겠습니까?`)) editor.remove();
             }}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/70"
             aria-label={`${slot.label} 삭제`}
@@ -149,7 +149,7 @@ export function ImageEditOverlay({ slot, compact = false, className = "" }) {
             <p className="text-sm font-semibold text-stone-900">{slot.label} 변경</p>
             {editor.pending && (
               <>
-                <p className="mt-1 text-xs text-stone-500">이렇게 들어가요. {slot.spec.ratioLabel}에 맞게 가운데를 기준으로 잘랐어요.</p>
+                <p className="mt-1 text-xs text-stone-500">이렇게 들어갑니다. {slot.spec.ratioLabel}에 맞게 가운데를 기준으로 잘랐습니다.</p>
                 <SlotPreview slot={slot} url={editor.pending.url} className="mt-3" />
               </>
             )}
@@ -205,7 +205,7 @@ export function ChannelImagePanel({ slot }) {
         {editor.pending && (
           <div className={previewWidth}>
             <SlotPreview slot={slot} url={editor.pending.url} />
-            <p className="mt-1.5 text-center text-[0.6875rem] text-stone-400">새 이미지 (이렇게 들어가요)</p>
+            <p className="mt-1.5 text-center text-[0.6875rem] text-stone-400">새 이미지 (이렇게 들어갑니다)</p>
           </div>
         )}
       </div>
@@ -251,7 +251,7 @@ export function ChannelImagePanel({ slot }) {
       {editor.error && <p className="mt-3 text-xs text-red-600">{editor.error}</p>}
       {editor.applied && !editor.error && (
         <p className="mt-3 flex items-center gap-1.5 text-xs text-emerald-600">
-          <CheckCircle2 size={13} /> {slot.label}가 적용됐어요.
+          <CheckCircle2 size={13} /> {slot.label}가 적용됐습니다.
         </p>
       )}
     </div>

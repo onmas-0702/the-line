@@ -18,7 +18,7 @@ export default function WallpaperFramePicker({
   disabled = false,
   spec = GalleryUpload.WALLPAPER,
   label = "모바일 배경",
-  hint = "흰 틀을 끌어 휴대폰 배경으로 쓸 부분을 골라 주세요.",
+  hint = "흰 틀을 끌어 휴대폰 배경으로 쓸 부분을 골라 주시기 바랍니다.",
 }) {
   const boxRef = useRef(null);
   const dragRef = useRef(null);

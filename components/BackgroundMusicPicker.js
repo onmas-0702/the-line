@@ -34,7 +34,7 @@ function OfficialSampleLibrary({ selectedTrackId, onSelect }) {
   return (
     <div className="space-y-2">
       <p className="text-xs text-stone-400">
-        운영 채널이 모든 채널에 공개한 배경음악이에요. 공용 라이브러리가 열리면 여기에 실제 곡이 채워져요.
+        운영 채널이 모든 채널에 공개한 배경음악입니다. 공용 라이브러리가 열리면 여기에 실제 곡이 채워집니다.
       </p>
       {officialBackgroundThemes.map((theme) => {
         const isOpen = openThemeId === theme.id;
@@ -139,7 +139,7 @@ export default function BackgroundMusicPicker({ selectedTrackId, onSelect, volum
     previewingId,
     onPreview: togglePreview,
     onUpload: upload,
-    uploadNotice: isSupabaseConfigured ? "" : "서버가 아직 연결되지 않아 지금은 이름만 이 브라우저에 임시로 기록돼요.",
+    uploadNotice: isSupabaseConfigured ? "" : "서버가 아직 연결되지 않아 지금은 이름만 이 브라우저에 임시로 기록됩니다.",
     onDelete: remove,
     onReclassify: (track, classification) => updatePersonalTrackTags(track.id, classification.toTags()),
   };
@@ -178,8 +178,8 @@ export default function BackgroundMusicPicker({ selectedTrackId, onSelect, volum
             {...ownLibraryProps}
             description={
               activeSection.id === LibrarySection.ADMIN.id
-                ? "운영 채널의 배경음악 보관함이에요. 악기와 분위기로 분류해서 올리고, 여기 올린 곡은 나중에 공용 라이브러리로 다른 채널과 나눌 수 있어요."
-                : "이 채널이 직접 올려서 쓰는 배경음악 보관함이에요. 다른 채널에는 보이지 않아요."
+                ? "운영 채널의 배경음악 보관함입니다. 악기와 분위기로 분류해서 올리고, 여기 올린 곡은 나중에 공용 라이브러리로 다른 채널과 나눌 수 있습니다."
+                : "이 채널이 직접 올려서 쓰는 배경음악 보관함입니다. 다른 채널에는 보이지 않습니다."
             }
           />
         )}

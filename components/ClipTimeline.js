@@ -674,9 +674,9 @@ export default function ClipTimeline({
   const isSelectMode = mode === MODE.SELECT;
 
   const modeHint = isCut
-    ? "빨간 표시선이 있는 곳을 누르면 정확히 그 자리에서 잘려요. 재생선 가까이 가면 재생선에 붙어요. (Esc: 그만)"
+    ? "빨간 표시선이 있는 곳을 누르면 정확히 그 자리에서 잘립니다. 재생선 가까이 가면 재생선에 붙습니다. (Esc: 그만)"
     : isRoll
-    ? "붙어 있는 두 클립 사이의 노란 경계를 좌우로 끌면, 한쪽이 늘어난 만큼 다른 쪽이 줄어요. 전체 길이는 그대로예요. (Esc: 그만)"
+    ? "붙어 있는 두 클립 사이의 노란 경계를 좌우로 끌면, 한쪽이 늘어난 만큼 다른 쪽이 줄어듭니다. 전체 길이는 그대로입니다. (Esc: 그만)"
     : "";
 
   return (
@@ -773,7 +773,7 @@ export default function ClipTimeline({
 
       <p className={`mt-2 text-xs ${isCut ? "text-red-600" : isRoll ? "text-amber-700" : "text-stone-400"}`}>
         {modeHint ||
-          "클립이나 배경음악의 가장자리를 잡고 좌우로 끌면 길이를 바꿀 수 있어요(오른쪽으로 당기면 숨은 부분이 나타나요). 클립 가운데를 끌면 순서를 바꿔요."}
+          "클립이나 배경음악의 가장자리를 잡고 좌우로 끌면 길이를 바꿀 수 있습니다(오른쪽으로 당기면 숨은 부분이 나타납니다). 클립 가운데를 끌면 순서를 바꿉니다."}
       </p>
 
       {/* 진행바 + 목소리 줄 + 배경음악 줄 — 모두 같은 시간축. 진행바도 확대 영역 안에 있어서 확대하면
@@ -810,7 +810,7 @@ export default function ClipTimeline({
                 className={`absolute inset-y-0 flex items-center justify-center rounded-md border-2 border-dashed transition ${
                   isDraggingOffset ? "border-sky-500 bg-sky-50" : "border-sky-200 bg-sky-50/60"
                 }`}
-                title="배경음악만 먼저 나오는 구간 — 오른쪽 손잡이를 드래그해서 길이를 조정하세요"
+                title="배경음악만 먼저 나오는 구간 — 오른쪽 손잡이를 드래그해서 길이를 조정하시기 바랍니다"
               >
                 {axis.percentOf(leadSeconds) > 6 && (
                   <span className="pointer-events-none px-1 text-center text-[0.625rem] leading-tight text-sky-500">
@@ -936,7 +936,7 @@ export default function ClipTimeline({
                           onClick={(e) => e.stopPropagation()}
                           style={{ width: EDGE_PX }}
                           className={`group/edge absolute inset-y-0 z-20 cursor-ew-resize ${isStart ? "left-0" : "right-0"}`}
-                          title={isStart ? "앞부분 길이 — 좌우로 끌기" : "뒷부분 길이 — 좌우로 끌기(오른쪽으로 당기면 숨은 부분이 나타나요)"}
+                          title={isStart ? "앞부분 길이 — 좌우로 끌기" : "뒷부분 길이 — 좌우로 끌기(오른쪽으로 당기면 숨은 부분이 나타납니다)"}
                           aria-label={isStart ? "앞부분 트리밍" : "뒷부분 트리밍"}
                         >
                           <span
@@ -996,7 +996,7 @@ export default function ClipTimeline({
               <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-xs text-stone-400">
                 {onDropFiles && <Upload size={16} />}
                 녹음하거나 파일을 업로드하면 실제 파형이 여기에 표시됩니다.
-                {onDropFiles && <span>오디오 파일을 여기로 끌어다 놓아도 돼요.</span>}
+                {onDropFiles && <span>오디오 파일을 여기로 끌어다 놓아도 됩니다.</span>}
               </div>
             )}
           </div>
@@ -1009,7 +1009,7 @@ export default function ClipTimeline({
               className="absolute top-[104px] z-20 flex h-7 w-5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-sky-500 text-white shadow hover:bg-sky-600"
               style={{ left: `${axis.percentOf(leadSeconds)}%` }}
               aria-label="배경음악 인트로 길이 조정"
-              title="드래그해서 목소리가 시작되는 시점을 조정하세요"
+              title="드래그해서 목소리가 시작되는 시점을 조정하시기 바랍니다"
             >
               <Move size={11} />
             </button>
@@ -1053,8 +1053,8 @@ export default function ClipTimeline({
                   resetLabel={isMusicArranged ? "자동 배치로" : isCustomEnd ? "끝 자동 맞춤" : ""}
                   resetTitle={
                     isMusicArranged
-                      ? "편집한 조각을 모두 지우고 처음처럼 자동(곡이 짧으면 반복, 끝은 목소리에 맞춤)으로 되돌려요"
-                      : "배경음악 끝을 마지막 오디오 끝 + 페이드아웃으로 되돌려요"
+                      ? "편집한 조각을 모두 지우고 처음처럼 자동(곡이 짧으면 반복, 끝은 목소리에 맞춤)으로 되돌립니다"
+                      : "배경음악 끝을 마지막 오디오 끝 + 페이드아웃으로 되돌립니다"
                   }
                   onReset={isMusicArranged ? resetMusicArrangement : resetMusicEnd}
                   VolumeBadge={VolumeBadge}
@@ -1074,7 +1074,7 @@ export default function ClipTimeline({
                         "배경음악을 불러오는 중…"
                       ) : (
                         <>
-                          비어 있어요 — 아래 배경음악 라이브러리에서 곡의 <b className="font-semibold">[트랙에 올리기]</b>를 누르세요.
+                          비어 있습니다 — 아래 배경음악 라이브러리에서 곡의 <b className="font-semibold">[트랙에 올리기]</b>를 누르시기 바랍니다.
                           {onRequestBackground && (
                             <button
                               type="button"

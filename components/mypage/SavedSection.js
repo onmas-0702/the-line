@@ -61,7 +61,7 @@ export default function SavedSection() {
         result={result}
         empty={
           visible.length === 0 &&
-          (items.length === 0 ? "메시지 화면에서 좋아요나 담아두기를 누르면 여기에 모여요." : "찾는 메시지가 없어요.")
+          (items.length === 0 ? "메시지 화면에서 좋아요나 담아두기를 누르면 여기에 모입니다." : "찾는 메시지가 없습니다.")
         }
       >
         <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white">

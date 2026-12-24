@@ -6,7 +6,7 @@ import { ServerViewer } from "@/lib/supabaseServer";
 export const metadata = { title: "로그인" };
 
 const NOTICES = {
-  "password-updated": "비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.",
+  "password-updated": "비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주시기 바랍니다.",
 };
 
 // 로그인 화면. ?next=로 로그인 뒤 돌아갈 주소를 받습니다(우리 사이트 안의 주소만).

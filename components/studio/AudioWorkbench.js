@@ -30,7 +30,7 @@ function RecordPane({ workbench }) {
         ))}
       </select>
       <p className="mt-1 text-xs text-stone-400">
-        USB 마이크가 목록에 없다면 컴퓨터에 먼저 연결한 뒤 녹음을 한 번 시작해보세요. 브라우저가 마이크 접근 권한을 요청합니다.
+        USB 마이크가 목록에 없다면 컴퓨터에 먼저 연결한 뒤 녹음을 한 번 시작해 보시기 바랍니다. 브라우저가 마이크 접근 권한을 요청합니다.
       </p>
 
       <div className="mt-5 flex flex-col items-center gap-3 rounded-xl bg-stone-50 py-8">
@@ -48,8 +48,8 @@ function RecordPane({ workbench }) {
           {isRecording
             ? `녹음 중… (${TimeFormat.duration(recordSeconds)})`
             : isPreparingMic
-            ? "마이크 준비 중… (입력 레벨이 안정되는 중이에요)"
-            : "버튼을 눌러 녹음을 시작하세요"}
+            ? "마이크 준비 중… (입력 레벨이 안정되는 중입니다)"
+            : "버튼을 눌러 녹음을 시작하시기 바랍니다"}
         </p>
       </div>
     </>
@@ -66,7 +66,7 @@ export default function AudioWorkbench({ workbench, intro = null, defaultInputTa
     <>
       <section>
         <h2 className="text-base font-semibold text-stone-900">녹음 / 믹싱</h2>
-        <p className="mt-1 text-sm text-stone-500">직접 녹음하거나 파일을 올려(끌어다 놓아도 돼요) 나눔을 만들어보세요.</p>
+        <p className="mt-1 text-sm text-stone-500">직접 녹음하거나 파일을 올려(끌어다 놓아도 됩니다) 나눔을 만들어 보시기 바랍니다.</p>
         {intro}
 
         <div className="mt-4 flex gap-1 rounded-full bg-stone-100 p-1 text-sm">
@@ -100,9 +100,9 @@ export default function AudioWorkbench({ workbench, intro = null, defaultInputTa
             >
               <Upload size={22} />
               <span>
-                오디오 파일을 <b className="font-semibold text-stone-700">여기로 끌어다 놓거나</b> 눌러서 고르세요
+                오디오 파일을 <b className="font-semibold text-stone-700">여기로 끌어다 놓거나</b> 눌러서 고르시기 바랍니다
               </span>
-              <span className="text-xs text-stone-400">.mp3 · .wav · .m4a · 여러 개를 한 번에 놓으면 순서대로 이어 붙여요</span>
+              <span className="text-xs text-stone-400">.mp3 · .wav · .m4a · 여러 개를 한 번에 놓으면 순서대로 이어 붙입니다</span>
             </FileDropZone>
           )}
           {workbench.micError && (
@@ -155,8 +155,8 @@ export default function AudioWorkbench({ workbench, intro = null, defaultInputTa
       <section ref={pickerRef} className="scroll-mt-4">
         <h2 className="text-base font-semibold text-stone-900">배경음악 선택 &amp; 믹싱</h2>
         <p className="mt-1 text-xs text-stone-400">
-          곡의 <b className="font-medium text-night-700">[트랙에 올리기]</b>를 누르면 위 편집 타임라인의 배경음악 트랙에 올라가요.
-          다시 누르면 내려요.
+          곡의 <b className="font-medium text-night-700">[트랙에 올리기]</b>를 누르면 위 편집 타임라인의 배경음악 트랙에 올라갑니다.
+          다시 누르면 내립니다.
         </p>
         <div className="mt-3">
           <BackgroundMusicPicker
@@ -168,21 +168,21 @@ export default function AudioWorkbench({ workbench, intro = null, defaultInputTa
 
         <div className="mt-4 rounded-xl border border-stone-200 bg-white p-4">
           <p className="text-xs text-stone-500">
-            배경음악 볼륨은 위 편집 타임라인의 배경음악 트랙 안에 있는 세로선을 드래그해서 조절해요(위로 올리면 커지고,
-            아래로 내리면 작아져요).
+            배경음악 볼륨은 위 편집 타임라인의 배경음악 트랙 안에 있는 세로선을 드래그해서 조절합니다(위로 올리면 커지고,
+            아래로 내리면 작아집니다).
           </p>
           {selectedBackgroundTrack ? (
             <p className="mt-2 text-xs text-emerald-600">
               &quot;{selectedBackgroundTrack.name}&quot;이(가) 먼저 나오고, {voiceOffsetSeconds.toFixed(1)}초 후 목소리가 이어서
-              시작돼요. 배경음악은 원래 볼륨으로 나오다가 목소리가 시작되기 {BackgroundMixer.DUCK_RAMP_SECONDS}초 전부터 서서히
+              시작됩니다. 배경음악은 원래 볼륨으로 나오다가 목소리가 시작되기 {BackgroundMixer.DUCK_RAMP_SECONDS}초 전부터 서서히
               줄어들어, 목소리가 시작될 때 설정 볼륨의 {Math.round(BackgroundMixer.DUCK_LEVEL * 100)}% 수준이 되고(더킹), 목소리가
-              나오는 동안 계속 낮게 유지돼요. 오디오 트랙 위치를 옮기면 줄어드는 시점도 함께 따라가요. 마지막 오디오가 끝나면 배경음악만{" "}
-              {BackgroundMixer.FADE_OUT_SECONDS}초 더 이어지며 서서히 페이드아웃돼요. 이 볼륨 변화는 편집 타임라인의 배경음악
-              트랙 파형에도 그대로 보여요. (하늘색 인트로 구간을 드래그하면 목소리 시작 시점을 바꿀 수 있어요.)
+              나오는 동안 계속 낮게 유지됩니다. 오디오 트랙 위치를 옮기면 줄어드는 시점도 함께 따라갑니다. 마지막 오디오가 끝나면 배경음악만{" "}
+              {BackgroundMixer.FADE_OUT_SECONDS}초 더 이어지며 서서히 페이드아웃됩니다. 이 볼륨 변화는 편집 타임라인의 배경음악
+              트랙 파형에도 그대로 보입니다. (하늘색 인트로 구간을 드래그하면 목소리 시작 시점을 바꿀 수 있습니다.)
             </p>
           ) : (
             <p className="mt-2 text-xs text-stone-400">
-              배경음악을 고르지 않았어요. 위 라이브러리에서 곡을 선택하면 목소리와 함께 믹싱돼요.
+              배경음악을 고르지 않았습니다. 위 라이브러리에서 곡을 선택하면 목소리와 함께 믹싱됩니다.
             </p>
           )}
           {workbench.bgMixError && <p className="mt-1 text-xs text-red-600">{workbench.bgMixError}</p>}

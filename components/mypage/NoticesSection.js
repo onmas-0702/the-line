@@ -36,7 +36,7 @@ function NoticeWriter() {
     resolve.then((result) => {
       if (cancelled) return;
       if (result.ok && result.row?.id) setChannelId(result.row.id);
-      else setError("공지를 쓸 채널을 찾지 못했어요.");
+      else setError("공지를 쓸 채널을 찾지 못했습니다.");
     });
     return () => {
       cancelled = true;
@@ -57,7 +57,7 @@ function NoticeList() {
   const [openId, setOpenId] = useState(null);
 
   return (
-    <LoadState isLoading={isLoading} result={result} empty={notices.length === 0 && "아직 공지가 없어요."}>
+    <LoadState isLoading={isLoading} result={result} empty={notices.length === 0 && "아직 공지가 없습니다."}>
       <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white">
         {notices.map((notice) => {
           const open = openId === notice.id;

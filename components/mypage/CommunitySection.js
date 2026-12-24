@@ -12,14 +12,14 @@ export default function CommunitySection() {
   const rooms = (result?.items || []).filter((info) => info.isReady);
 
   return (
-    <LoadState isLoading={isLoading} result={result} empty={rooms.length === 0 && "아직 열린 오픈채팅방이 없어요."}>
+    <LoadState isLoading={isLoading} result={result} empty={rooms.length === 0 && "아직 열린 오픈채팅방이 없습니다."}>
       <ul className="space-y-3">
         {rooms.map((info) => (
           <CommunityCard key={info.channelId} info={info} />
         ))}
       </ul>
       <p className="mt-3 text-xs leading-relaxed text-stone-400">
-        참여코드는 구독자에게만 보여요. 다른 분께 링크나 코드를 공유하지 말아 주세요. 구독이 끝나면 운영자가 방에서 안내드릴 수 있어요.
+        참여코드는 구독자에게만 보입니다. 다른 분께 링크나 코드를 공유하지 말아 주시기 바랍니다. 구독이 끝나면 운영자가 방에서 안내드릴 수 있습니다.
       </p>
     </LoadState>
   );

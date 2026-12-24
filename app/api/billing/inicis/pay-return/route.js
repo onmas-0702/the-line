@@ -8,7 +8,7 @@ function page(ok, message) {
   const next = `/pricing/complete?${new URLSearchParams(ok ? { result: "ok" } : { result: "fail", message }).toString()}`;
   return new Response(
     `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
-<p style="font-family:sans-serif;padding:24px;text-align:center">${ok ? "결제를 마쳤어요. 잠시만 기다려 주세요…" : "결제를 마치지 못했어요."}</p>
+<p style="font-family:sans-serif;padding:24px;text-align:center">${ok ? "결제를 마쳤습니다. 잠시만 기다려 주시기 바랍니다…" : "결제를 마치지 못했습니다."}</p>
 <script>
 (function () {
   var payload = ${payload};
@@ -33,7 +33,7 @@ export async function POST(request) {
       clientIp: (request.headers.get("x-forwarded-for") || "").split(",")[0].trim(),
     });
   } catch {
-    result = { ok: false, message: "결제를 마무리하지 못했어요. 운영팀에 문의해 주세요." };
+    result = { ok: false, message: "결제를 마무리하지 못했습니다. 운영팀에 문의해 주시기 바랍니다." };
   }
   return page(result.ok, result.message);
 }

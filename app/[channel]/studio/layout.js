@@ -17,8 +17,8 @@ export default async function StudioLayout({ children, params }) {
   if (!allowed) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
-        <p className="text-base font-semibold text-stone-800">스튜디오는 채널 운영자만 쓸 수 있어요.</p>
-        <p className="text-sm text-stone-500">운영자 계정으로 로그인했는지 확인해 주세요.</p>
+        <p className="text-base font-semibold text-stone-800">스튜디오는 채널 운영자만 쓸 수 있습니다.</p>
+        <p className="text-sm text-stone-500">운영자 계정으로 로그인했는지 확인해 주시기 바랍니다.</p>
         <Link href="/" className="text-sm font-medium text-night-700 hover:underline">
           메인으로 가기
         </Link>

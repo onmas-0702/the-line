@@ -12,14 +12,14 @@ export default function GalleryIndex() {
       <div>
         <h1 className="text-base font-semibold text-stone-900">이미지 갤러리</h1>
         <p className="mt-0.5 text-xs text-stone-400">
-          이미지를 누르면 크게 볼 수 있어요. 구독자는 원본·모바일 배경이미지로 받고 마이 갤러리에 담을 수 있어요.
+          이미지를 누르면 크게 볼 수 있습니다. 구독자는 원본·모바일 배경이미지로 받고 마이 갤러리에 담을 수 있습니다.
         </p>
       </div>
       {isLoading ? (
         <p className="py-10 text-center text-sm text-stone-400">이미지를 불러오는 중…</p>
       ) : images.length === 0 ? (
         <p className="py-10 text-center text-sm text-stone-400">
-          {isUnavailable ? "이미지 갤러리를 준비하고 있어요." : "아직 올라온 이미지가 없어요."}
+          {isUnavailable ? "이미지 갤러리를 준비하고 있습니다." : "아직 올라온 이미지가 없습니다."}
         </p>
       ) : (
         <GalleryGrid images={images} />

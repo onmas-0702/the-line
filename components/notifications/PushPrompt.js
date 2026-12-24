@@ -32,7 +32,7 @@ function PromptCard() {
         <BrandIcon size={44} />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-stone-900">새 글 알림 받기</p>
-          <p className="mt-0.5 text-xs text-stone-500">{push.message || "새 묵상이 올라오면 알려드려요."}</p>
+          <p className="mt-0.5 text-xs text-stone-500">{push.message || "새 묵상이 올라오면 알려드립니다."}</p>
         </div>
         <button
           type="button"
@@ -40,7 +40,7 @@ function PromptCard() {
           disabled={push.isBusy || push.state !== WebPushDevice.State.OFF}
           className="shrink-0 rounded-full bg-night-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-night-800 disabled:opacity-50"
         >
-          {push.isBusy ? "잠시만요…" : "알림 켜기"}
+          {push.isBusy ? "처리 중…" : "알림 켜기"}
         </button>
         <button type="button" onClick={close} className="shrink-0 rounded-full p-1 text-stone-400 hover:bg-stone-100" aria-label="안내 닫기">
           <X size={16} />

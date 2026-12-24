@@ -54,7 +54,7 @@ function BannerFields({ title, onTitle, link, onLink, disabled }) {
       <input
         value={title}
         onChange={(e) => onTitle(e.target.value)}
-        placeholder="배너 위에 얹을 짧은 글 (비워도 돼요)"
+        placeholder="배너 위에 얹을 짧은 글 (비워도 됩니다)"
         maxLength={40}
         disabled={disabled}
         className={INPUT}
@@ -65,7 +65,7 @@ function BannerFields({ title, onTitle, link, onLink, disabled }) {
           <input
             value={link}
             onChange={(e) => onLink(e.target.value)}
-            placeholder="누르면 갈 주소 (비워도 돼요)"
+            placeholder="누르면 갈 주소 (비워도 됩니다)"
             inputMode="url"
             disabled={disabled}
             className={`${INPUT} pl-9`}
@@ -97,7 +97,7 @@ function UploadCard({ nextOrder, onUploaded }) {
       setImage(await BannerUpload.prepare(file));
     } catch (err) {
       setImage(null);
-      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
     } finally {
       setIsPreparing(false);
     }
@@ -111,12 +111,12 @@ function UploadCard({ nextOrder, onUploaded }) {
 
   async function save() {
     const linkUrl = BannerLink.normalize(link);
-    if (linkUrl === null) return setError("주소를 확인해 주세요. /로 시작하는 사이트 안 주소나 https:// 주소만 돼요.");
+    if (linkUrl === null) return setError("주소를 확인해 주시기 바랍니다. /로 시작하는 사이트 안 주소나 https:// 주소만 됩니다.");
     setIsSaving(true);
     setError("");
     const result = await repos.banners.create({ image, title, linkUrl, sortOrder: nextOrder });
     setIsSaving(false);
-    if (!result.ok) return setError(`올리지 못했어요: ${result.reason}`);
+    if (!result.ok) return setError(`올리지 못했습니다: ${result.reason}`);
     onUploaded(result.banner);
     reset();
   }
@@ -179,7 +179,7 @@ function BannerRow({ banner, index, count, busy, onMove, onToggle, onEdit, onDel
 
   async function save() {
     const linkUrl = BannerLink.normalize(link);
-    if (linkUrl === null) return setError("주소를 확인해 주세요.");
+    if (linkUrl === null) return setError("주소를 확인해 주시기 바랍니다.");
     const ok = await onEdit(banner, { title, linkUrl });
     if (ok) {
       setIsEditing(false);
@@ -304,7 +304,7 @@ export default function BannerStudioPanel() {
     repos.banners.list({ includeHidden: true }).then((result) => {
       if (cancelled) return;
       setBanners(result.banners || []);
-      if (!result.ok) setError(`배너를 불러오지 못했어요: ${result.reason}`);
+      if (!result.ok) setError(`배너를 불러오지 못했습니다: ${result.reason}`);
       setIsLoading(false);
     });
     return () => {
@@ -322,7 +322,7 @@ export default function BannerStudioPanel() {
     setBusyId(null);
     if (!result.ok) {
       setBanners(previous);
-      setError(`순서를 바꾸지 못했어요: ${result.reason}`);
+      setError(`순서를 바꾸지 못했습니다: ${result.reason}`);
     }
   }
 
@@ -332,7 +332,7 @@ export default function BannerStudioPanel() {
     const result = await repos.banners.update(banner.id, patch);
     setBusyId(null);
     if (!result.ok) {
-      setError(`바꾸지 못했어요: ${result.reason}`);
+      setError(`바꾸지 못했습니다: ${result.reason}`);
       return false;
     }
     setBanners((list) => list.map((b) => (b.id === banner.id ? result.banner : b)));
@@ -340,11 +340,11 @@ export default function BannerStudioPanel() {
   }
 
   async function remove(banner) {
-    if (!window.confirm("이 배너를 지울까요? 이미지도 함께 지워지고 되돌릴 수 없어요.")) return;
+    if (!window.confirm("이 배너를 지우시겠습니까? 이미지도 함께 지워지고 되돌릴 수 없습니다.")) return;
     setBusyId(banner.id);
     const result = await repos.banners.remove(banner);
     setBusyId(null);
-    if (!result.ok) return setError(`지우지 못했어요: ${result.reason}`);
+    if (!result.ok) return setError(`지우지 못했습니다: ${result.reason}`);
     setBanners((list) => list.filter((b) => b.id !== banner.id));
   }
 
@@ -353,8 +353,8 @@ export default function BannerStudioPanel() {
   return (
     <div className="space-y-4">
       <p className="text-xs text-stone-500">
-        플랫폼 메인의 &quot;최신 · 많이 들은 콘텐츠&quot; 아래에 보이는 배너예요. 보이는 배너가 여러 장이면 위 순서대로
-        옆으로 넘겨져요.
+        플랫폼 메인의 &quot;최신 · 많이 들은 콘텐츠&quot; 아래에 보이는 배너입니다. 보이는 배너가 여러 장이면 위 순서대로
+        옆으로 넘겨집니다.
       </p>
 
       <UploadCard nextOrder={banners.length} onUploaded={(banner) => setBanners((list) => [...list, banner])} />
@@ -369,7 +369,7 @@ export default function BannerStudioPanel() {
           <p className="py-6 text-center text-xs text-stone-400">불러오는 중…</p>
         ) : banners.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-stone-300 bg-white px-4 py-8 text-center text-xs text-stone-400">
-            아직 올린 배너가 없어요. 배너가 없으면 메인 화면에 배너 영역이 보이지 않아요.
+            아직 올린 배너가 없습니다. 배너가 없으면 메인 화면에 배너 영역이 보이지 않습니다.
           </p>
         ) : (
           <ul className="space-y-2">

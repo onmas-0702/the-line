@@ -30,7 +30,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     Promise.all([
       self.registration.showNotification(title, {
-        body: data.body || "새 메시지가 올라왔어요.",
+        body: data.body || "새 메시지가 올라왔습니다.",
         icon: "/icons/icon-192.png",
         badge: "/icons/badge-96.png", // 안드로이드 상태 표시줄의 작은 흰 그림
         tag: data.tag,

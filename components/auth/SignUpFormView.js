@@ -23,7 +23,7 @@ export default function SignUpFormView({ next }) {
     const result = await browserAuthService().signUp(form, { next });
     setBusy(false);
     if (!result.ok) {
-      setError(result.reason === "not-configured" ? "서버 설정(Supabase)이 아직 안 되어 있어요." : result.reason);
+      setError(result.reason === "not-configured" ? "서버 설정(Supabase)이 아직 안 되어 있습니다." : result.reason);
       return;
     }
     if (result.needsEmailConfirm) {
@@ -36,8 +36,8 @@ export default function SignUpFormView({ next }) {
 
   if (sentTo) {
     return (
-      <AuthCard title="메일을 확인해 주세요" subtitle={`${sentTo}로 인증 메일을 보냈어요. 메일의 링크를 누르면 가입이 끝나요.`}>
-        <p className="text-center text-xs text-stone-400">메일이 안 보이면 스팸함도 확인해 주세요.</p>
+      <AuthCard title="메일을 확인해 주시기 바랍니다" subtitle={`${sentTo}로 인증 메일을 보냈습니다. 메일의 링크를 누르면 가입이 끝납니다.`}>
+        <p className="text-center text-xs text-stone-400">메일이 안 보이면 스팸함도 확인해 주시기 바랍니다.</p>
         <Link
           href={AuthPaths.login(next)}
           className="mt-6 block w-full rounded-xl border border-stone-300 bg-white py-2.5 text-center text-sm font-medium text-stone-700 hover:bg-stone-50"
@@ -51,10 +51,10 @@ export default function SignUpFormView({ next }) {
   return (
     <AuthCard
       title="회원가입"
-      subtitle="가입은 무료예요. 콘텐츠에 댓글과 하트를 남길 수 있어요."
+      subtitle="가입은 무료입니다. 콘텐츠에 댓글과 하트를 남길 수 있습니다."
       footer={
         <>
-          이미 회원이신가요?{" "}
+          이미 회원이십니까?{" "}
           <Link href={AuthPaths.login(next)} className="font-medium text-night-700 hover:underline">
             로그인
           </Link>

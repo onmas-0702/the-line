@@ -24,7 +24,7 @@ export default function ForgotPasswordForm() {
   return (
     <AuthCard
       title="비밀번호 찾기"
-      subtitle="가입한 이메일로 비밀번호를 다시 정하는 링크를 보내드려요."
+      subtitle="가입한 이메일로 비밀번호를 다시 정하는 링크를 보내드립니다."
       footer={
         <Link href={AuthPaths.LOGIN} className="font-medium text-night-700 hover:underline">
           로그인으로 돌아가기
@@ -32,7 +32,7 @@ export default function ForgotPasswordForm() {
       }
     >
       {sent ? (
-        <AuthNotice tone="success">{email}로 메일을 보냈어요. 메일의 링크를 눌러 새 비밀번호를 정해 주세요.</AuthNotice>
+        <AuthNotice tone="success">{email}로 메일을 보냈습니다. 메일의 링크를 눌러 새 비밀번호를 정해 주시기 바랍니다.</AuthNotice>
       ) : (
         <form onSubmit={submit} className="space-y-3">
           <AuthField label="이메일" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />

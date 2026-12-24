@@ -20,7 +20,7 @@ function TrackRow({ track, selected, onSelect, previewing, onPreview, onDelete, 
     setError("");
     const result = await onReclassify(draft);
     setIsSaving(false);
-    if (result?.ok === false) setError(`바꾸지 못했어요: ${result.reason}`);
+    if (result?.ok === false) setError(`바꾸지 못했습니다: ${result.reason}`);
     else setIsEditing(false);
   }
 
@@ -58,7 +58,7 @@ function TrackRow({ track, selected, onSelect, previewing, onPreview, onDelete, 
           className={`flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${
             selected ? "bg-night-700 text-white" : "border border-night-300 text-night-700"
           }`}
-          title={!track.audioUrl ? "파일이 없는 곡이라 쓸 수 없어요" : selected ? "누르면 배경음악 트랙에서 내려요" : "편집 타임라인의 배경음악 트랙에 올려요"}
+          title={!track.audioUrl ? "파일이 없는 곡이라 쓸 수 없습니다" : selected ? "누르면 배경음악 트랙에서 내립니다" : "편집 타임라인의 배경음악 트랙에 올립니다"}
         >
           {selected ? <Check size={13} /> : <ListPlus size={13} />}
           {selected ? "트랙에 올림" : "트랙에 올리기"}
@@ -81,7 +81,7 @@ function TrackRow({ track, selected, onSelect, previewing, onPreview, onDelete, 
           <button
             type="button"
             onClick={() => {
-              if (window.confirm(`"${track.name}"을(를) 라이브러리에서 지울까요?`)) onDelete();
+              if (window.confirm(`"${track.name}"을(를) 라이브러리에서 지우시겠습니까?`)) onDelete();
             }}
             className="mt-1 shrink-0 text-stone-300 hover:text-red-500"
             aria-label="삭제"
@@ -137,7 +137,7 @@ function UploadForm({ onUpload, notice }) {
     setError("");
     const result = await onUpload({ file, name: name.trim(), classification });
     setIsUploading(false);
-    if (result?.ok === false) setError(`업로드에 실패했어요: ${result.reason}`);
+    if (result?.ok === false) setError(`업로드에 실패했습니다: ${result.reason}`);
     else reset();
   }
 

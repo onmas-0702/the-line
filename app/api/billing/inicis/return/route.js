@@ -8,7 +8,7 @@ function page(ok, oid, message) {
   const next = `/pricing/complete?${new URLSearchParams(ok ? { step: "confirm", oid } : { result: "fail", message }).toString()}`;
   return new Response(
     `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
-<p style="font-family:sans-serif;padding:24px;text-align:center">${ok ? "카드 등록을 마쳤어요. 잠시만 기다려 주세요…" : "카드 등록을 마치지 못했어요."}</p>
+<p style="font-family:sans-serif;padding:24px;text-align:center">${ok ? "카드 등록을 마쳤습니다. 잠시만 기다려 주시기 바랍니다…" : "카드 등록을 마치지 못했습니다."}</p>
 <script>
 (function () {
   var payload = ${payload};
@@ -30,7 +30,7 @@ export async function POST(request) {
   try {
     result = await new BillingService().saveBillingKey(raw);
   } catch {
-    result = { ok: false, oid: "", message: "카드 등록 결과를 처리하지 못했어요." };
+    result = { ok: false, oid: "", message: "카드 등록 결과를 처리하지 못했습니다." };
   }
   return page(result.ok, result.oid, result.message);
 }

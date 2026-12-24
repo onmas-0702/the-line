@@ -14,7 +14,7 @@ export default function PublishTimePicker({
   onChange,
   disabled = false,
   nowLabel = "바로 공개",
-  nowHint = "올리는 즉시 공개되고, 알림을 켠 회원에게 알림이 가요.",
+  nowHint = "올리는 즉시 공개되고, 알림을 켠 회원에게 알림이 갑니다.",
 }) {
   const problem = value.problem();
 
@@ -30,7 +30,7 @@ export default function PublishTimePicker({
       <ChoiceCard
         active={value.isPrivate}
         title="비공개"
-        hint="운영자에게만 보여요. 언제든 다시 공개하거나 예약할 수 있어요."
+        hint="운영자에게만 보입니다. 언제든 다시 공개하거나 예약할 수 있습니다."
         onPick={() => onChange(PublishSchedule.private())}
         disabled={disabled}
       />
@@ -39,7 +39,7 @@ export default function PublishTimePicker({
         title="예약 공개"
         hint={
           <>
-            정한 시각 전에는 <b className="font-semibold text-stone-600">운영자에게만</b> 보여요.
+            정한 시각 전에는 <b className="font-semibold text-stone-600">운영자에게만</b> 보입니다.
           </>
         }
         onPick={() => onChange(value.isScheduled ? value : PublishSchedule.suggested())}
@@ -58,7 +58,7 @@ export default function PublishTimePicker({
               <p className="text-xs text-red-600">{problem}</p>
             ) : (
               <p className="text-xs text-night-700">
-                <b className="font-semibold">{value.label}</b>에 공개되고, 알림을 켠 회원에게 알림이 가요.
+                <b className="font-semibold">{value.label}</b>에 공개되고, 알림을 켠 회원에게 알림이 갑니다.
               </p>
             )}
           </div>

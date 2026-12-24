@@ -152,13 +152,13 @@ function ActionIcons({ item, tone, panel, commentCount, onToggle }) {
     const result = await repos.marks.set({ audioId: item.id, userId: viewer.userId, kind, on: next.has(kind) });
     if (!result.ok) {
       setMarks(marks);
-      setError("저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      setError("저장하지 못했습니다. 잠시 후 다시 시도해 주시기 바랍니다.");
     }
   }
 
   async function share() {
     const outcome = await ContentShare.share({ title: item.title, url: ShareTarget.freshUrl(window.location.href) });
-    const note = outcome === "copied" ? "주소를 복사했어요." : outcome === "failed" ? "공유하지 못했어요." : "";
+    const note = outcome === "copied" ? "주소를 복사했습니다." : outcome === "failed" ? "공유하지 못했습니다." : "";
     setShareNote(note);
     if (note) setTimeout(() => setShareNote(""), 2500);
   }
@@ -253,13 +253,13 @@ function JournalPanel({ item, tone }) {
   return (
     <div className={`rounded-2xl p-4 text-left ${tone.panel}`}>
       <p className={`text-sm font-semibold ${tone.text}`}>이 메시지를 듣고</p>
-      <p className={`mt-0.5 text-xs ${tone.muted}`}>나만 볼 수 있어요. 마이 페이지 → 감상일기에서 다시 볼 수 있어요.</p>
+      <p className={`mt-0.5 text-xs ${tone.muted}`}>나만 볼 수 있습니다. 마이 페이지 → 감상일기에서 다시 볼 수 있습니다.</p>
       <textarea
         value={draft.body}
         onChange={(e) => setDraft(new JournalDraft(e.target.value))}
         rows={4}
         maxLength={JournalDraft.MAX_LENGTH}
-        placeholder="오늘 마음에 남은 말씀, 떠오른 생각을 적어보세요."
+        placeholder="오늘 마음에 남은 말씀, 떠오른 생각을 적어 보시기 바랍니다."
         className={`mt-3 w-full rounded-xl border px-3 py-2 text-sm outline-none ${tone.input}`}
       />
       {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
@@ -316,12 +316,12 @@ function CommentPanel({ item, tone, comments, allComments, onChange: setComments
   /** 신고한 댓글은 내 화면에서 바로 뺍니다. */
   function reported(comment) {
     setComments(allComments.filter((c) => c.id !== comment.id));
-    setNotice("신고했어요. 운영진이 확인한 뒤 처리할게요.");
+    setNotice("신고했습니다. 운영진이 확인한 뒤 처리하겠습니다.");
   }
 
   function blocked(comment) {
     onBlocked(comment.userId);
-    setNotice(`${comment.authorName}님을 차단했어요. 이제 이 분의 댓글이 보이지 않아요. (마이 페이지 > 계정에서 풀 수 있어요)`);
+    setNotice(`${comment.authorName}님을 차단했습니다. 이제 이 분의 댓글이 보이지 않습니다. (마이 페이지 > 계정에서 풀 수 있습니다)`);
   }
 
   return (
@@ -383,7 +383,7 @@ function CommentPanel({ item, tone, comments, allComments, onChange: setComments
               onBlocked={() => blocked(comment)}
             />
           ))}
-          {comments.length === 0 && <li className={`text-xs ${tone.muted}`}>첫 댓글을 남겨주세요.</li>}
+          {comments.length === 0 && <li className={`text-xs ${tone.muted}`}>첫 댓글을 남겨 주시기 바랍니다.</li>}
         </ul>
       </div>
     </section>
@@ -467,7 +467,7 @@ function ReportForm({ comment, tone, onCancel, onDone }) {
 
   return (
     <form onSubmit={submit} className={`mt-2 space-y-2 rounded-xl p-3 ${tone.isImmersive ? "bg-white/10" : "bg-stone-50"}`}>
-      <p className={`text-xs font-medium ${tone.text}`}>어떤 문제가 있나요?</p>
+      <p className={`text-xs font-medium ${tone.text}`}>어떤 문제가 있습니까?</p>
       <div className="flex flex-wrap gap-1.5">
         {ReportReason.ALL.map((reason) => (
           <button
@@ -523,8 +523,8 @@ function BlockConfirm({ comment, tone, onCancel, onDone }) {
   return (
     <div className={`mt-2 space-y-2 rounded-xl p-3 ${tone.isImmersive ? "bg-white/10" : "bg-stone-50"}`}>
       <p className={`text-xs ${tone.text}`}>
-        <b className="font-semibold">{comment.authorName}</b>님을 차단할까요? 이 분의 댓글이 모두 보이지 않게 돼요. 마이 페이지 &gt; 계정에서
-        언제든 풀 수 있어요.
+        <b className="font-semibold">{comment.authorName}</b>님을 차단하시겠습니까? 이 분의 댓글이 모두 보이지 않게 됩니다. 마이 페이지 &gt; 계정에서
+        언제든 풀 수 있습니다.
       </p>
       {error && <p className="text-xs text-red-400">{error}</p>}
       <div className="flex justify-end gap-1.5">

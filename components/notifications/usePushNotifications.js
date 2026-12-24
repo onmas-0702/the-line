@@ -36,13 +36,13 @@ export function usePushNotifications() {
       const saved = await repository.save(viewer.userId, result.subscription, navigator.userAgent);
       if (!saved.ok) {
         await WebPushDevice.disable();
-        setMessage(`알림을 켜지 못했어요: ${saved.reason}`);
+        setMessage(`알림을 켜지 못했습니다: ${saved.reason}`);
         return;
       }
       setState(WebPushDevice.State.ON);
-      setMessage("이 기기에서 새 메시지 알림을 받아요.");
+      setMessage("이 기기에서 새 메시지 알림을 받습니다.");
     } catch (e) {
-      setMessage(`알림을 켜지 못했어요: ${e?.message || "알 수 없는 오류"}`);
+      setMessage(`알림을 켜지 못했습니다: ${e?.message || "알 수 없는 오류"}`);
     } finally {
       setIsBusy(false);
     }
@@ -55,7 +55,7 @@ export function usePushNotifications() {
       const { endpoint } = await WebPushDevice.disable();
       if (endpoint) await repository.remove(endpoint);
       setState(WebPushDevice.State.OFF);
-      setMessage("이 기기의 알림을 껐어요.");
+      setMessage("이 기기의 알림을 껐습니다.");
     } finally {
       setIsBusy(false);
     }

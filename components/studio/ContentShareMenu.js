@@ -8,9 +8,9 @@ import { Link2, MessageCircle, Share2 } from "lucide-react";
 import { KakaoShare, LinkCopy } from "@/lib/contentSharing";
 
 const MESSAGES = {
-  copied: "링크를 복사했어요.",
-  kakaoCopied: "링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.",
-  failed: "공유하지 못했어요. 다시 시도해 주세요.",
+  copied: "링크를 복사했습니다.",
+  kakaoCopied: "링크를 복사했습니다. 카카오톡 대화창에 붙여 넣어 주시기 바랍니다.",
+  failed: "공유하지 못했습니다. 다시 시도해 주시기 바랍니다.",
 };
 
 /** target: ShareTarget. onNotice(문구)로 결과를 알려 줍니다. */

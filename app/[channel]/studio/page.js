@@ -124,7 +124,7 @@ export default function RecordPage() {
       const coverResult = await coverChoice.commit(repos.library, { name: resolvedTitle });
       const coverNotice =
         coverChoice.hasImage && !coverResult.archived
-          ? " 배경이미지는 DB 업데이트(마이그레이션 0006·0011·0012) 전이라 이 탭에서만 보여요."
+          ? " 배경이미지는 DB 업데이트(마이그레이션 0006·0011·0012) 전이라 이 탭에서만 보입니다."
           : "";
 
       if (!isSupabaseConfigured) {
@@ -152,21 +152,21 @@ export default function RecordPage() {
           // 서버에 배경이미지를 저장하지 못했으면(마이그레이션 전) 이 탭에서만이라도 보여줍니다.
           if (coverResult.displayUrl && (result.coverSkipped || !coverResult.cover)) {
             updateAudioLocal(result.row.id, { coverImageUrl: coverResult.displayUrl });
-            setSaveError(coverNotice.trim() || "배경이미지는 DB 업데이트 전이라 이 탭에서만 보여요.");
+            setSaveError(coverNotice.trim() || "배경이미지는 DB 업데이트 전이라 이 탭에서만 보입니다.");
           }
         } else {
           // 서버 저장에 실패해도 방금 만든 결과물을 잃지 않도록, 이 브라우저에만이라도 남겨둡니다.
-          setSaveError(`서버 저장에 실패해서 이 브라우저에만 임시로 저장했어요. (${result.reason})`);
+          setSaveError(`서버 저장에 실패해서 이 브라우저에만 임시로 저장했습니다. (${result.reason})`);
           keepLocally(render, coverResult, resolvedTitle);
         }
       }
 
       setSavedMessage(
         publish.isScheduled && isSupabaseConfigured
-          ? `예약했어요. ${publish.label}에 공개되고, 알림을 켠 회원에게 알림이 가요. (콘텐츠 관리에서 바꿀 수 있어요)`
+          ? `예약했습니다. ${publish.label}에 공개되고, 알림을 켠 회원에게 알림이 갑니다. (콘텐츠 관리에서 바꿀 수 있습니다)`
           : publish.isPrivate
-            ? "비공개로 저장했어요. 운영자에게만 보이고, 콘텐츠 관리에서 언제든 공개할 수 있어요."
-            : "저장되었습니다. 홈 화면에서 바로 확인할 수 있어요."
+            ? "비공개로 저장했습니다. 운영자에게만 보이고, 콘텐츠 관리에서 언제든 공개할 수 있습니다."
+            : "저장되었습니다. 홈 화면에서 바로 확인할 수 있습니다."
       );
       resetForm();
       setTimeout(() => setSavedMessage(""), 6000);
@@ -180,7 +180,7 @@ export default function RecordPage() {
       <div>
         <h1 className="text-lg font-semibold text-stone-900">스튜디오</h1>
         <p className="mt-1 text-sm text-stone-500">
-          나눔을 녹음·편집·저장하고, 채널 꾸미기와 구독자 {features.isOn(FeatureKey.OPEN_CHAT) ? "공지·오픈채팅" : "공지"}을 관리하세요.
+          나눔을 녹음·편집·저장하고, 채널 꾸미기와 구독자 {features.isOn(FeatureKey.OPEN_CHAT) ? "공지·오픈채팅" : "공지"}을 관리하시기 바랍니다.
         </p>
       </div>
 
@@ -188,7 +188,7 @@ export default function RecordPage() {
 
       {visibleTabs.length === 0 ? (
         <p className="rounded-2xl border border-stone-200 bg-white px-4 py-10 text-center text-sm text-stone-500">
-          아직 맡은 기능이 없어요. 채널 소유자에게 기능을 맡겨 달라고 요청해 주세요.
+          아직 맡은 기능이 없습니다. 채널 소유자에게 기능을 맡겨 달라고 요청해 주시기 바랍니다.
         </p>
       ) : mainTab === "staff" ? (
         <StaffPanel />
@@ -223,7 +223,7 @@ export default function RecordPage() {
       <section>
         <h2 className="text-base font-semibold text-stone-900">배경이미지</h2>
         <p className="mt-1 text-xs text-stone-400">
-          이 콘텐츠의 카드 표지와 재생 화면에 쓰일 이미지예요. 고르지 않으면 채널 기본 배경 이미지가 쓰여요.
+          이 콘텐츠의 카드 표지와 재생 화면에 쓰일 이미지입니다. 고르지 않으면 채널 기본 배경 이미지가 쓰입니다.
         </p>
         <div className="mt-3">
           <ContentCoverPicker value={coverChoice} onChange={setCoverChoice} disabled={isSaving} />
@@ -233,7 +233,7 @@ export default function RecordPage() {
       <section>
         <h2 className="text-base font-semibold text-stone-900">나눔 정보</h2>
         <p className="mt-1 text-xs text-stone-400">
-          제목·태그·설명은 검색에 쓰입니다. 제목 외에는 비워둬도 저장할 수 있어요.
+          제목·태그·설명은 검색에 쓰입니다. 제목 외에는 비워둬도 저장할 수 있습니다.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
@@ -242,7 +242,7 @@ export default function RecordPage() {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="나눔 제목을 입력하세요"
+              placeholder="나눔 제목을 입력하시기 바랍니다"
               className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:border-night-500 focus:outline-none"
             />
           </div>
@@ -264,7 +264,7 @@ export default function RecordPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={2}
-              placeholder="이 나눔을 한두 문장으로 소개해주세요 (검색에 쓰입니다)"
+              placeholder="이 나눔을 한두 문장으로 소개해 주시기 바랍니다 (검색에 쓰입니다)"
               className="mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-700 focus:border-night-500 focus:outline-none"
             />
           </div>

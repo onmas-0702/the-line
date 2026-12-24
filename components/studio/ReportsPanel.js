@@ -56,7 +56,7 @@ export default function ReportsPanel() {
   }
 
   if (!isSupabaseConfigured) {
-    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 신고된 댓글을 관리할 수 있어요.</p>;
+    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 신고된 댓글을 관리할 수 있습니다.</p>;
   }
 
   return (
@@ -66,8 +66,8 @@ export default function ReportsPanel() {
           <Flag size={16} className="text-rose-500" /> 댓글 신고
         </h2>
         <p className="mt-1 text-xs leading-relaxed text-stone-500">
-          회원이 신고한 댓글이에요. 되도록 하루 안에 확인해 주세요. 숨기면 아무에게도 보이지 않고, 서로 다른 3명이 신고한 댓글은 먼저
-          자동으로 숨겨져요.
+          회원이 신고한 댓글입니다. 되도록 하루 안에 확인해 주시기 바랍니다. 숨기면 아무에게도 보이지 않고, 서로 다른 3명이 신고한 댓글은 먼저
+          자동으로 숨겨집니다.
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export default function ReportsPanel() {
         <p className="py-8 text-center text-sm text-stone-400">불러오는 중…</p>
       ) : items.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-stone-200 py-10 text-center text-sm text-stone-400">
-          {status === Status.OPEN ? "처리할 신고가 없어요." : "숨긴 댓글이 없어요."}
+          {status === Status.OPEN ? "처리할 신고가 없습니다." : "숨긴 댓글이 없습니다."}
         </p>
       ) : (
         <ul className="space-y-3">
@@ -135,7 +135,7 @@ export default function ReportsPanel() {
                       disabled={busyId === item.commentId}
                       onClick={() => resolve(item, Action.DISMISS)}
                       className="flex items-center gap-1 rounded-full border border-stone-300 px-3 py-1.5 text-xs font-medium text-stone-600 hover:bg-stone-50 disabled:opacity-50"
-                      title={item.isHidden ? "문제없는 댓글이면 다시 보이게 하고 신고를 닫아요" : "문제없는 댓글이면 신고만 닫아요"}
+                      title={item.isHidden ? "문제없는 댓글이면 다시 보이게 하고 신고를 닫습니다" : "문제없는 댓글이면 신고만 닫습니다"}
                     >
                       <Eye size={13} /> 문제없음
                     </button>

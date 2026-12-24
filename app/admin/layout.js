@@ -31,8 +31,8 @@ export default async function AdminLayout({ children }) {
         ) : (
           <p className="rounded-2xl border border-stone-200 bg-white px-4 py-12 text-center text-sm text-stone-500">
             {guard.reason === "not-configured"
-              ? "서버 키(SUPABASE_SERVICE_ROLE_KEY)가 설정되지 않아 관리자 페이지를 열 수 없어요."
-              : "관리자만 볼 수 있는 페이지예요."}
+              ? "서버 키(SUPABASE_SERVICE_ROLE_KEY)가 설정되지 않아 관리자 페이지를 열 수 없습니다."
+              : "관리자만 볼 수 있는 페이지입니다."}
           </p>
         )}
       </main>

@@ -45,12 +45,12 @@ export default function FeatureAdminView({ isReady, blockedReasons }) {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-lg font-semibold text-stone-900">기능 관리</h1>
-        <p className="mt-0.5 break-keep text-xs text-stone-500">누르면 바로 저장돼요. 끄거나 숨겨도 저장된 내용은 지워지지 않아요.</p>
+        <p className="mt-0.5 break-keep text-xs text-stone-500">누르면 바로 저장됩니다. 끄거나 숨겨도 저장된 내용은 지워지지 않습니다.</p>
       </div>
 
       {!isReady && (
         <p className="break-keep rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          아직 저장할 곳이 없어 바꿀 수 없어요. Supabase에서 0030_platform_features.sql을 한 번 실행해 주세요.
+          아직 저장할 곳이 없어 바꿀 수 없습니다. Supabase에서 0030_platform_features.sql을 한 번 실행해 주시기 바랍니다.
         </p>
       )}
       {error && (

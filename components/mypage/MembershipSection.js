@@ -77,23 +77,22 @@ export default function MembershipSection() {
             )}
           </dl>
         ) : (
-          <p className="text-sm text-stone-500">아직 멤버십에 가입하지 않았어요.</p>
+          <p className="text-sm text-stone-500">아직 멤버십에 가입하지 않았습니다.</p>
         )}
 
         {summary.status === "past_due" && (
           <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            등록한 카드로 결제하지 못했어요. 며칠 동안 다시 시도하고, 계속 실패하면 멤버십이 해지돼요. 카드 상태를 확인해 주세요.
+            등록한 카드로 결제하지 못했습니다. 며칠 동안 다시 시도하고, 계속 실패하면 멤버십이 해지됩니다. 카드 상태를 확인해 주시기 바랍니다.
           </p>
         )}
         {!summary.autoRenew && summary.isActive && (
           <p className="rounded-lg bg-stone-100 px-3 py-2 text-xs text-stone-600">
-            연간 멤버십은 1회 결제라 자동으로 다시 결제되지 않아요. {date(summary.periodEnd)}까지 이용할 수 있고, 계속 이용하려면 그 뒤에
-            다시 가입해 주세요.
+            연간 멤버십은 1회 결제이므로 자동으로 다시 결제되지 않습니다. 이용 종료일 전에 재결제하시면 지속적으로 참여 가능합니다.
           </p>
         )}
         {summary.cancelAtPeriodEnd && summary.isActive && (
           <p className="rounded-lg bg-stone-100 px-3 py-2 text-xs text-stone-600">
-            해지를 예약했어요. {date(summary.periodEnd)}까지 이용할 수 있고, 그 뒤로는 결제되지 않아요.
+            해지를 예약했습니다. {date(summary.periodEnd)}까지 이용할 수 있고, 그 뒤로는 결제되지 않습니다.
           </p>
         )}
         {message && (
@@ -106,17 +105,17 @@ export default function MembershipSection() {
           (isConfirming ? (
             <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/40 p-3">
               <p className="text-xs leading-relaxed text-stone-700">
-                해지하면 <b>{date(summary.periodEnd)}</b>까지는 지금처럼 이용하고, 그다음 결제부터 멈춰요. 이미 결제한 금액의 환불은 환불정책에
-                따라요.
+                해지하면 <b>{date(summary.periodEnd)}</b>까지는 지금처럼 이용하고, 그다음 결제부터 멈춥니다. 이미 결제한 금액의 환불은 환불정책에
+                따릅니다.
               </p>
               <div className="flex gap-1.5">
                 <button type="button" onClick={() => setIsConfirming(false)} className="flex-1 rounded-full border border-stone-300 bg-white py-1.5 text-xs">
-                  그대로 둘게요
+                  그대로 두겠습니다
                 </button>
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => run(BillingApi.cancel, "해지를 예약했어요.")}
+                  onClick={() => run(BillingApi.cancel, "해지를 예약했습니다.")}
                   className="flex-1 rounded-full bg-rose-600 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
                 >
                   {busy ? "처리 중…" : "해지하기"}
@@ -136,7 +135,7 @@ export default function MembershipSection() {
           <button
             type="button"
             disabled={busy}
-            onClick={() => run(BillingApi.resume, "해지 예약을 취소했어요. 다음 결제일에 자동으로 결제돼요.")}
+            onClick={() => run(BillingApi.resume, "해지 예약을 취소했습니다. 다음 결제일에 자동으로 결제됩니다.")}
             className="w-full rounded-full bg-night-700 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             {busy ? "처리 중…" : "해지 취소하고 계속 이용"}
@@ -154,7 +153,7 @@ export default function MembershipSection() {
           <Receipt size={15} className="text-stone-500" /> 결제 내역
         </h2>
         {payments.length === 0 ? (
-          <p className="mt-3 text-xs text-stone-400">결제 내역이 없어요.</p>
+          <p className="mt-3 text-xs text-stone-400">결제 내역이 없습니다.</p>
         ) : (
           <ul className="mt-2 divide-y divide-stone-100">
             {payments.map((p) => (
@@ -176,7 +175,7 @@ export default function MembershipSection() {
           </ul>
         )}
         <p className="mt-3 text-[0.6875rem] text-stone-400">
-          환불·결제 문의는 <Link href={SupportContact.PATH} className="underline">고객지원</Link>으로 알려 주세요.
+          환불·결제 문의는 <Link href={SupportContact.PATH} className="underline">고객지원</Link>으로 알려 주시기 바랍니다.
         </p>
       </section>
     </div>

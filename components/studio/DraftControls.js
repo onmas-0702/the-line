@@ -32,10 +32,10 @@ export function SaveDraftBar({ drafts, isDirty, hasClips }) {
         ) : current ? (
           <>
             &quot;{current.title}&quot; · {savedLabel(current.updatedAt)} 저장
-            {isDirty && <span className="text-amber-700"> · 저장 안 한 변경이 있어요</span>}
+            {isDirty && <span className="text-amber-700"> · 저장 안 한 변경이 있습니다</span>}
           </>
         ) : (
-          "업로드와 별개로 지금 편집 상태(클립·자른 위치·볼륨·배경음악·정보)를 저장해 두고 나중에 이어서 작업해요."
+          "업로드와 별개로 지금 편집 상태(클립·자른 위치·볼륨·배경음악·정보)를 저장해 두고 나중에 이어서 작업합니다."
         )}
       </span>
     </div>

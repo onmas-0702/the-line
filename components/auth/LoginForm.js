@@ -20,7 +20,7 @@ export default function LoginForm({ next, initialError = "", notice = "" }) {
     setError("");
     const result = await browserAuthService().signIn(form);
     if (!result.ok) {
-      setError(result.reason === "not-configured" ? "서버 설정(Supabase)이 아직 안 되어 있어요." : result.reason);
+      setError(result.reason === "not-configured" ? "서버 설정(Supabase)이 아직 안 되어 있습니다." : result.reason);
       setBusy(false);
       return;
     }
@@ -31,10 +31,10 @@ export default function LoginForm({ next, initialError = "", notice = "" }) {
   return (
     <AuthCard
       title="로그인"
-      subtitle="로그인하면 댓글을 남기고, 구독하면 마이 페이지를 쓸 수 있어요."
+      subtitle="로그인하면 댓글을 남기고, 구독하면 마이 페이지를 쓸 수 있습니다."
       footer={
         <>
-          아직 회원이 아니신가요?{" "}
+          아직 회원이 아니십니까?{" "}
           <Link href={AuthPaths.signup(next)} className="font-medium text-night-700 hover:underline">
             회원가입
           </Link>
@@ -55,7 +55,7 @@ export default function LoginForm({ next, initialError = "", notice = "" }) {
         <AuthSubmit busy={busy}>로그인</AuthSubmit>
         <p className="text-right text-xs">
           <Link href={AuthPaths.FORGOT_PASSWORD} className="text-stone-500 hover:underline">
-            비밀번호를 잊으셨나요?
+            비밀번호를 잊으셨습니까?
           </Link>
         </p>
       </form>

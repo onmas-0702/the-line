@@ -20,7 +20,7 @@ export default function GallerySection() {
           <h2 id="gallery-heading" className="text-base font-semibold text-stone-900">
             이미지 갤러리
           </h2>
-          <p className="mt-0.5 text-xs text-stone-400">구독자는 원본·모바일 배경이미지로 받을 수 있어요.</p>
+          <p className="mt-0.5 text-xs text-stone-400">구독자는 원본·모바일 배경이미지로 받을 수 있습니다.</p>
         </div>
         {images.length > 0 && (
           <Link href={GalleryPaths.INDEX} className="flex items-center text-xs font-medium text-night-700 hover:underline">
@@ -33,7 +33,7 @@ export default function GallerySection() {
           <p className="py-6 text-center text-xs text-stone-400">이미지를 불러오는 중…</p>
         ) : images.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-stone-300 py-8 text-center text-xs text-stone-400">
-            {isUnavailable ? "이미지 갤러리를 준비하고 있어요." : "곧 이미지가 올라와요."}
+            {isUnavailable ? "이미지 갤러리를 준비하고 있습니다." : "곧 이미지가 올라옵니다."}
           </p>
         ) : (
           <GalleryGrid images={images} />

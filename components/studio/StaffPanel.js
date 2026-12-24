@@ -40,7 +40,7 @@ export default function StaffPanel() {
   }, [repo]);
 
   if (!isSupabaseConfigured) {
-    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 운영자를 지정할 수 있어요.</p>;
+    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 운영자를 지정할 수 있습니다.</p>;
   }
   async function assign(e) {
     e.preventDefault();
@@ -49,7 +49,7 @@ export default function StaffPanel() {
     const result = await repo.assign(invite);
     setBusy(false);
     if (!result.ok) return setMessage({ tone: "error", text: result.reason });
-    setMessage({ tone: "ok", text: `${invite.email.trim()} 님을 운영자로 지정했어요. 다음에 로그인하면 스튜디오가 보여요.` });
+    setMessage({ tone: "ok", text: `${invite.email.trim()} 님을 운영자로 지정했습니다. 다음에 로그인하면 스튜디오가 보입니다.` });
     setInvite(new StaffInvite());
     reload();
   }
@@ -58,13 +58,13 @@ export default function StaffPanel() {
     <div className="space-y-8">
       {viewer.isPreviewAdmin && (
         <p className="rounded-xl border border-night-200 bg-night-50 px-3 py-2 text-xs text-night-800">
-          임시 관리자 모드예요. 운영자 지정은 실제 소유자 계정으로 로그인해야 저장돼요.
+          임시 관리자 모드입니다. 운영자 지정은 실제 소유자 계정으로 로그인해야 저장됩니다.
         </p>
       )}
       <section>
         <h2 className="text-base font-semibold text-stone-900">운영자 지정</h2>
         <p className="mt-1 text-sm text-stone-500">
-          함께 운영할 분의 이메일을 적고 맡길 기능을 골라주세요. 그분이 먼저 회원가입을 해 두어야 해요.
+          함께 운영할 분의 이메일을 적고 맡길 기능을 골라 주시기 바랍니다. 그분이 먼저 회원가입을 해 두어야 합니다.
         </p>
         <form onSubmit={assign} className="mt-3 space-y-3 rounded-2xl border border-stone-200 bg-white p-4">
           <input
@@ -94,7 +94,7 @@ export default function StaffPanel() {
         <h2 className="text-base font-semibold text-stone-900">운영자 목록</h2>
         {loadError ? (
           <p className="mt-2 text-sm text-stone-500">
-            목록을 불러오지 못했어요. Supabase에 0018 마이그레이션이 적용됐는지 확인해 주세요. ({loadError})
+            목록을 불러오지 못했습니다. Supabase에 0018 마이그레이션이 적용됐는지 확인해 주시기 바랍니다. ({loadError})
           </p>
         ) : (
           <ul className="mt-3 space-y-3">
@@ -149,14 +149,14 @@ function StaffRow({ member, repo, onChanged }) {
   const changed = draft.permissions.join(",") !== member.permissions.join(",");
 
   async function save() {
-    if (draft.permissions.length === 0) return setMessage("기능을 하나 이상 골라주세요. 모두 빼려면 '해제'를 눌러주세요.");
+    if (draft.permissions.length === 0) return setMessage("기능을 하나 이상 골라 주시기 바랍니다. 모두 빼려면 '해제'를 눌러 주시기 바랍니다.");
     const result = await repo.updatePermissions(draft);
-    setMessage(result.ok ? "저장했어요." : result.reason);
+    setMessage(result.ok ? "저장했습니다." : result.reason);
     if (result.ok) onChanged();
   }
 
   async function remove() {
-    if (!window.confirm(`${member.displayName || member.email} 님을 운영자에서 해제할까요?`)) return;
+    if (!window.confirm(`${member.displayName || member.email} 님을 운영자에서 해제하시겠습니까?`)) return;
     const result = await repo.remove(member);
     if (!result.ok) return setMessage(result.reason);
     onChanged();
@@ -185,7 +185,7 @@ function StaffRow({ member, repo, onChanged }) {
         )}
       </div>
       {member.isOwner ? (
-        <p className="mt-2 text-xs text-stone-500">모든 기능과 운영자 관리를 할 수 있어요.</p>
+        <p className="mt-2 text-xs text-stone-500">모든 기능과 운영자 관리를 할 수 있습니다.</p>
       ) : (
         <div className="mt-3 space-y-2">
           <PermissionPicker selected={draft.permissions} onToggle={(key) => setDraft(draft.toggled(key))} />

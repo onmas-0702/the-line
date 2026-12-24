@@ -44,7 +44,7 @@ export function LoadState({ isLoading, result, empty, children }) {
   if (result && !result.ok) {
     return (
       <p className="py-8 text-center text-sm text-stone-400">
-        {result.reason === "not-configured" ? "서버(Supabase)가 연결되지 않았어요." : "불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
+        {result.reason === "not-configured" ? "서버(Supabase)가 연결되지 않았습니다." : "불러오지 못했습니다. 잠시 후 다시 시도해 주시기 바랍니다."}
       </p>
     );
   }

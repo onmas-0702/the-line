@@ -38,8 +38,8 @@ const STEP_ICONS = {
 const ACTION_ICONS = { "open-external": ExternalLink, "copy-url": Copy, install: SquarePlus };
 
 const RESULT_MESSAGES = {
-  copied: "주소를 복사했어요. Safari(또는 Chrome) 주소창을 길게 눌러 붙여넣어 주세요.",
-  "copy-failed": "복사하지 못했어요. 주소창의 주소를 길게 눌러 직접 복사해 주세요.",
+  copied: "주소를 복사했습니다. Safari(또는 Chrome) 주소창을 길게 눌러 붙여넣어 주시기 바랍니다.",
+  "copy-failed": "복사하지 못했습니다. 주소창의 주소를 길게 눌러 직접 복사해 주시기 바랍니다.",
 };
 
 /** 정식 로고(잠든 반달 앱 아이콘). */
@@ -67,7 +67,7 @@ function GuideSheet({ prompt, onClose, onDone }) {
           <div className="min-w-0 flex-1">
             <p className="text-base font-bold text-stone-900">{guide.title}</p>
             <p className="mt-0.5 text-xs text-stone-500">
-              한 번만 해두면, 다음부터 아이콘으로 열 때 주소창 없이 {WebAppBrand.SHORT_NAME} 화면만 꽉 차게 보여요.
+              한 번만 해두면, 다음부터 아이콘으로 열 때 주소창 없이 {WebAppBrand.SHORT_NAME} 화면만 꽉 차게 보입니다.
             </p>
           </div>
           <button type="button" onClick={onClose} className="rounded-full p-1.5 text-stone-400 hover:bg-stone-100" aria-label="닫기">
@@ -160,9 +160,9 @@ export default function InstallBanner() {
             <AppBadge />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-stone-900">
-                {prompt.env.inApp ? "앱처럼 보려면 브라우저에서 열어 주세요" : "홈 화면에 추가하고 앱처럼 보기"}
+                {prompt.env.inApp ? "앱처럼 보려면 브라우저에서 열어 주시기 바랍니다" : "홈 화면에 추가하고 앱처럼 보기"}
               </p>
-              <p className="mt-0.5 text-xs text-stone-500">주소창 없이 화면이 꽉 차게 보여요.</p>
+              <p className="mt-0.5 text-xs text-stone-500">주소창 없이 화면이 꽉 차게 보입니다.</p>
             </div>
             <button
               type="button"

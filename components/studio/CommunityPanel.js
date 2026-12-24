@@ -19,7 +19,7 @@ export default function CommunityPanel() {
   if (!isSupabaseConfigured) {
     return (
       <p className="text-sm text-stone-500">
-        서버(Supabase)를 연결하면 {hasOpenChat ? "공지와 오픈채팅을" : "공지를"} 관리할 수 있어요.
+        서버(Supabase)를 연결하면 {hasOpenChat ? "공지와 오픈채팅을" : "공지를"} 관리할 수 있습니다.
       </p>
     );
   }
@@ -50,14 +50,14 @@ function OpenChatEditor() {
   async function save() {
     setMessage("");
     const result = await repos.community.save(info);
-    setMessage(result.ok ? "저장했어요. 구독자의 마이 페이지 → 오픈채팅 참여에 보여요." : result.reason);
+    setMessage(result.ok ? "저장했습니다. 구독자의 마이 페이지 → 오픈채팅 참여에 보입니다." : result.reason);
   }
 
   return (
     <section>
       <h2 className="text-base font-semibold text-stone-900">카카오톡 오픈채팅</h2>
       <p className="mt-1 text-sm text-stone-500">
-        링크와 참여코드는 구독자에게만 보여요. 링크가 밖으로 퍼질 수 있으니 오픈채팅방에 참여코드를 걸고 가끔 바꿔주세요.
+        링크와 참여코드는 구독자에게만 보입니다. 링크가 밖으로 퍼질 수 있으니 오픈채팅방에 참여코드를 걸고 가끔 바꿔 주시기 바랍니다.
       </p>
       <div className="mt-3 space-y-2 rounded-2xl border border-stone-200 bg-white p-4">
         <input
@@ -78,7 +78,7 @@ function OpenChatEditor() {
           onChange={(e) => setInfo(info.with({ guide: e.target.value }))}
           rows={3}
           maxLength={1000}
-          placeholder="참여 안내(선택) — 예: 들어오시면 이름과 교회를 알려주세요."
+          placeholder="참여 안내(선택) — 예: 들어오시면 이름과 교회를 알려 주시기 바랍니다."
           className={INPUT}
         />
         <div className="flex justify-end">

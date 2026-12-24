@@ -52,7 +52,7 @@ export default function DesignSkinPanel() {
         setAppliedMessage(true);
         clearPending();
       } else {
-        setError(`적용에 실패했어요: ${result.reason}`);
+        setError(`적용에 실패했습니다: ${result.reason}`);
       }
     } finally {
       setIsApplying(false);
@@ -69,7 +69,7 @@ export default function DesignSkinPanel() {
     <div className="space-y-4">
       <p className="text-xs text-stone-500">
         채널 페이지 상단을 꾸밉니다. 채널 페이지에서 관리자로 볼 때 이미지 위의 &ldquo;변경&rdquo; 버튼으로도
-        바로 바꿀 수 있어요.
+        바로 바꿀 수 있습니다.
       </p>
       <ChannelImagePanel slot={ChannelImageSlot.BANNER} />
       <ChannelImagePanel slot={ChannelImageSlot.COVER} />
@@ -80,8 +80,8 @@ export default function DesignSkinPanel() {
         </p>
         <p className="mt-1.5 text-xs leading-relaxed text-stone-500">
           배경이미지를 따로 고르지 않은 콘텐츠의 카드 표지, 그리고 대표이미지·로고를 아직 등록하지
-          않았을 때 그 자리를 대신 채우는 이미지예요.
-          (예전 &ldquo;홈 화면 배경 스킨&rdquo;이 이 역할로 바뀌었어요.)
+          않았을 때 그 자리를 대신 채우는 이미지입니다.
+          (예전 &ldquo;홈 화면 배경 스킨&rdquo;이 이 역할로 바뀌었습니다.)
         </p>
         <div className="mt-3 rounded-lg bg-stone-50 p-3 text-xs text-stone-500">
           <p className="font-medium text-stone-600">권장 이미지 사양</p>
@@ -91,13 +91,13 @@ export default function DesignSkinPanel() {
             <li>· 용량: 500KB 이하 권장 (모바일 로딩 속도)</li>
           </ul>
           <p className="mt-1.5 text-stone-400">
-            비율이 다른 이미지를 올려도 화면을 가득 채우도록 자동으로 잘려서 표시돼요.
+            비율이 다른 이미지를 올려도 화면을 가득 채우도록 자동으로 잘려서 표시됩니다.
           </p>
         </div>
         {!isSupabaseConfigured && (
           <p className="mt-3 text-xs text-night-600">
             서버(Supabase)가 아직 연결되지 않아, 지금 적용하면 이 브라우저 탭에서만
-            보이고 새로고침하면 사라져요.
+            보이고 새로고침하면 사라집니다.
           </p>
         )}
       </div>
@@ -165,7 +165,7 @@ export default function DesignSkinPanel() {
         {error && <p className="mt-3 text-xs text-red-600">{error}</p>}
         {appliedMessage && !error && (
           <p className="mt-3 flex items-center gap-1.5 text-xs text-emerald-600">
-            <CheckCircle2 size={13} /> 기본 배경 이미지가 적용됐어요.
+            <CheckCircle2 size={13} /> 기본 배경 이미지가 적용됐습니다.
           </p>
         )}
       </div>

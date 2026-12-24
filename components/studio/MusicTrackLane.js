@@ -335,12 +335,12 @@ export default function MusicTrackLane({
   const hasDissolve = Boolean(dissolveTarget?.dissolveSeconds);
   const canDissolve = Boolean(dissolveTarget && (hasDissolve || arrangement.canDissolve(dissolveTargetId)));
   const dissolveTitle = !dissolveTarget || shown.indexOf(dissolveTargetId) === 0
-    ? "두 번째 이후 조각을 고르면 앞 조각과 디졸브할 수 있어요"
+    ? "두 번째 이후 조각을 고르면 앞 조각과 디졸브할 수 있습니다"
     : !canDissolve
-      ? "조각이 너무 짧아 디졸브할 수 없어요 (두 조각 모두 3초 이상 필요)"
+      ? "조각이 너무 짧아 디졸브할 수 없습니다 (두 조각 모두 3초 이상 필요)"
       : hasDissolve
-        ? "디졸브를 빼고 바로 이어지게 해요"
-        : `고른 조각과 앞 조각을 ${MusicArrangement.DISSOLVE_LABEL} 겹쳐 부드럽게 넘겨요`;
+        ? "디졸브를 빼고 바로 이어지게 합니다"
+        : `고른 조각과 앞 조각을 ${MusicArrangement.DISSOLVE_LABEL} 겹쳐 부드럽게 넘깁니다`;
 
   return (
     <div className="mt-1 rounded-lg bg-sky-50/60 p-1.5">
@@ -352,7 +352,7 @@ export default function MusicTrackLane({
             {ClipGain.label(volume)}
           </span>
           {hasPieceVolumes && onVolumeChange && (
-            <label className="ml-1 inline-flex items-center gap-1 font-medium text-sky-700" title="배경음악 트랙 전체 볼륨 — 조각 볼륨에 함께 곱해져요">
+            <label className="ml-1 inline-flex items-center gap-1 font-medium text-sky-700" title="배경음악 트랙 전체 볼륨 — 조각 볼륨에 함께 곱해집니다">
               트랙 볼륨
               <input
                 type="range"
@@ -374,7 +374,7 @@ export default function MusicTrackLane({
                 onRemoveMusic();
               }}
               className="ml-1 rounded-full border border-sky-300 bg-white px-1.5 py-px text-[0.625rem] font-medium text-sky-700 hover:border-rose-300 hover:text-rose-600"
-              title="배경음악을 통째로 빼요. 라이브러리에서 다시 고를 수 있어요"
+              title="배경음악을 통째로 뺍니다. 라이브러리에서 다시 고를 수 있습니다"
             >
               배경음악 빼기
             </button>
@@ -407,7 +407,7 @@ export default function MusicTrackLane({
             shortcut="⌘V"
             onClick={actions.paste}
             disabled={!clipboard}
-            title="복사한 조각을 고른 조각 바로 뒤(없으면 맨 뒤)에 붙여요 (맥 Command+V, 윈도 Ctrl+V)"
+            title="복사한 조각을 고른 조각 바로 뒤(없으면 맨 뒤)에 붙입니다 (맥 Command+V, 윈도 Ctrl+V)"
           />
           <ToolButton
             icon={Scissors}
@@ -415,7 +415,7 @@ export default function MusicTrackLane({
             shortcut="B"
             onClick={actions.split}
             disabled={!arrangement.canSplitAt(playheadSeconds)}
-            title="재생선 자리에서 배경음악 조각을 둘로 잘라요 (B)"
+            title="재생선 자리에서 배경음악 조각을 둘로 자릅니다 (B)"
           />
           <ToolButton
             icon={MoveHorizontal}
@@ -425,8 +425,8 @@ export default function MusicTrackLane({
             onClick={actions.toggleTrimTool}
             title={
               isTrimTool
-                ? "트리밍 도구를 꺼요 (T)"
-                : "켜고 조각 안을 좌우로 끌면, 조각 자리와 길이는 그대로 두고 그 안에서 들리는 곡 위치만 옮겨요 (T)"
+                ? "트리밍 도구를 끕니다 (T)"
+                : "켜고 조각 안을 좌우로 끌면, 조각 자리와 길이는 그대로 두고 그 안에서 들리는 곡 위치만 옮깁니다 (T)"
             }
           />
           <ToolButton
@@ -437,10 +437,10 @@ export default function MusicTrackLane({
             disabled={!selectedDissolveId && (!selected || (layout.length <= 1 && !onRemoveMusic))}
             title={
               selectedDissolveId
-                ? "고른 디졸브를 지워요 (Delete)"
+                ? "고른 디졸브를 지웁니다 (Delete)"
                 : layout.length <= 1
-                  ? "배경음악을 빼요. 라이브러리에서 다시 고를 수 있어요 (Delete)"
-                  : "고른 조각을 빼요. 뒤 조각이 당겨져요 (Delete)"
+                  ? "배경음악을 뺍니다. 라이브러리에서 다시 고를 수 있습니다 (Delete)"
+                  : "고른 조각을 뺍니다. 뒤 조각이 당겨집니다 (Delete)"
             }
           />
           <ToolButton
@@ -483,7 +483,7 @@ export default function MusicTrackLane({
                 zIndex: isSelected ? 3 : 1 + (entry.index % 2),
                 cursor: isTrimTool ? EditCursor.SLIP : "pointer",
               }}
-              title={isTrimTool ? "트리밍 — 좌우로 끌면 조각 자리는 그대로, 안의 곡 위치만 옮겨져요" : undefined}
+              title={isTrimTool ? "트리밍 — 좌우로 끌면 조각 자리는 그대로, 안의 곡 위치만 옮겨집니다" : undefined}
               className={`group absolute inset-y-0 overflow-hidden rounded-md ${isTrimTool ? "bg-sky-200/70" : "bg-sky-100/75"}`}
             >
               <PieceWave
@@ -533,8 +533,8 @@ export default function MusicTrackLane({
                   className={`group/edge absolute inset-y-0 z-20 ${edge === "start" ? "left-0" : "right-0"}`}
                   title={
                     edge === "start"
-                      ? "롤링 — 이 조각 앞부분을 늘이거나 줄여요(뒤 조각들이 따라 움직여요)"
-                      : "롤링 — 이 조각 뒷부분을 늘이거나 줄여요(뒤 조각들이 따라 움직여요)"
+                      ? "롤링 — 이 조각 앞부분을 늘이거나 줄입니다(뒤 조각들이 따라 움직입니다)"
+                      : "롤링 — 이 조각 뒷부분을 늘이거나 줄입니다(뒤 조각들이 따라 움직입니다)"
                   }
                   aria-label={edge === "start" ? "배경음악 조각 앞 끝" : "배경음악 조각 뒤 끝"}
                 >
@@ -559,7 +559,7 @@ export default function MusicTrackLane({
               onClick={(e) => e.stopPropagation()}
               style={{ left: `${axis.percentOf(entry.start)}%`, width: TRIM_PX, cursor: EditCursor.TRIM }}
               className="group/trim absolute inset-y-0 z-[14] -translate-x-1/2"
-              title="트리밍 — 두 조각 사이 경계를 옮겨요(두 조각을 합친 시간은 그대로)"
+              title="트리밍 — 두 조각 사이 경계를 옮깁니다(두 조각을 합친 시간은 그대로)"
               aria-label="두 조각 사이 경계"
             >
               <span
@@ -638,7 +638,7 @@ export default function MusicTrackLane({
 
       {!isArranged && layout.length > 1 && (
         <p className="mt-1 text-[0.625rem] text-sky-700/70">
-          곡이 짧아서 자동으로 {layout.length}번 이어졌어요. 조각을 골라 자르기·삭제·디졸브를 하면 원하는 대로 다듬을 수 있어요.
+          곡이 짧아서 자동으로 {layout.length}번 이어졌습니다. 조각을 골라 자르기·삭제·디졸브를 하면 원하는 대로 다듬을 수 있습니다.
         </p>
       )}
     </div>

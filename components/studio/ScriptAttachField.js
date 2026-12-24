@@ -15,19 +15,19 @@ export default function ScriptAttachField({ value, onChange, onReject, disabled 
         kind={FileKind.SCRIPT}
         disabled={disabled}
         onFiles={([file]) => onChange(value.withFile(file))}
-        onReject={() => onReject?.("원고는 .txt · .docx · .pdf · .hwp 파일만 첨부할 수 있어요.")}
+        onReject={() => onReject?.("원고는 .txt · .docx · .pdf · .hwp 파일만 첨부할 수 있습니다.")}
         className="flex flex-col items-center gap-1 rounded-xl border-2 border-dashed border-stone-300 bg-white p-4 text-center text-sm text-stone-500 transition hover:bg-stone-50"
       >
         <FileText size={18} />
         {name ? (
           <span className="text-night-700">{name}</span>
         ) : (
-          <>원고 파일을 끌어다 놓거나 눌러서 고르세요 (.txt, .docx, .pdf, .hwp)</>
+          <>원고 파일을 끌어다 놓거나 눌러서 고르시기 바랍니다 (.txt, .docx, .pdf, .hwp)</>
         )}
-        {name && <span className="text-[0.6875rem] text-stone-400">다른 파일을 놓으면 바뀌어요</span>}
+        {name && <span className="text-[0.6875rem] text-stone-400">다른 파일을 놓으면 바뀝니다</span>}
       </FileDropZone>
       {value.mode === "remove" && (
-        <p className="mt-1.5 text-xs text-stone-500">저장하면 원고 &quot;{value.currentName}&quot;이(가) 빠져요.</p>
+        <p className="mt-1.5 text-xs text-stone-500">저장하면 원고 &quot;{value.currentName}&quot;이(가) 빠집니다.</p>
       )}
       {(name || value.mode === "remove") && (
         <button

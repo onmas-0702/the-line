@@ -52,7 +52,7 @@ function UploadCard({ onUploaded }) {
     try {
       setUpload(await upload.withWallpaperFocus(focus));
     } catch {
-      setError("배경 위치를 바꾸지 못했어요.");
+      setError("배경 위치를 바꾸지 못했습니다.");
     } finally {
       setIsReframing(false);
     }
@@ -69,7 +69,7 @@ function UploadCard({ onUploaded }) {
       setTitle(file.name.replace(/\.[^.]+$/, ""));
     } catch (err) {
       setUpload(null);
-      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
     } finally {
       setIsPreparing(false);
     }
@@ -87,7 +87,7 @@ function UploadCard({ onUploaded }) {
     const result = await repos.gallery.create({ title, description, upload });
     setIsSaving(false);
     if (!result.ok) {
-      setError(`올리지 못했어요: ${result.reason}`);
+      setError(`올리지 못했습니다: ${result.reason}`);
       return;
     }
     onUploaded(result.image);
@@ -197,7 +197,7 @@ function ImageRow({ image, onChanged, onRemoved }) {
     setError("");
     const result = await task();
     setBusy(false);
-    if (!result.ok) setError(`처리하지 못했어요: ${result.reason}`);
+    if (!result.ok) setError(`처리하지 못했습니다: ${result.reason}`);
     return result;
   }
 
@@ -215,7 +215,7 @@ function ImageRow({ image, onChanged, onRemoved }) {
   }
 
   async function remove() {
-    if (!window.confirm(`"${image.displayTitle}"을(를) 갤러리에서 지울까요? 구독자의 마이 갤러리에서도 사라지고 되돌릴 수 없어요.`)) return;
+    if (!window.confirm(`"${image.displayTitle}"을(를) 갤러리에서 지우시겠습니까? 구독자의 마이 갤러리에서도 사라지고 되돌릴 수 없습니다.`)) return;
     const result = await run(() => repos.gallery.remove(image));
     if (result.ok) onRemoved(image.id);
   }
@@ -290,7 +290,7 @@ function ReframeEditor({ image, onClose }) {
       if (result.ok) {
         setReframe(result.reframe);
         setStatus({ busy: false, message: "", error: "" });
-      } else setStatus({ busy: false, message: "", error: `불러오지 못했어요: ${result.reason}` });
+      } else setStatus({ busy: false, message: "", error: `불러오지 못했습니다: ${result.reason}` });
     });
     return () => {
       alive = false;
@@ -302,10 +302,10 @@ function ReframeEditor({ image, onClose }) {
     try {
       const blob = await reframe.render(focus);
       const result = await repos.gallery.replaceWallpaper(image, blob);
-      if (!result.ok) return setStatus({ busy: false, message: "", error: `저장하지 못했어요: ${result.reason}` });
-      setStatus({ busy: false, message: "모바일 배경 위치를 바꿨어요.", error: "" });
+      if (!result.ok) return setStatus({ busy: false, message: "", error: `저장하지 못했습니다: ${result.reason}` });
+      setStatus({ busy: false, message: "모바일 배경 위치를 바꿨습니다.", error: "" });
     } catch {
-      setStatus({ busy: false, message: "", error: "배경이미지를 만들지 못했어요." });
+      setStatus({ busy: false, message: "", error: "배경이미지를 만들지 못했습니다." });
     }
   }
 
@@ -357,7 +357,7 @@ export default function GalleryStudioPanel() {
   }, [repos]);
 
   if (!isSupabaseConfigured) {
-    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 이미지 갤러리를 관리할 수 있어요.</p>;
+    return <p className="text-sm text-stone-500">서버(Supabase)를 연결하면 이미지 갤러리를 관리할 수 있습니다.</p>;
   }
 
   const replace = (image) => setState((prev) => ({ ...prev, images: prev.images.map((i) => (i.id === image.id ? image : i)) }));
@@ -368,8 +368,8 @@ export default function GalleryStudioPanel() {
       <div>
         <h2 className="text-base font-semibold text-stone-900">이미지 갤러리</h2>
         <p className="mt-1 text-xs text-stone-500">
-          플랫폼 메인 하단의 이미지 갤러리에 보여요. 누구나 볼 수 있고, 구독자만 원본·모바일 배경이미지로
-          받거나 마이 갤러리에 담을 수 있어요.
+          플랫폼 메인 하단의 이미지 갤러리에 보입니다. 누구나 볼 수 있고, 구독자만 원본·모바일 배경이미지로
+          받거나 마이 갤러리에 담을 수 있습니다.
         </p>
       </div>
 
@@ -381,10 +381,10 @@ export default function GalleryStudioPanel() {
           <p className="py-6 text-center text-sm text-stone-400">불러오는 중…</p>
         ) : state.reason ? (
           <p className="py-6 text-center text-sm text-stone-400">
-            불러오지 못했어요. DB 업데이트(마이그레이션 0019)를 적용했는지 확인해 주세요.
+            불러오지 못했습니다. DB 업데이트(마이그레이션 0019)를 적용했는지 확인해 주시기 바랍니다.
           </p>
         ) : state.images.length === 0 ? (
-          <p className="py-6 text-center text-sm text-stone-400">아직 올린 이미지가 없어요.</p>
+          <p className="py-6 text-center text-sm text-stone-400">아직 올린 이미지가 없습니다.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {state.images.map((image) => (

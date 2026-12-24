@@ -103,18 +103,18 @@ function LibrarySheet({ onPick, onPickGallery, onClose }) {
           {state.status === "loading" && <p className="py-10 text-center text-xs text-stone-400">불러오는 중…</p>}
           {state.status === "unavailable" && (
             <p className="py-10 text-center text-xs leading-relaxed text-stone-400">
-              라이브러리는 DB 업데이트(마이그레이션 0006·0011·0012) 후에 쓸 수 있어요.
+              라이브러리는 DB 업데이트(마이그레이션 0006·0011·0012) 후에 쓸 수 있습니다.
               <br />
-              지금은 &ldquo;새 이미지 올리기&rdquo;를 이용해주세요.
+              지금은 &ldquo;새 이미지 올리기&rdquo;를 이용해 주시기 바랍니다.
             </p>
           )}
           {state.status === "ready" && list.length === 0 && (
             <p className="py-10 text-center text-xs text-stone-400">
               {tab === "mine"
-                ? "아직 보관된 배경이미지가 없어요. 새 이미지를 올리면 여기에 모여요."
+                ? "아직 보관된 배경이미지가 없습니다. 새 이미지를 올리면 여기에 모입니다."
                 : tab === "shared"
-                  ? "아직 공용 배경이미지가 없어요."
-                  : "아직 갤러리에 이미지가 없어요. 스튜디오 \"갤러리\" 탭에서 올릴 수 있어요."}
+                  ? "아직 공용 배경이미지가 없습니다."
+                  : "아직 갤러리에 이미지가 없습니다. 스튜디오 \"갤러리\" 탭에서 올릴 수 있습니다."}
             </p>
           )}
           {state.status === "ready" && tab === "gallery" && list.length > 0 && (
@@ -181,7 +181,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
     try {
       onChange(await ContentCoverChoice.fromNewImage(file));
     } catch (err) {
-      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
     } finally {
       setIsProcessing(false);
     }
@@ -192,7 +192,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
     try {
       onChange(await value.withFocus(focus));
     } catch (err) {
-      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+      setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
     } finally {
       setIsProcessing(false);
     }
@@ -245,8 +245,8 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
           )}
         </div>
         <p className="text-[0.6875rem] leading-relaxed text-stone-400">
-          카드 표지·재생 화면에 쓰여요. 정사각형으로 맞춰 보여주고, 올린 원본은 그대로 라이브러리에
-          보관돼서 다음 콘텐츠에서도 다시 고를 수 있어요.
+          카드 표지·재생 화면에 쓰입니다. 정사각형으로 맞춰 보여주고, 올린 원본은 그대로 라이브러리에
+          보관돼서 다음 콘텐츠에서도 다시 고를 수 있습니다.
         </p>
         {value.canMove && (
           <div className="max-w-sm">
@@ -259,7 +259,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
               disabled={busy}
               spec={SPEC}
               label="배경이미지"
-              hint="흰 틀을 끌어 배경이미지로 보여줄 부분을 골라 주세요."
+              hint="흰 틀을 끌어 배경이미지로 보여줄 부분을 골라 주시기 바랍니다."
             />
           </div>
         )}
@@ -278,7 +278,7 @@ export default function ContentCoverPicker({ value, onChange, disabled = false }
               onChange(await ContentCoverChoice.fromGalleryImage(image));
               setIsLibraryOpen(false);
             } catch (err) {
-              setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했어요.");
+              setError(err instanceof ImageSpecError ? err.message : "이미지를 처리하지 못했습니다.");
               setIsLibraryOpen(false);
             }
           }}

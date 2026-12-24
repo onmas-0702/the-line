@@ -131,7 +131,7 @@ export function useAudioWorkbench() {
       setMicError("");
       return true;
     } catch {
-      setMicError(`"${name}"을(를) 열지 못했어요. 다른 파일이나 기기로 다시 시도해주세요.`);
+      setMicError(`"${name}"을(를) 열지 못했습니다. 다른 파일이나 기기로 다시 시도해 주시기 바랍니다.`);
       return false;
     }
   }
@@ -139,7 +139,7 @@ export function useAudioWorkbench() {
   /** 고르거나 끌어다 놓은 오디오 파일들을 순서대로 클립으로 추가합니다. */
   async function addFiles(files, rejected = []) {
     if (rejected.length > 0) {
-      setMicError(`오디오 파일이 아니라서 건너뛰었어요: ${rejected.map((f) => f.name).join(", ")}`);
+      setMicError(`오디오 파일이 아니라서 건너뛰었습니다: ${rejected.map((f) => f.name).join(", ")}`);
     }
     for (const file of files) await addClipFromBlob(file, "uploaded", file.name);
   }
@@ -153,7 +153,7 @@ export function useAudioWorkbench() {
         onRecorded: (blob) => addClipFromBlob(blob, "recorded", `녹음 클립 ${clipNumber}`),
       });
     } catch (err) {
-      setMicError(err instanceof RecorderError ? err.message : "마이크에 접근할 수 없습니다. 브라우저의 마이크 권한을 확인해주세요.");
+      setMicError(err instanceof RecorderError ? err.message : "마이크에 접근할 수 없습니다. 브라우저의 마이크 권한을 확인해 주시기 바랍니다.");
     }
   }
 
@@ -212,7 +212,7 @@ export function useAudioWorkbench() {
         setBgTrackUrl(selectedBackgroundTrack.audioUrl);
         setBgMixError("");
       } catch {
-        if (!cancelled) setBgMixError("배경음악을 불러오지 못했어요.");
+        if (!cancelled) setBgMixError("배경음악을 불러오지 못했습니다.");
       }
     }
     loadBackgroundTrack();
@@ -236,7 +236,7 @@ export function useAudioWorkbench() {
             : await AudioEngine.decodeUrl(selectedBackgroundTrack.audioUrl);
         setBgMixError("");
       } catch {
-        setBgMixError("배경음악을 불러오지 못해 이번엔 목소리만 저장했어요.");
+        setBgMixError("배경음악을 불러오지 못해 이번엔 목소리만 저장했습니다.");
       }
     }
     return AudioRender.from({ segments, backgroundBuffer, settings });

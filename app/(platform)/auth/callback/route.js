@@ -22,7 +22,7 @@ export async function GET(request) {
 
   if (!result.ok) {
     const loginUrl = new URL(AuthPaths.login(next), url.origin);
-    loginUrl.searchParams.set("error", "인증 링크가 만료됐거나 잘못됐어요. 다시 시도해 주세요.");
+    loginUrl.searchParams.set("error", "인증 링크가 만료됐거나 잘못됐습니다. 다시 시도해 주시기 바랍니다.");
     return NextResponse.redirect(loginUrl);
   }
   return NextResponse.redirect(new URL(next, url.origin));

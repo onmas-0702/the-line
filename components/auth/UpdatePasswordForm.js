@@ -25,7 +25,7 @@ export default function UpdatePasswordForm() {
   }
 
   return (
-    <AuthCard title="새 비밀번호" subtitle="앞으로 로그인할 때 쓸 비밀번호를 정해 주세요.">
+    <AuthCard title="새 비밀번호" subtitle="앞으로 로그인할 때 쓸 비밀번호를 정해 주시기 바랍니다.">
       <form onSubmit={submit} className="space-y-3">
         <AuthField
           label={`새 비밀번호 (영문·숫자 포함 ${PasswordRule.MIN_LENGTH}자 이상)`}

@@ -5,14 +5,14 @@ import { AdminGuard, MemberAdminService } from "@/lib/memberAdminServer";
 // body: { action: "suspend" | "unsuspend" | "grant_trial" | "revoke_trial", reason?, hideComments?, days? }
 export async function POST(request, { params }) {
   const guard = await AdminGuard.check();
-  if (!guard.allowed) return NextResponse.json({ ok: false, message: "관리자만 할 수 있어요." }, { status: 403 });
+  if (!guard.allowed) return NextResponse.json({ ok: false, message: "관리자만 할 수 있습니다." }, { status: 403 });
   const { id } = await params;
   const body = await request.json().catch(() => ({}));
   const service = new MemberAdminService();
   try {
     if (body.action === "suspend") {
       const reason = String(body.reason || "").trim();
-      if (!reason) return NextResponse.json({ ok: false, message: "정지 사유를 적어 주세요." }, { status: 400 });
+      if (!reason) return NextResponse.json({ ok: false, message: "정지 사유를 적어 주시기 바랍니다." }, { status: 400 });
       const result = await service.suspend(id, { reason, hideComments: Boolean(body.hideComments), byUserId: guard.viewer.userId });
       return NextResponse.json({ ok: true, member: result.member?.toJSON(), note: result.note });
     }
@@ -28,7 +28,7 @@ export async function POST(request, { params }) {
       const result = await service.revokeTrial(id);
       return NextResponse.json({ ok: true, member: result.member?.toJSON() });
     }
-    return NextResponse.json({ ok: false, message: "알 수 없는 요청이에요." }, { status: 400 });
+    return NextResponse.json({ ok: false, message: "알 수 없는 요청입니다." }, { status: 400 });
   } catch (error) {
     return NextResponse.json({ ok: false, message: MemberAdminService.messageFor(error) }, { status: 400 });
   }

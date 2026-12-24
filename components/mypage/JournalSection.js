@@ -46,7 +46,7 @@ export default function JournalSection() {
         result={result}
         empty={
           groups.length === 0 &&
-          (entries.length === 0 ? "메시지 화면의 '감상일기' 버튼으로 첫 기록을 남겨보세요." : "찾는 일기가 없어요.")
+          (entries.length === 0 ? "메시지 화면의 '감상일기' 버튼으로 첫 기록을 남겨 보시기 바랍니다." : "찾는 일기가 없습니다.")
         }
       >
         <ul className="space-y-3">
@@ -90,7 +90,7 @@ function JournalItem({ entry, repos, onUpdated, onRemoved }) {
   }
 
   async function remove() {
-    if (!window.confirm("이 감상일기를 지울까요? 지우면 되돌릴 수 없어요.")) return;
+    if (!window.confirm("이 감상일기를 지우시겠습니까? 지우면 되돌릴 수 없습니다.")) return;
     const result = await repos.journal.remove(entry.id);
     if (result.ok) onRemoved(entry.id);
   }

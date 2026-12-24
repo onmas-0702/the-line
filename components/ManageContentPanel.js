@@ -43,7 +43,7 @@ function EditForm({ item, onCancel, onSave }) {
     if (!coverChoice.isChanged) return { patch: {}, notice: "" };
     const result = await coverChoice.commit(repos.library, { name: title.trim() || item.title });
     const patch = { coverImageUrl: result.displayUrl, coverAssetId: result.cover?.coverAssetId ?? null };
-    const pendingNotice = "배경이미지는 DB 업데이트(마이그레이션 0006·0011·0012) 전이라 이 탭에서만 바뀌었어요.";
+    const pendingNotice = "배경이미지는 DB 업데이트(마이그레이션 0006·0011·0012) 전이라 이 탭에서만 바뀌었습니다.";
     if (!isSupabaseConfigured) return { patch, notice: "" };
     // 새 이미지를 보관하지 못했으면 서버의 기존 값은 그대로 두고 이 탭에서만 보여줍니다.
     if (coverChoice.hasImage && !result.cover) return { patch, notice: pendingNotice };
@@ -87,7 +87,7 @@ function EditForm({ item, onCancel, onSave }) {
         scriptFileName: result.row.script_file_name || "",
         scriptUrl: result.row.script_url || "",
       },
-      notice: result.cleanupFailed ? "예전 원고 파일을 지우지 못해 저장 공간에 남아 있어요." : "",
+      notice: result.cleanupFailed ? "예전 원고 파일을 지우지 못해 저장 공간에 남아 있습니다." : "",
     };
   }
 
@@ -95,7 +95,7 @@ function EditForm({ item, onCancel, onSave }) {
   async function saveAudio() {
     if (!workbench.isDirty) return { ok: true, patch: {}, notice: "" };
     const render = await workbench.render();
-    if (!render) return { ok: false, reason: "클립이 하나도 없어요. 녹음하거나 파일을 올려주세요." };
+    if (!render) return { ok: false, reason: "클립이 하나도 없습니다. 녹음하거나 파일을 올려 주시기 바랍니다." };
     const patch = { duration: TimeFormat.duration(render.durationSeconds), durationSeconds: render.durationSeconds };
     if (!isSupabaseConfigured) return { ok: true, patch: { ...patch, previewUrl: URL.createObjectURL(render.mixBlob()) }, notice: "" };
     const result = await repos.audios.replaceEditedAudio(item.id, render);
@@ -110,9 +110,9 @@ function EditForm({ item, onCancel, onSave }) {
       },
       notice: [
         result.projectSkipped
-          ? "오디오는 바뀌었어요. 다만 DB 업데이트(마이그레이션 0020) 전이라 다음에 열면 배경음악이 섞인 채로 불러와요."
+          ? "오디오는 바뀌었습니다. 다만 DB 업데이트(마이그레이션 0020) 전이라 다음에 열면 배경음악이 섞인 채로 불러옵니다."
           : "",
-        result.cleanupFailed ? "예전 소리 파일을 지우지 못해 저장 공간에 남아 있어요(콘텐츠는 새 소리로 바뀌었어요)." : "",
+        result.cleanupFailed ? "예전 소리 파일을 지우지 못해 저장 공간에 남아 있습니다(콘텐츠는 새 소리로 바뀌었습니다)." : "",
       ]
         .filter(Boolean)
         .join(" "),
@@ -141,13 +141,13 @@ function EditForm({ item, onCancel, onSave }) {
     try {
       const audio = await saveAudio();
       if (!audio.ok) {
-        setError(`오디오를 저장하지 못했어요: ${audio.reason}`);
+        setError(`오디오를 저장하지 못했습니다: ${audio.reason}`);
         return;
       }
       if (isSupabaseConfigured) {
         const result = await repos.audios.update(item.id, metadata);
         if (!result.ok) {
-          setError(`저장에 실패했어요: ${result.reason}`);
+          setError(`저장에 실패했습니다: ${result.reason}`);
           return;
         }
       }
@@ -157,7 +157,7 @@ function EditForm({ item, onCancel, onSave }) {
           wasLive: initialPublish.state === PublishSchedule.State.PUBLIC,
         });
         if (!result.ok) {
-          setError(`공개 상태를 바꾸지 못했어요: ${result.reason}`);
+          setError(`공개 상태를 바꾸지 못했습니다: ${result.reason}`);
           return;
         }
         publishPatch = VisibilityPatch.fromRow(result.row);
@@ -166,7 +166,7 @@ function EditForm({ item, onCancel, onSave }) {
       }
       const scriptSaved = await saveScript();
       if (!scriptSaved.ok) {
-        setError(`원고를 저장하지 못했어요: ${scriptSaved.reason}`);
+        setError(`원고를 저장하지 못했습니다: ${scriptSaved.reason}`);
         return;
       }
       const cover = await saveCover();
@@ -187,7 +187,7 @@ function EditForm({ item, onCancel, onSave }) {
             <Loader2 size={14} className="animate-spin" /> 오디오를 불러오는 중…
           </p>
         ) : loadState.status === "error" ? (
-          <p className="py-6 text-center text-xs text-red-600">오디오를 불러오지 못했어요: {loadState.error}</p>
+          <p className="py-6 text-center text-xs text-red-600">오디오를 불러오지 못했습니다: {loadState.error}</p>
         ) : (
           <AudioWorkbench
             workbench={workbench}
@@ -195,15 +195,15 @@ function EditForm({ item, onCancel, onSave }) {
             intro={
               <p className={`mt-1 text-xs ${loadState.hasSeparateVoice ? "text-stone-400" : "text-amber-700"}`}>
                 {loadState.hasSeparateVoice
-                  ? "저장했던 목소리와 배경음악 설정을 그대로 불러왔어요. 바꾼 뒤 아래 저장을 누르면 새로 믹싱돼요."
-                  : "이 콘텐츠는 다시 편집 기능 전에 저장돼서 배경음악이 이미 섞여 있어요. 자르기·트리밍·볼륨은 그대로 되지만, 배경음악을 고르면 기존 소리 위에 하나 더 겹쳐요. 한 번 저장하면 다음부터는 목소리만 따로 저장돼요."}
+                  ? "저장했던 목소리와 배경음악 설정을 그대로 불러왔습니다. 바꾼 뒤 아래 저장을 누르면 새로 믹싱됩니다."
+                  : "이 콘텐츠는 다시 편집 기능 전에 저장돼서 배경음악이 이미 섞여 있습니다. 자르기·트리밍·볼륨은 그대로 되지만, 배경음악을 고르면 기존 소리 위에 하나 더 겹칩니다. 한 번 저장하면 다음부터는 목소리만 따로 저장됩니다."}
               </p>
             }
           />
         )}
         <p className="text-[0.6875rem] text-stone-400">
           지금 {item.duration}
-          {workbench.isDirty && <span className="text-night-700"> · 오디오가 바뀌었어요(저장하면 반영돼요)</span>}
+          {workbench.isDirty && <span className="text-night-700"> · 오디오가 바뀌었습니다(저장하면 반영됩니다)</span>}
         </p>
       </div>
       <div>
@@ -278,7 +278,7 @@ function EditForm({ item, onCancel, onSave }) {
   );
 }
 
-const PUBLIC_HINT = "누구나 볼 수 있어요. 알림은 처음 공개될 때 한 번 가요. 다시 알리고 싶으면 예약 공개를 골라 주세요.";
+const PUBLIC_HINT = "누구나 볼 수 있습니다. 알림은 처음 공개될 때 한 번 갑니다. 다시 알리고 싶으면 예약 공개를 골라 주시기 바랍니다.";
 
 /** 공개 상태를 바꾼 뒤 화면(스토어)에 반영할 값. */
 class VisibilityPatch {
@@ -346,7 +346,7 @@ function VisibilityEditor({ item, onCancel, onSaved }) {
       const result = await repos.audios.updateVisibility(item.id, value, {
         wasLive: initial.state === PublishSchedule.State.PUBLIC,
       });
-      if (!result.ok) return setError(`공개 상태를 바꾸지 못했어요: ${result.reason}`);
+      if (!result.ok) return setError(`공개 상태를 바꾸지 못했습니다: ${result.reason}`);
       onSaved(VisibilityPatch.fromRow(result.row), value);
     } finally {
       setIsSaving(false);
@@ -391,7 +391,7 @@ export default function ManageContentPanel() {
   async function handleDelete(item) {
     if (typeof window !== "undefined") {
       const confirmed = window.confirm(
-        `"${item.title}"을(를) 삭제할까요?\n소리·원고 파일과 댓글·좋아요까지 모두 지워지고 되돌릴 수 없어요.`
+        `"${item.title}"을(를) 삭제하시겠습니까?\n소리·원고 파일과 댓글·좋아요까지 모두 지워지고 되돌릴 수 없습니다.`
       );
       if (!confirmed) return;
     }
@@ -401,10 +401,10 @@ export default function ManageContentPanel() {
       if (isSupabaseConfigured) {
         const result = await repos.audios.delete(item.id);
         if (!result.ok) {
-          setError(`삭제에 실패했어요: ${result.reason}`);
+          setError(`삭제에 실패했습니다: ${result.reason}`);
           return;
         }
-        setNotice(result.cleanupFailed ? "콘텐츠는 지웠지만 일부 파일을 저장 공간에서 지우지 못했어요." : "");
+        setNotice(result.cleanupFailed ? "콘텐츠는 지웠지만 일부 파일을 저장 공간에서 지우지 못했습니다." : "");
       }
       removeAudioLocal(item.id);
       if (editingId === item.id) setEditingId(null);
@@ -416,7 +416,7 @@ export default function ManageContentPanel() {
   if (audios.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-400">
-        아직 업로드한 콘텐츠가 없습니다. &quot;콘텐츠 제작&quot; 탭에서 먼저 녹음·업로드해보세요.
+        아직 업로드한 콘텐츠가 없습니다. &quot;콘텐츠 제작&quot; 탭에서 먼저 녹음·업로드해 보시기 바랍니다.
       </div>
     );
   }
@@ -509,7 +509,7 @@ export default function ManageContentPanel() {
                 onCancel={() => setVisibilityId(null)}
                 onSaved={(patch, schedule) => {
                   updateAudioLocal(item.id, patch);
-                  setNotice(`"${item.title}"을(를) ${schedule.isScheduled ? `${schedule.label}에 공개되도록 예약` : schedule.isPrivate ? "비공개로" : "공개로"} 바꿨어요.`);
+                  setNotice(`"${item.title}"을(를) ${schedule.isScheduled ? `${schedule.label}에 공개되도록 예약` : schedule.isPrivate ? "비공개로" : "공개로"} 바꿨습니다.`);
                   setVisibilityId(null);
                 }}
               />

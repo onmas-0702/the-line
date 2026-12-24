@@ -18,8 +18,8 @@ import { BrowserEnvironment } from "@/lib/webApp";
 const VARIANT_ICONS = { original: Download, wallpaper: Smartphone };
 
 const RESULT_MESSAGES = {
-  shared: "저장 창을 열었어요. \"이미지 저장\"을 누르면 사진에 저장돼요.",
-  downloaded: "다운로드했어요.",
+  shared: "저장 창을 열었습니다. \"이미지 저장\"을 누르면 사진에 저장됩니다.",
+  downloaded: "다운로드했습니다.",
 };
 
 /** 이 이미지를 마이 갤러리에 담았는지 + 담기/빼기. */
@@ -71,7 +71,7 @@ export default function GalleryViewer({ imageId }) {
   if (!image) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
-        <p className="text-sm text-stone-500">이미지를 찾을 수 없어요.</p>
+        <p className="text-sm text-stone-500">이미지를 찾을 수 없습니다.</p>
         <Link href={GalleryPaths.INDEX} className="text-sm font-medium text-night-700 hover:underline">
           갤러리 전체 보기
         </Link>
@@ -84,15 +84,15 @@ export default function GalleryViewer({ imageId }) {
     setMessage("");
     const result = await new GalleryDownloader(gallery).download(image, variant);
     setBusyKey(null);
-    if (!result.ok) setMessage(`받지 못했어요: ${result.reason}`);
+    if (!result.ok) setMessage(`받지 못했습니다: ${result.reason}`);
     else setMessage(RESULT_MESSAGES[result.result] || "");
   }
 
   async function toggleSaved() {
     setMessage("");
     const result = await toggle();
-    if (!result.ok) setMessage(`마이 갤러리에 담지 못했어요: ${result.reason}`);
-    else setMessage(saved ? "마이 갤러리에서 뺐어요." : "마이 갤러리에 담았어요. 마이 페이지 → 갤러리에서 볼 수 있어요.");
+    if (!result.ok) setMessage(`마이 갤러리에 담지 못했습니다: ${result.reason}`);
+    else setMessage(saved ? "마이 갤러리에서 뺐습니다." : "마이 갤러리에 담았습니다. 마이 페이지 → 갤러리에서 볼 수 있습니다.");
   }
 
   return (
@@ -145,13 +145,13 @@ export default function GalleryViewer({ imageId }) {
 
         {!gate.allowed ? (
           <p className="text-center text-xs text-stone-500">
-            원본·모바일 배경이미지 받기와 마이 갤러리는 구독자 전용이에요.{" "}
+            원본·모바일 배경이미지 받기와 마이 갤러리는 구독자 전용입니다.{" "}
             <GatePrompt gate={gate} action="이용하기" />
           </p>
         ) : (
           isInApp && (
             <p className="text-center text-xs text-stone-500">
-              카카오톡 등 앱 안에서는 이미지가 열리면 <b>길게 눌러 저장</b>해 주세요.
+              카카오톡 등 앱 안에서는 이미지가 열리면 <b>길게 눌러 저장</b>해 주시기 바랍니다.
             </p>
           )
         )}

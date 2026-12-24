@@ -46,7 +46,7 @@ export default function MemberAdminView() {
       <div className="flex items-end justify-between gap-3">
         <div>
           <h1 className="text-lg font-semibold text-stone-900">회원 관리</h1>
-          <p className="mt-0.5 text-xs text-stone-500">가입한 모든 회원을 보고, 문제가 있는 회원은 이용을 정지할 수 있어요.</p>
+          <p className="mt-0.5 text-xs text-stone-500">가입한 모든 회원을 보고, 문제가 있는 회원은 이용을 정지할 수 있습니다.</p>
         </div>
         <button
           type="button"
@@ -113,7 +113,7 @@ export default function MemberAdminView() {
           {members === null ? (
             <p className="py-16 text-center text-sm text-stone-400">회원 목록을 불러오는 중…</p>
           ) : view.rows.length === 0 ? (
-            <p className="py-16 text-center text-sm text-stone-400">조건에 맞는 회원이 없어요.</p>
+            <p className="py-16 text-center text-sm text-stone-400">조건에 맞는 회원이 없습니다.</p>
           ) : (
             <>
               <div className="hidden grid-cols-[1.6fr_0.7fr_1fr_0.8fr_0.8fr] gap-2 border-b border-stone-100 px-4 py-2 text-[0.6875rem] font-medium text-stone-400 sm:grid">
@@ -138,7 +138,7 @@ export default function MemberAdminView() {
             <MemberDetail key={selected.id} member={selected} onClose={() => setSelectedId(null)} onChanged={replaceMember} />
           ) : (
             <p className="hidden rounded-2xl border border-dashed border-stone-200 px-4 py-12 text-center text-xs text-stone-400 lg:block">
-              회원을 누르면 자세한 정보와 정지 메뉴가 여기에 나와요.
+              회원을 누르면 자세한 정보와 정지 메뉴가 여기에 나옵니다.
             </p>
           )}
         </aside>
@@ -245,7 +245,7 @@ function MemberDetail({ member, onClose, onChanged }) {
     if (!result.ok) return setMessage(result.message);
     onChanged(result.member);
     setIsSuspending(false);
-    setMessage(result.note || "정지했어요. 이 회원은 이제 로그인할 수 없어요.");
+    setMessage(result.note || "정지했습니다. 이 회원은 이제 로그인할 수 없습니다.");
   }
 
   async function unsuspend() {
@@ -255,7 +255,7 @@ function MemberDetail({ member, onClose, onChanged }) {
     setBusy(false);
     if (!result.ok) return setMessage(result.message);
     onChanged(result.member);
-    setMessage("정지를 풀었어요. 다시 로그인할 수 있어요.");
+    setMessage("정지를 풀었습니다. 다시 로그인할 수 있습니다.");
   }
 
   return (
@@ -331,13 +331,13 @@ function MemberDetail({ member, onClose, onChanged }) {
         </button>
       ) : isSuspending ? (
         <form onSubmit={suspend} className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/40 p-3">
-          <p className="text-xs font-semibold text-stone-900">이 회원의 이용을 정지할까요?</p>
-          <p className="text-[0.6875rem] leading-relaxed text-stone-600">정지하면 로그인할 수 없고, 이미 열려 있는 화면도 길어야 1시간 안에 로그아웃돼요. 언제든 풀 수 있어요.</p>
+          <p className="text-xs font-semibold text-stone-900">이 회원의 이용을 정지하시겠습니까?</p>
+          <p className="text-[0.6875rem] leading-relaxed text-stone-600">정지하면 로그인할 수 없고, 이미 열려 있는 화면도 길어야 1시간 안에 로그아웃됩니다. 언제든 풀 수 있습니다.</p>
           <textarea
             value={draft.reason}
             onChange={(e) => setDraft(draft.with({ reason: e.target.value }))}
             rows={2}
-            placeholder="정지 사유(관리자만 봐요)"
+            placeholder="정지 사유(관리자만 봅니다)"
             className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs outline-none focus:border-rose-400"
           />
           <label className="flex items-center gap-2 text-xs text-stone-700">
@@ -358,7 +358,7 @@ function MemberDetail({ member, onClose, onChanged }) {
           type="button"
           onClick={() => setIsSuspending(true)}
           disabled={member.roles.some((r) => r.role === "owner")}
-          title={member.roles.some((r) => r.role === "owner") ? "채널 소유자는 정지할 수 없어요" : undefined}
+          title={member.roles.some((r) => r.role === "owner") ? "채널 소유자는 정지할 수 없습니다" : undefined}
           className="flex w-full items-center justify-center gap-1.5 rounded-full border border-rose-300 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50 disabled:cursor-not-allowed disabled:border-stone-200 disabled:text-stone-300"
         >
           <Ban size={14} /> 이용 정지
@@ -391,9 +391,9 @@ function MemberTrial({ member, onChanged }) {
   const give = () =>
     run(
       () => MemberAdminApi.grantTrial(member.id, grant),
-      (m) => `체험 멤버십을 ${MemberRecord.date(m.endsAt)}까지 지정했어요. 결제 없이 구독자와 같은 혜택을 써요.`
+      (m) => `체험 멤버십을 ${MemberRecord.date(m.endsAt)}까지 지정했습니다. 결제 없이 구독자와 같은 혜택을 씁니다.`
     );
-  const end = () => run(() => MemberAdminApi.revokeTrial(member.id), () => "체험 멤버십을 끝냈어요. 이제 일반 회원이에요.");
+  const end = () => run(() => MemberAdminApi.revokeTrial(member.id), () => "체험 멤버십을 끝냈습니다. 이제 일반 회원입니다.");
 
   return (
     <div className="space-y-2 rounded-xl border border-[#e8c58e] bg-[#fbf1df]/60 p-3">
@@ -403,8 +403,8 @@ function MemberTrial({ member, onChanged }) {
       </div>
       <p className="text-[0.6875rem] leading-relaxed text-stone-600">
         {active
-          ? `${MemberRecord.date(member.endsAt)}까지 체험 중이에요. 기간을 다시 고르면 오늘부터 새로 계산해요.`
-          : "결제 없이 정한 기간 동안 구독자와 같은 혜택을 줘요. 기간이 지나면 저절로 일반 회원으로 돌아가요."}
+          ? `${MemberRecord.date(member.endsAt)}까지 체험 중입니다. 기간을 다시 고르면 오늘부터 새로 계산합니다.`
+          : "결제 없이 정한 기간 동안 구독자와 같은 혜택을 줍니다. 기간이 지나면 저절로 일반 회원으로 돌아갑니다."}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {TrialGrant.DAY_OPTIONS.map((days) => (
@@ -465,7 +465,7 @@ function MemberPayments({ member }) {
     setBusy(false);
     if (!result.ok) return setMessage(result.message);
     setRefunding(null);
-    setMessage("환불했어요. 이 회원의 멤버십은 끝났어요. 새로고침하면 상태가 바뀌어 보여요.");
+    setMessage("환불했습니다. 이 회원의 멤버십은 끝났습니다. 새로고침하면 상태가 바뀌어 보입니다.");
     const reloaded = await MemberAdminApi.payments(member.id);
     if (reloaded.ok) setPayments(reloaded.payments);
   }
@@ -475,7 +475,7 @@ function MemberPayments({ member }) {
     <div>
       <p className="mb-1 text-xs font-semibold text-stone-700">결제 내역</p>
       {payments.length === 0 ? (
-        <p className="text-xs text-stone-400">결제 내역이 없어요.</p>
+        <p className="text-xs text-stone-400">결제 내역이 없습니다.</p>
       ) : (
         <ul className="divide-y divide-stone-100 rounded-xl border border-stone-100">
           {payments.map((p) => (
@@ -513,7 +513,7 @@ function MemberPayments({ member }) {
                     placeholder="환불 사유"
                     className="w-full rounded-md border border-stone-300 bg-white px-2 py-1 text-xs outline-none"
                   />
-                  <p className="text-[0.6875rem] text-rose-700">환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝나요.</p>
+                  <p className="text-[0.6875rem] text-rose-700">환불하면 카드 결제가 취소되고 이 회원의 멤버십은 바로 끝납니다.</p>
                   <div className="flex gap-1">
                     <button type="button" onClick={() => setRefunding(null)} className="flex-1 rounded-full border border-stone-300 bg-white py-1">
                       취소

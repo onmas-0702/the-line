@@ -35,7 +35,7 @@ export default function NoticeEditor({ repo, showHeading = true }) {
     if (!result.ok) return setMessage(result.reason);
     setNotices((prev) => [result.notice, ...prev].sort((a, b) => Number(b.isPinned) - Number(a.isPinned)));
     setDraft(new NoticeDraft());
-    setMessage("공지를 올렸어요. 구독자의 마이 페이지에 보여요.");
+    setMessage("공지를 올렸습니다. 구독자의 마이 페이지에 보입니다.");
   }
 
   async function togglePin(notice) {
@@ -44,7 +44,7 @@ export default function NoticeEditor({ repo, showHeading = true }) {
   }
 
   async function remove(notice) {
-    if (!window.confirm(`"${notice.title}" 공지를 지울까요?`)) return;
+    if (!window.confirm(`"${notice.title}" 공지를 지우시겠습니까?`)) return;
     const result = await repo.remove(notice.id);
     if (result.ok) setNotices((prev) => prev.filter((n) => n.id !== notice.id));
   }
@@ -54,7 +54,7 @@ export default function NoticeEditor({ repo, showHeading = true }) {
       {showHeading && (
         <>
           <h2 className="text-base font-semibold text-stone-900">운영자 공지</h2>
-          <p className="mt-1 text-sm text-stone-500">구독자에게 전할 소식을 남겨주세요. 고정한 공지는 맨 위에 보여요.</p>
+          <p className="mt-1 text-sm text-stone-500">구독자에게 전할 소식을 남겨 주시기 바랍니다. 고정한 공지는 맨 위에 보입니다.</p>
         </>
       )}
       <div className="mt-3 space-y-2 rounded-2xl border border-stone-200 bg-white p-4">

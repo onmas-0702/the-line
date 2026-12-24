@@ -13,11 +13,11 @@ import { WebPushDevice } from "@/lib/notifications";
 import { PublishSchedule } from "@/lib/publishing";
 
 const STATE_MESSAGES = {
-  [WebPushDevice.State.UNCONFIGURED]: "휴대폰 알림은 준비 중이에요. 새 메시지는 아래 목록과 상단 종 모양에서 알려드려요.",
-  [WebPushDevice.State.UNSUPPORTED]: "이 브라우저는 휴대폰 알림을 받을 수 없어요. 크롬·사파리 등 기본 브라우저에서 열어 주세요.",
+  [WebPushDevice.State.UNCONFIGURED]: "휴대폰 알림은 준비 중입니다. 새 메시지는 아래 목록과 상단 종 모양에서 알려드립니다.",
+  [WebPushDevice.State.UNSUPPORTED]: "이 브라우저는 휴대폰 알림을 받을 수 없습니다. 크롬·사파리 등 기본 브라우저에서 열어 주시기 바랍니다.",
   [WebPushDevice.State.NEEDS_INSTALL]:
-    "아이폰은 '홈 화면에 추가'한 THE LINE 앱으로 열어야 알림을 받을 수 있어요(iOS 16.4 이상). 공유 버튼 → 홈 화면에 추가 후 앱으로 열어 주세요.",
-  [WebPushDevice.State.DENIED]: "알림이 차단되어 있어요. 브라우저(또는 휴대폰) 설정에서 이 사이트의 알림을 허용해 주세요.",
+    "아이폰은 '홈 화면에 추가'한 THE LINE 앱으로 열어야 알림을 받을 수 있습니다(iOS 16.4 이상). 공유 버튼 → 홈 화면에 추가 후 앱으로 열어 주시기 바랍니다.",
+  [WebPushDevice.State.DENIED]: "알림이 차단되어 있습니다. 브라우저(또는 휴대폰) 설정에서 이 사이트의 알림을 허용해 주시기 바랍니다.",
 };
 
 function PushCard() {
@@ -32,7 +32,7 @@ function PushCard() {
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-stone-800">
             {isOn ? <BellRing size={15} className="text-night-700" /> : <BellOff size={15} className="text-stone-400" />} 휴대폰 알림
           </h2>
-          <p className="mt-0.5 text-xs text-stone-500">새 메시지가 공개되는 순간 이 기기로 알려드려요.</p>
+          <p className="mt-0.5 text-xs text-stone-500">새 메시지가 공개되는 순간 이 기기로 알려드립니다.</p>
         </div>
         {state === null ? (
           <Loader2 size={16} className="animate-spin text-stone-400" />
@@ -46,7 +46,7 @@ function PushCard() {
               isOn ? "border border-stone-300 text-stone-600" : "bg-night-700 text-white"
             }`}
           >
-            {isBusy ? "잠시만요…" : isOn ? "알림 끄기" : "알림 켜기"}
+            {isBusy ? "처리 중…" : isOn ? "알림 끄기" : "알림 켜기"}
           </button>
         ) : null}
       </div>
@@ -71,7 +71,7 @@ export default function NotificationsSection() {
   return (
     <div className="space-y-4">
       <PushCard />
-      <LoadState isLoading={isLoading} result={result} empty={inbox && inbox.items.length === 0 ? "아직 공개된 메시지가 없어요." : null}>
+      <LoadState isLoading={isLoading} result={result} empty={inbox && inbox.items.length === 0 ? "아직 공개된 메시지가 없습니다." : null}>
         <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white">
           {inbox?.items.map((item) => {
             const unread = inbox.isUnread(item);

@@ -31,7 +31,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
 
   async function save() {
     if (workbench.clips.length === 0) {
-      setStatus({ kind: "error", message: "저장할 클립이 없어요. 녹음하거나 파일을 올려주세요." });
+      setStatus({ kind: "error", message: "저장할 클립이 없습니다. 녹음하거나 파일을 올려 주시기 바랍니다." });
       return;
     }
     setStatus({ kind: "saving", message: "작업을 저장하는 중…" });
@@ -47,7 +47,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
     });
     const result = await repository.save({ draftId: current?.id || null, snapshot, uploaded: uploadedRef.current });
     if (!result.ok) {
-      setStatus({ kind: "error", message: `저장하지 못했어요: ${result.reason}` });
+      setStatus({ kind: "error", message: `저장하지 못했습니다: ${result.reason}` });
       return;
     }
     setCurrent(result.draft);
@@ -57,7 +57,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
   }
 
   async function load(draft) {
-    if (workbench.isDirty && !window.confirm("지금 편집 중인 내용이 저장되지 않았어요. 그래도 불러올까요?")) return;
+    if (workbench.isDirty && !window.confirm("지금 편집 중인 내용이 저장되지 않았습니다. 그래도 불러오시겠습니까?")) return;
     setStatus({ kind: "loading", message: `"${draft.title}" 불러오는 중…` });
     try {
       const restored = await AudioDraftLoader.load(draft, repository);
@@ -67,15 +67,15 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
       setCurrent({ id: draft.id, title: draft.title, updatedAt: draft.updatedAt });
       setStatus({ kind: "saved", message: "" });
     } catch (e) {
-      setStatus({ kind: "error", message: `불러오지 못했어요: ${e?.message || "알 수 없는 오류"}` });
+      setStatus({ kind: "error", message: `불러오지 못했습니다: ${e?.message || "알 수 없는 오류"}` });
     }
   }
 
   async function remove(draft) {
-    if (!window.confirm(`"${draft.title}" 저장본을 지울까요? 되돌릴 수 없어요.`)) return;
+    if (!window.confirm(`"${draft.title}" 저장본을 지우시겠습니까? 되돌릴 수 없습니다.`)) return;
     const result = await repository.remove(draft);
     if (!result.ok) {
-      setStatus({ kind: "error", message: `지우지 못했어요: ${result.reason}` });
+      setStatus({ kind: "error", message: `지우지 못했습니다: ${result.reason}` });
       return;
     }
     if (current?.id === draft.id) setCurrent(null);

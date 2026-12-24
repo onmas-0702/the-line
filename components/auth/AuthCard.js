@@ -68,7 +68,7 @@ export function AuthSubmit({ busy, children }) {
       disabled={busy}
       className="w-full rounded-xl bg-night-700 py-2.5 text-sm font-semibold text-white transition hover:bg-night-800 disabled:opacity-60"
     >
-      {busy ? "잠시만요…" : children}
+      {busy ? "처리 중…" : children}
     </button>
   );
 }
