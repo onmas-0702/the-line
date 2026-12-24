@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, UserMinus } from "lucide-react";
 import { useChannel } from "@/components/ChannelProvider";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { ChannelStaffRepository, StaffInvite, StaffRole, StudioPermission } from "@/lib/staff";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
@@ -108,6 +109,7 @@ export default function StaffPanel() {
 }
 
 function PermissionPicker({ selected, onToggle, disabled = false }) {
+  const features = useFeatures();
   return (
     <div className="grid gap-2 sm:grid-cols-2">
       {StudioPermission.ALL.map((permission) => {
@@ -131,8 +133,8 @@ function PermissionPicker({ selected, onToggle, disabled = false }) {
               {on && <Check size={11} strokeWidth={3} />}
             </span>
             <span>
-              <span className="block text-sm font-medium text-stone-800">{permission.label}</span>
-              <span className="block text-xs text-stone-500">{permission.description}</span>
+              <span className="block text-sm font-medium text-stone-800">{permission.textFor(features).label}</span>
+              <span className="block text-xs text-stone-500">{permission.textFor(features).description}</span>
             </span>
           </button>
         );

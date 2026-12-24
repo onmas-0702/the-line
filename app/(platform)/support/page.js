@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronDown, Mail, Phone } from "lucide-react";
 import BackButton from "@/components/common/BackButton";
 import { SiteText } from "@/components/site/SiteType";
+import { ServerFeatures } from "@/lib/featuresServer";
 import { SupportContact, SupportFaq } from "@/lib/support";
 
 export const metadata = {
@@ -10,7 +11,8 @@ export const metadata = {
 };
 
 // 고객지원 — 앱스토어·구글 플레이의 "지원 URL"로 등록하는 페이지. 문구는 lib/support.js에서 고칩니다.
-export default function SupportPage() {
+export default async function SupportPage() {
+  const features = await ServerFeatures.current();
   return (
     <div className="space-y-6">
       <BackButton fallbackHref="/" />
@@ -50,7 +52,7 @@ export default function SupportPage() {
 
       <section className="space-y-4">
         <h2 className="text-sm font-semibold text-stone-900">자주 묻는 질문</h2>
-        {SupportFaq.ALL.map((group) => (
+        {SupportFaq.visibleFor(features).map((group) => (
           <div key={group.id} id={group.id} className="scroll-mt-20">
             <h3 className="mb-2 text-xs font-semibold text-night-700">{group.topic}</h3>
             <div className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white">

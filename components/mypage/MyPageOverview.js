@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { AccessPolicy } from "@/lib/access";
 import { AuthPaths } from "@/lib/auth";
@@ -10,6 +11,7 @@ import { MembershipOffer, SubscriptionPaths, SubscriptionStatus } from "@/lib/su
 
 export default function MyPageOverview() {
   const viewer = useViewer();
+  const features = useFeatures();
   const status = new SubscriptionStatus(viewer.subscription);
 
   return (
@@ -42,7 +44,7 @@ export default function MyPageOverview() {
       </section>
 
       <section className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white">
-        {MyPageMenu.SECTIONS.map((section) => {
+        {MyPageMenu.sections(features).map((section) => {
           const gate = section.gateFor(viewer);
           return (
             <Link key={section.key} href={section.path} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-stone-50">

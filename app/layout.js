@@ -1,6 +1,7 @@
 import "./globals.css";
 import { NavigationTracker } from "@/components/common/BackButton";
 import TouchFeedbackEnabler from "@/components/common/TouchFeedback";
+import FeatureProvider from "@/components/FeatureProvider";
 import InstallBanner from "@/components/InstallBanner";
 import SiteHeader from "@/components/site/SiteHeader";
 import SharedAudioElement from "@/components/common/SharedAudioElement";
@@ -8,6 +9,7 @@ import AppBadgeReset from "@/components/notifications/AppBadgeReset";
 import DispatchTick from "@/components/notifications/DispatchTick";
 import PushPrompt from "@/components/notifications/PushPrompt";
 import ViewerProvider from "@/components/ViewerProvider";
+import { ServerFeatures } from "@/lib/featuresServer";
 import { FontScaleGuard } from "@/lib/fontScale";
 import { PLATFORM_NAME } from "@/lib/mockData";
 import { SharePreview } from "@/lib/sharePreview";
@@ -39,8 +41,8 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  // 로그인한 사람(Viewer)을 서버에서 한 번 읽어 모든 화면에 나눠줍니다.
-  const viewer = await ServerViewer.current();
+  // 로그인한 사람(Viewer)과 기능 설정(FeatureSettings)을 서버에서 한 번 읽어 모든 화면에 나눠줍니다.
+  const [viewer, features] = await Promise.all([ServerViewer.current(), ServerFeatures.current()]);
   return (
     // suppressHydrationWarning: 아래 스크립트가 화면이 그려지기 전에 html의 글자 크기를 바꿀 수 있습니다.
     <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
@@ -49,9 +51,11 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col bg-stone-50 text-stone-800">
         <ViewerProvider viewer={viewer.toJSON()}>
-          <SiteHeader />
-          {children}
-          <PushPrompt />
+          <FeatureProvider features={features.toJSON()}>
+            <SiteHeader />
+            {children}
+            <PushPrompt />
+          </FeatureProvider>
         </ViewerProvider>
         <NavigationTracker />
         <TouchFeedbackEnabler />

@@ -1,11 +1,12 @@
 "use client";
 
-// 마이 페이지의 틀 — 위쪽 메뉴(가로로 넘기는 탭)와 본문. 메뉴는 MyPageMenu.SECTIONS를 그대로 그립니다.
+// 마이 페이지의 틀 — 위쪽 메뉴(가로로 넘기는 탭)와 본문. 메뉴는 MyPageMenu.sections()를 그대로 그립니다.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bookmark, CreditCard, Lock, Megaphone, MessageCircle, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
 import BackButton from "@/components/common/BackButton";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { MemberTier } from "@/lib/access";
 import { MyPageMenu } from "@/lib/myPage";
@@ -16,10 +17,11 @@ const ICONS = { notices: Megaphone, saved: Bookmark, journal: NotebookPen, commu
 /** isAdmin: 관리자(운영사 채널 소유자)면 관리자 페이지로 가는 버튼을 보여 줍니다(서버 레이아웃이 판단). */
 export default function MyPageShell({ children, isAdmin = false }) {
   const viewer = useViewer();
+  const features = useFeatures();
   const pathname = usePathname();
   const tabs = [
     { key: "home", label: "내 정보", path: MyPageMenu.BASE_PATH, icon: UserRound, locked: false },
-    ...MyPageMenu.SECTIONS.map((section) => ({
+    ...MyPageMenu.sections(features).map((section) => ({
       key: section.key,
       label: section.labelFor(viewer),
       path: section.path,

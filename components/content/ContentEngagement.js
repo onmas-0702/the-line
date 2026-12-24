@@ -9,9 +9,11 @@ import { Bookmark, Flag, Heart, MessageCircleMore, MoreHorizontal, NotebookPen, 
 import { useChannel } from "@/components/ChannelProvider";
 import GatePrompt from "@/components/common/GatePrompt";
 import ShareArrowIcon from "@/components/content/ShareArrowIcon";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { AccessPolicy, FeatureGate } from "@/lib/access";
 import { AudioMarkKind, AudioMarks, CommentDraft, CommentText, JournalDraft } from "@/lib/engagement";
+import { FeatureKey } from "@/lib/features";
 import { BlockList, ReportDraft, ReportReason } from "@/lib/moderation";
 import { ShareTarget } from "@/lib/contentSharing";
 import { ContentShare } from "@/lib/playback";
@@ -54,13 +56,15 @@ export default function ContentEngagement({ item, isImmersive }) {
   const tone = new Tone(isImmersive);
   const { repos } = useChannel();
   const viewer = useViewer();
+  const canBlock = useFeatures().isOn(FeatureKey.COMMENT_MODERATION);
   const [panel, setPanel] = useState(null); // 펼친 것: 감상일기 / 댓글 / 없음
   const [comments, setComments] = useState([]);
   const [blocks, setBlocks] = useState(BlockList.EMPTY); // 내가 차단한 사람들 — 그 댓글은 안 보임
   const shownComments = blocks.visible(comments);
 
   useEffect(() => {
-    if (!isSupabaseConfigured || !viewer.userId) return undefined;
+    // 차단을 숨겨 둔 동안에는 풀 방법도 없으므로 예전 차단도 적용하지 않습니다.
+    if (!canBlock || !isSupabaseConfigured || !viewer.userId) return undefined;
     let cancelled = false;
     repos.blocks.blockListFor(viewer.userId).then((list) => {
       if (!cancelled) setBlocks(list);
@@ -68,7 +72,7 @@ export default function ContentEngagement({ item, isImmersive }) {
     return () => {
       cancelled = true;
     };
-  }, [repos, viewer.userId]);
+  }, [repos, viewer.userId, canBlock]);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined;
@@ -284,6 +288,7 @@ function JournalPanel({ item, tone }) {
 }
 
 function CommentPanel({ item, tone, comments, allComments, onChange: setComments, onBlocked }) {
+  const features = useFeatures();
   const viewer = useViewer();
   const { channel, repos } = useChannel();
   const gate = FeatureGate.check(viewer, Feature.COMMENT);
@@ -372,7 +377,7 @@ function CommentPanel({ item, tone, comments, allComments, onChange: setComments
               comment={comment}
               tone={tone}
               canDelete={AccessPolicy.canDeleteComment(viewer, channel, comment)}
-              canReport={AccessPolicy.canReportComment(viewer, comment)}
+              canReport={AccessPolicy.canReportComment(viewer, comment, features)}
               onRemove={() => remove(comment)}
               onReported={() => reported(comment)}
               onBlocked={() => blocked(comment)}

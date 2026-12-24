@@ -15,9 +15,10 @@ import { SaveDraftBar, SavedDraftsList } from "@/components/studio/DraftControls
 import { useAudioDrafts } from "@/components/studio/useAudioDrafts";
 import { useAudioWorkbench } from "@/components/studio/useAudioWorkbench";
 import ScriptAttachField from "@/components/studio/ScriptAttachField";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { AccessPolicy } from "@/lib/access";
-import { FeatureFlags } from "@/lib/featureFlags";
+import { FeatureKey } from "@/lib/features";
 import { ScriptChoice } from "@/lib/contentScript";
 import { StudioTab } from "@/lib/staff";
 import ContentCoverPicker from "@/components/ContentCoverPicker";
@@ -40,7 +41,9 @@ export default function RecordPage() {
   // 채널 페이지의 "채널 꾸미기" 버튼은 ?tab=design으로 디자인 탭을 바로 엽니다.
   // 운영자마다 맡은 기능의 탭만 보입니다(StudioTab, 소유자는 모두 + 운영자 관리).
   const viewer = useViewer();
+  const features = useFeatures();
   const visibleTabs = StudioTab.visibleFor({
+    features,
     canUse: (key) => AccessPolicy.canUseStudio(viewer, channel, key),
     isOwner: AccessPolicy.canManageStaff(viewer, channel),
     isPlatform: channel.isPlatform,
@@ -177,7 +180,7 @@ export default function RecordPage() {
       <div>
         <h1 className="text-lg font-semibold text-stone-900">스튜디오</h1>
         <p className="mt-1 text-sm text-stone-500">
-          나눔을 녹음·편집·저장하고, 채널 꾸미기와 구독자 {FeatureFlags.OPEN_CHAT ? "공지·오픈채팅" : "공지"}을 관리하세요.
+          나눔을 녹음·편집·저장하고, 채널 꾸미기와 구독자 {features.isOn(FeatureKey.OPEN_CHAT) ? "공지·오픈채팅" : "공지"}을 관리하세요.
         </p>
       </div>
 

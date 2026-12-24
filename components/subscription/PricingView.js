@@ -4,15 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { AccessPolicy, Viewer } from "@/lib/access";
 import { AuthPaths } from "@/lib/auth";
 import { MemberGuide } from "@/lib/memberGuide";
 import { MyPageMenu } from "@/lib/myPage";
 import { MembershipOffer, PaymentGateway, Plan, SubscriptionPaths, SubscriptionTerms } from "@/lib/subscription";
 
-const BENEFITS = MemberGuide.MEMBERSHIP_BENEFITS; // 회원 안내(/members)와 같은 목록
-
 export default function PricingView({ viewer: viewerData, plans: planData }) {
+  const features = useFeatures();
   const viewer = useMemo(() => Viewer.fromJSON(viewerData), [viewerData]);
   const plans = useMemo(() => planData.map((p) => new Plan(p)), [planData]);
   const monthly = plans.find((p) => !p.isYearly);
@@ -24,7 +24,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
   const router = useRouter();
   const selected = plans.find((p) => p.code === selectedCode) || plans[0];
 
-  const gateway = useMemo(() => PaymentGateway.current(), []);
+  const gateway = useMemo(() => PaymentGateway.current(features), [features]);
   const isPending = gateway.isPending; // 결제를 열기 전 — 화면은 같고 결제 부분만 "(준비중)"
   const canStart = !isPending && AccessPolicy.canStartSubscription(viewer);
   const needsPhone = Boolean(gateway.needsPhone?.(selected));
@@ -98,7 +98,7 @@ export default function PricingView({ viewer: viewerData, plans: planData }) {
       </div>
 
       <ul className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4">
-        {BENEFITS.map(({ icon: Icon, text }) => (
+        {MemberGuide.membershipBenefits(features).map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-2.5 text-sm text-stone-700">
             <Icon size={16} className="shrink-0 text-night-700" /> {text}
           </li>

@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 import { Lock } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { MY_PAGE_SECTION_VIEWS } from "@/components/mypage/sections";
 import { MyPageMenu } from "@/lib/myPage";
@@ -11,7 +12,7 @@ import { SubscriptionPaths } from "@/lib/subscription";
 
 export default function MyPageSectionView({ sectionKey }) {
   const viewer = useViewer();
-  const section = MyPageMenu.find(sectionKey);
+  const section = MyPageMenu.find(sectionKey, useFeatures());
   const View = MY_PAGE_SECTION_VIEWS[sectionKey];
   if (!section || !View) return null;
 

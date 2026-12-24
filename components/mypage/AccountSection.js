@@ -5,14 +5,17 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, UserRound, UserX } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { AccountDeletion } from "@/lib/account";
+import { FeatureKey } from "@/lib/features";
 import { PLATFORM_INFO } from "@/lib/mockData";
 import { UserBlockRepository } from "@/lib/moderation";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 
 export default function AccountSection() {
   const viewer = useViewer();
+  const features = useFeatures();
   const [isDeleted, setIsDeleted] = useState(false);
 
   if (isDeleted) return <DeletedNotice />;
@@ -29,7 +32,7 @@ export default function AccountSection() {
         </div>
       </section>
 
-      {isSupabaseConfigured && viewer.userId && <BlockedUsersCard userId={viewer.userId} />}
+      {features.isOn(FeatureKey.COMMENT_MODERATION) && isSupabaseConfigured && viewer.userId && <BlockedUsersCard userId={viewer.userId} />}
 
       <DeleteAccountCard onDeleted={() => setIsDeleted(true)} />
     </div>

@@ -2,15 +2,17 @@
 
 // 줄 3개 버튼으로 여는 전체 화면 서브 메뉴 — 더 라인 남색(night-900) 95% 바탕(뒤 메인이 희미하게 비침).
 //   맨 위: 멤버십 바로가기 · 닫기(X)
-//   그 아래: 제목 + 서브 메뉴 묶음들(lib/siteHeader.js의 SiteHeaderMenu.SECTIONS)
+//   그 아래: 제목 + 서브 메뉴 묶음들(lib/siteHeader.js의 SiteHeaderMenu.sections)
 // Esc 키나 X로 닫히고, 링크를 누르면 닫힌 뒤 그 화면으로 갑니다.
 
 import Link from "next/link";
 import { useEffect } from "react";
 import { Sparkles, X } from "lucide-react";
+import { useFeatures } from "@/components/FeatureProvider";
 import { SiteHeaderMenu } from "@/lib/siteHeader";
 
 export default function SiteMenuPanel({ open, onClose }) {
+  const features = useFeatures();
   // 열려 있는 동안 뒤 화면이 스크롤되지 않게, Esc로 닫히게.
   useEffect(() => {
     if (!open) return;
@@ -44,7 +46,7 @@ export default function SiteMenuPanel({ open, onClose }) {
         </div>
 
         <nav aria-label="서브 메뉴" className="mt-10 space-y-10">
-          {SiteHeaderMenu.SECTIONS.map((section) => (
+          {SiteHeaderMenu.sections(features).map((section) => (
             <section key={section.title}>
               <h2
                 className="border-b border-white/80 pb-3 text-[1.375rem] font-bold"

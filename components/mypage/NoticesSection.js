@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pin } from "lucide-react";
 import NoticeEditor from "@/components/community/NoticeEditor";
 import { LoadState, useLoaded, useMyPageRepos } from "@/components/mypage/useMyPageData";
+import { useFeatures } from "@/components/FeatureProvider";
 import { useViewer } from "@/components/ViewerProvider";
 import { ChannelRepository, ChannelSlug } from "@/lib/channel";
 import { NoticeRepository } from "@/lib/community";
@@ -14,7 +15,7 @@ import { MyPageMenu } from "@/lib/myPage";
 
 export default function NoticesSection() {
   const viewer = useViewer();
-  const section = MyPageMenu.find("notices");
+  const section = MyPageMenu.find("notices", useFeatures());
   return section.isStaffViewFor(viewer) ? <NoticeWriter /> : <NoticeList />;
 }
 
