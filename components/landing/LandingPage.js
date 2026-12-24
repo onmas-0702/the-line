@@ -19,7 +19,7 @@ import { usePlatformFeed } from "@/components/landing/usePlatformFeed";
 import { MembershipOffer } from "@/lib/subscription";
 
 /** 메인 안내 글 — 줄마다 한 덩어리(휴대폰에서 길면 그 안에서 한 번 더 줄바꿈). */
-const INTRO_LINES = ["The line은 하루의 끝에서", "3분의 은혜를 나누어 복음의 생명을 전합니다."];
+const INTRO_LINES = ["THE LINE은 하루의 끝에서", "3분의 은혜를 나누어 복음의 생명을 전합니다."];
 
 export default function LandingPage() {
   const { audios, isLoading } = usePlatformFeed();
