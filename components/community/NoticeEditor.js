@@ -6,9 +6,27 @@
 import { useEffect, useState } from "react";
 import { Pin, PinOff, Trash2 } from "lucide-react";
 import { useViewer } from "@/components/ViewerProvider";
-import { NoticeDraft } from "@/lib/community";
+import { NoticeAudience, NoticeDraft } from "@/lib/community";
 
 const INPUT = "w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-night-600";
+
+/** 볼 수 있는 사람 고르기. */
+function AudienceSelect({ value, onChange, label }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label={label}
+      className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs text-stone-700 outline-none focus:border-night-600"
+    >
+      {NoticeAudience.OPTIONS.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 export default function NoticeEditor({ repo, showHeading = true }) {
   const viewer = useViewer();
@@ -35,12 +53,14 @@ export default function NoticeEditor({ repo, showHeading = true }) {
     if (!result.ok) return setMessage(result.reason);
     setNotices((prev) => [result.notice, ...prev].sort((a, b) => Number(b.isPinned) - Number(a.isPinned)));
     setDraft(new NoticeDraft());
-    setMessage("공지를 올렸습니다. 구독자의 마이 페이지에 보입니다.");
+    setMessage(`공지를 올렸습니다. 공지사항 페이지에 보입니다(${NoticeAudience.find(result.notice.audience).label}).`);
   }
 
-  async function togglePin(notice) {
-    const result = await repo.update(notice.id, new NoticeDraft({ ...notice, isPinned: !notice.isPinned }));
-    if (result.ok) setNotices((prev) => prev.map((n) => (n.id === notice.id ? result.notice : n)));
+  async function change(notice, patch) {
+    setMessage("");
+    const result = await repo.update(notice.id, new NoticeDraft({ ...notice, ...patch }));
+    if (!result.ok) return setMessage(result.reason);
+    setNotices((prev) => prev.map((n) => (n.id === notice.id ? result.notice : n)));
   }
 
   async function remove(notice) {
@@ -54,7 +74,7 @@ export default function NoticeEditor({ repo, showHeading = true }) {
       {showHeading && (
         <>
           <h2 className="text-base font-semibold text-stone-900">운영자 공지</h2>
-          <p className="mt-1 text-sm text-stone-500">구독자에게 전할 소식을 남겨 주시기 바랍니다. 고정한 공지는 맨 위에 보입니다.</p>
+          <p className="mt-1 text-sm text-stone-500">공지사항 페이지에 올릴 글을 쓰고, 볼 수 있는 사람을 정합니다. 고정한 공지는 맨 위에 보입니다.</p>
         </>
       )}
       <div className="mt-3 space-y-2 rounded-2xl border border-stone-200 bg-white p-4">
@@ -73,7 +93,8 @@ export default function NoticeEditor({ repo, showHeading = true }) {
           placeholder="내용"
           className={INPUT}
         />
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <AudienceSelect value={draft.audience} onChange={(audience) => setDraft(draft.with({ audience }))} label="볼 수 있는 사람" />
           <label className="flex items-center gap-1.5 text-xs text-stone-600">
             <input type="checkbox" checked={draft.isPinned} onChange={(e) => setDraft(draft.with({ isPinned: e.target.checked }))} className="accent-night-700" />
             맨 위에 고정
@@ -100,8 +121,9 @@ export default function NoticeEditor({ repo, showHeading = true }) {
                 </span>
                 <span className="text-xs text-stone-400">{notice.dateLabel}</span>
               </span>
-              <span className="flex shrink-0 gap-1 text-stone-400">
-                <button type="button" onClick={() => togglePin(notice)} className="p-1 hover:text-stone-700" aria-label={notice.isPinned ? "고정 풀기" : "고정"}>
+              <span className="flex shrink-0 items-center gap-1 text-stone-400">
+                <AudienceSelect value={notice.audience} onChange={(audience) => change(notice, { audience })} label={`"${notice.title}" 볼 수 있는 사람`} />
+                <button type="button" onClick={() => change(notice, { isPinned: !notice.isPinned })} className="p-1 hover:text-stone-700" aria-label={notice.isPinned ? "고정 풀기" : "고정"}>
                   {notice.isPinned ? <PinOff size={14} /> : <Pin size={14} />}
                 </button>
                 <button type="button" onClick={() => remove(notice)} className="p-1 hover:text-red-600" aria-label="지우기">
