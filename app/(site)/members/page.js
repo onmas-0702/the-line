@@ -6,7 +6,7 @@ import { MemberGuide } from "@/lib/memberGuide";
 
 export const metadata = { title: MemberGuide.TITLE };
 
-// 회원 안내(서브 메뉴 "참여 > 회원 안내") — 후원회원 · 멤버십 회원 · 구독회원. 문구는 lib/memberGuide.js.
+// 회원 안내(서브 메뉴 "참여 > 회원 안내") — 후원회원 · 멤버십 회원 · 일반회원. 문구는 lib/memberGuide.js.
 export default function MembersPage() {
   const types = MemberGuide.types();
 
@@ -26,19 +26,19 @@ export default function MembersPage() {
 const CARD = "block rounded-3xl border border-stone-200 bg-white p-6 shadow-sm";
 const BUTTON = "mt-5 inline-flex rounded-full bg-night-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-night-600";
 
-/** 회원 종류 카드 하나. cardLink면 카드 전체가 버튼(무료회원 → 회원 가입). */
+/** 회원 종류 카드 하나. cardLink면 카드 전체가 버튼(일반회원 → 회원 가입). */
 function MemberTypeCard({ type }) {
   const body = (
     <>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className={SiteText.item}>{type.name}</h2>
-        <p className="shrink-0 text-[0.95rem] font-semibold text-night-500">{type.price}</p>
+        {type.price && <p className="shrink-0 text-[0.95rem] font-semibold text-night-500">{type.price}</p>}
       </div>
       <p className={`mt-2 break-keep ${SiteText.small}`}>{type.summary}</p>
       {type.features.length > 0 && (
         <ul className="mt-4 space-y-2">
           {type.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-2 text-[0.95rem] text-stone-700">
+            <li key={feature} className="flex items-start gap-2 break-keep text-[0.95rem] text-stone-700">
               <Check size={16} className="mt-1 shrink-0 text-night-500" aria-hidden />
               {feature}
             </li>

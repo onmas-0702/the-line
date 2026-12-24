@@ -26,7 +26,7 @@ self.addEventListener("push", (event) => {
   } catch (e) {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "은혜의 밤 더 라인";
+  const title = data.title || "은혜의 밤, THE LINE";
   event.waitUntil(
     Promise.all([
       self.registration.showNotification(title, {

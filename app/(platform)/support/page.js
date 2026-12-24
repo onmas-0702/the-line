@@ -6,7 +6,7 @@ import { SupportContact, SupportFaq } from "@/lib/support";
 
 export const metadata = {
   title: "고객지원",
-  description: "더 라인 이용 문의와 자주 묻는 질문",
+  description: "THE LINE 이용 문의와 자주 묻는 질문",
 };
 
 // 고객지원 — 앱스토어·구글 플레이의 "지원 URL"로 등록하는 페이지. 문구는 lib/support.js에서 고칩니다.

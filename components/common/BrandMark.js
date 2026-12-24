@@ -15,11 +15,11 @@ export function BrandIcon({ size = 32, className = "" }) {
   );
 }
 
-// 메인 화면 제목과 같은 글꼴의 "은혜의 밤, The line" 글자.
+// 메인 화면 제목과 같은 글꼴의 "은혜의 밤, THE LINE" 글자.
 export function BrandWordmark({ className = "" }) {
   return (
     <span className={`${titleKo.className} inline-flex items-center whitespace-nowrap leading-none ${className}`}>
-      은혜의 밤,&nbsp;<span className={`${titleEn.className} text-[1.5em]`}>The line</span>
+      은혜의 밤,&nbsp;<span className={`${titleEn.className} text-[1.5em]`}>THE LINE</span>
     </span>
   );
 }
@@ -30,7 +30,7 @@ export function BrandThumbnail({ sizes = "100vw", className = "" }) {
   return (
     <Image
       src="/brand/og-default.jpg"
-      alt="은혜의 밤, The line"
+      alt="은혜의 밤, THE LINE"
       width={1200}
       height={630}
       priority

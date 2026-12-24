@@ -16,7 +16,7 @@ const STATE_MESSAGES = {
   [WebPushDevice.State.UNCONFIGURED]: "휴대폰 알림은 준비 중이에요. 새 메시지는 아래 목록과 상단 종 모양에서 알려드려요.",
   [WebPushDevice.State.UNSUPPORTED]: "이 브라우저는 휴대폰 알림을 받을 수 없어요. 크롬·사파리 등 기본 브라우저에서 열어 주세요.",
   [WebPushDevice.State.NEEDS_INSTALL]:
-    "아이폰은 '홈 화면에 추가'한 더 라인 앱으로 열어야 알림을 받을 수 있어요(iOS 16.4 이상). 공유 버튼 → 홈 화면에 추가 후 앱으로 열어 주세요.",
+    "아이폰은 '홈 화면에 추가'한 THE LINE 앱으로 열어야 알림을 받을 수 있어요(iOS 16.4 이상). 공유 버튼 → 홈 화면에 추가 후 앱으로 열어 주세요.",
   [WebPushDevice.State.DENIED]: "알림이 차단되어 있어요. 브라우저(또는 휴대폰) 설정에서 이 사이트의 알림을 허용해 주세요.",
 };
 

@@ -24,7 +24,7 @@ export default async function ChannelLayout({ children, params }) {
     // 결제 대기(pending)·정지(suspended) 채널 — 결제/운영 정책이 붙으면 여기서 안내합니다.
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-16 text-center text-sm text-stone-500">
-        &quot;{channel.name}&quot; 채널은 아직 준비 중입니다.
+        &quot;{new ChannelDisplayName(channel.name).text}&quot; 채널은 아직 준비 중입니다.
       </main>
     );
   }

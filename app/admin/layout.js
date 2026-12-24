@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }) {
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
           <Link href="/admin" className="flex items-center gap-1.5 text-sm font-semibold text-stone-900">
-            <ShieldCheck size={17} className="text-night-700" /> 더 라인 관리자
+            <ShieldCheck size={17} className="text-night-700" /> THE LINE 관리자
           </Link>
           <nav className="flex gap-1">
             {AdminMenu.map((item) => (
