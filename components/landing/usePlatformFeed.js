@@ -51,7 +51,7 @@ export function usePlatformFeed() {
     };
   }, [repository]);
 
-  /** 바로 듣기를 누른 콘텐츠의 청취수를 화면에서 먼저 1 올립니다(저장은 repository.recordPlay). */
+  /** 청취수가 실제로 올라간 콘텐츠의 숫자를 화면에서도 1 올립니다(저장은 repository.recordPlay). */
   function bumpPlays(id) {
     setAudios((prev) => prev.map((a) => (a.id === id ? { ...a, plays: (a.plays || 0) + 1 } : a)));
   }

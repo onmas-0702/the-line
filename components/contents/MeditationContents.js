@@ -17,7 +17,7 @@ export default function MeditationContents() {
   const audioRef = useRef(null);
 
   // 하나의 오디오 엘리먼트를 다시 씁니다. 재생 중인 걸 다시 누르면 정지, 다른 걸 누르면 그걸로 바꿔
-  // 처음부터 재생하고, 그때 청취수와 들은 기록을 남깁니다.
+  // 처음부터 재생하고, 그때 청취수(기기마다 한 번)와 들은 기록을 남깁니다.
   function togglePlay(item) {
     const el = audioRef.current;
     if (!item?.previewUrl || !el) return;
@@ -32,8 +32,10 @@ export default function MeditationContents() {
     el.play().catch(() => {});
     setPlayingId(item.id);
 
-    bumpPlays(item.id);
-    repository.recordPlay(item.id).catch(() => {});
+    repository
+      .recordPlay(item.id)
+      .then((result) => result.counted && bumpPlays(item.id))
+      .catch(() => {});
     ListeningHistory.load().record(item);
   }
 
