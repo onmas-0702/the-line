@@ -13,6 +13,7 @@ import { GalleryRepository } from "@/lib/gallery";
 import { BannerRepository } from "@/lib/banners";
 import { AudioDraftRepository } from "@/lib/audioDraft";
 import { LibraryRepository } from "@/lib/library";
+import { ListeningStatsRepository } from "@/lib/listeningStats";
 import { CommentReportRepository, UserBlockRepository } from "@/lib/moderation";
 import { SiteSettingsRepository } from "@/lib/siteSettings";
 
@@ -40,6 +41,7 @@ export default function ChannelProvider({ channel: channelData, children }) {
         gallery: new GalleryRepository(scope),
         banners: new BannerRepository(scope),
         drafts: new AudioDraftRepository(scope),
+        stats: new ListeningStatsRepository(scope),
       },
     };
     // 채널이 바뀔 때만 다시 만듭니다(같은 채널 안에서 이동할 땐 그대로 유지).

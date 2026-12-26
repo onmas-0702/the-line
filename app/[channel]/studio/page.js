@@ -8,6 +8,7 @@ import ReportsPanel from "@/components/studio/ReportsPanel";
 import BannerStudioPanel from "@/components/studio/BannerStudioPanel";
 import GalleryStudioPanel from "@/components/studio/GalleryStudioPanel";
 import StaffPanel from "@/components/studio/StaffPanel";
+import StatsPanel from "@/components/studio/StatsPanel";
 import StudioTabBar from "@/components/studio/StudioTabBar";
 import AudioWorkbench from "@/components/studio/AudioWorkbench";
 import PublishTimePicker from "@/components/studio/PublishTimePicker";
@@ -228,6 +229,8 @@ export default function RecordPage() {
         <DesignSkinPanel />
       ) : mainTab === "manage" ? (
         <ManageContentPanel />
+      ) : mainTab === "stats" ? (
+        <StatsPanel />
       ) : (
       <>
       <SavedDraftsList drafts={drafts} />

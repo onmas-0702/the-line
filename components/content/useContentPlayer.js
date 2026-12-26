@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useChannel } from "@/components/ChannelProvider";
 import { ListeningHistory } from "@/lib/feed";
+import { ListeningMeter } from "@/lib/listeningMeter";
 import { SharedAudio } from "@/lib/playback";
 
 const AUTOPLAY_CHECK_MS = 5000;
@@ -15,6 +16,7 @@ const AUTOPLAY_CHECK_MS = 5000;
 export function useContentPlayer() {
   const { repos } = useChannel();
   const audioRef = useRef(null);
+  const meterRef = useRef(null); // 들은 시간을 재는 측정기(관리자 모드의 통계)
   const [current, setCurrent] = useState(null); // 실제로 불러와 재생한 콘텐츠
   const [handoff, setHandoff] = useState(false); // 메인에서 시작한 재생을 이어받는 중
   const [isPlaying, setIsPlaying] = useState(false);
@@ -23,7 +25,9 @@ export function useContentPlayer() {
 
   const activeElement = () => (handoff ? SharedAudio.element() : audioRef.current);
 
-  function record(item) {
+  /** 재생을 시작한 재생기 el을 따라가며 청취수·들은 기록·들은 시간을 남깁니다. */
+  function record(item, el) {
+    meterRef.current = ListeningMeter.follow(el, item);
     repos.audios.recordPlay(item.id).catch(() => {});
     ListeningHistory.load().record(item);
   }
@@ -43,6 +47,7 @@ export function useContentPlayer() {
       SharedAudio.stop();
       setHandoff(false);
     }
+    meterRef.current?.stop();
     el.pause();
     el.src = item.previewUrl;
     el.currentTime = 0;
@@ -50,7 +55,7 @@ export function useContentPlayer() {
     setCurrent(item);
     setElapsed(0);
     setDuration(0);
-    record(item);
+    record(item, el);
   }
 
   /** 메인의 "지금 듣기"로 들어왔을 때. */
@@ -63,7 +68,7 @@ export function useContentPlayer() {
       setIsPlaying(true);
       setElapsed(el.currentTime);
       setDuration(Number.isFinite(el.duration) ? el.duration : 0);
-      record(item);
+      record(item, el);
       verifySoon(SharedAudio.element, () => {
         SharedAudio.stop();
         setHandoff(false);
@@ -98,7 +103,13 @@ export function useContentPlayer() {
     };
   }, [handoff]);
 
-  useEffect(() => () => SharedAudio.stop(), []);
+  useEffect(
+    () => () => {
+      meterRef.current?.stop();
+      SharedAudio.stop();
+    },
+    []
+  );
 
   // 재생 중에는 화면 주사율로 위치를 읽어, 진행바 점이 끊기지 않고 움직이게 합니다.
   useEffect(() => {
