@@ -10,6 +10,7 @@ import { AudioDraftLoader, AudioDraftSnapshot } from "@/lib/audioDraft";
 export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
   const [drafts, setDrafts] = useState([]);
   const [current, setCurrent] = useState(null); // { id, title, updatedAt } — 이어서 작업 중인 저장본
+  const [savedMeta, setSavedMeta] = useState(null); // 마지막으로 저장·불러온 제목·태그·설명(안 바꿨는지 볼 때)
   const [status, setStatus] = useState({ kind: "idle", message: "" }); // idle | saving | loading | saved | error
   const uploadedRef = useRef(new Map()); // 이미 올린 원본(AudioBuffer → 저장 경로) — 다시 저장할 때 또 올리지 않음
 
@@ -51,6 +52,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
       return;
     }
     setCurrent(result.draft);
+    setSavedMeta(meta);
     workbench.markSaved();
     setStatus({ kind: "saved", message: "" });
     refresh();
@@ -64,6 +66,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
       uploadedRef.current = restored.uploaded;
       workbench.restore(restored);
       applyMeta(restored.meta);
+      setSavedMeta(restored.meta);
       setCurrent({ id: draft.id, title: draft.title, updatedAt: draft.updatedAt });
       setStatus({ kind: "saved", message: "" });
     } catch (e) {
@@ -87,6 +90,7 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
     const draft = drafts.find((d) => d.id === current?.id);
     if (draft) await repository.remove(draft);
     setCurrent(null);
+    setSavedMeta(null);
     uploadedRef.current = new Map();
     setStatus({ kind: "idle", message: "" });
     refresh();
@@ -95,9 +99,10 @@ export function useAudioDrafts({ repository, workbench, getMeta, applyMeta }) {
   /** 새 작업 시작(저장본과 연결 끊기). */
   function detach() {
     setCurrent(null);
+    setSavedMeta(null);
     uploadedRef.current = new Map();
     setStatus({ kind: "idle", message: "" });
   }
 
-  return { drafts, current, status, save, load, remove, finishAfterUpload, detach };
+  return { drafts, current, savedMeta, status, save, load, remove, finishAfterUpload, detach };
 }

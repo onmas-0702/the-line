@@ -28,6 +28,7 @@ import { TimeFormat } from "@/lib/audio";
 import { useChannel } from "@/components/ChannelProvider";
 import { AudioMetadata } from "@/lib/audioStorage";
 import { ContentCoverChoice } from "@/lib/contentCover";
+import { NewContentStart } from "@/lib/newContent";
 import { PublishSchedule } from "@/lib/publishing";
 import { useAppStore } from "@/lib/store";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
@@ -62,8 +63,8 @@ export default function RecordPage() {
   const scriptFile = script.fileToSave;
   // 콘텐츠 배경이미지 — 고르지 않으면 채널 기본 배경 이미지를 씁니다(로고는 쓰지 않음).
   const [coverChoice, setCoverChoice] = useState(() => ContentCoverChoice.none());
-  // 공개 시점 — 바로 공개 / 예약 공개(그 시각에 공개 + 회원 알림)
-  const [publish, setPublish] = useState(() => PublishSchedule.now());
+  // 공개 시점 — 비공개(기본) / 바로 공개 / 예약 공개(그 시각에 공개 + 회원 알림)
+  const [publish, setPublish] = useState(() => PublishSchedule.initial());
 
   const [savedMessage, setSavedMessage] = useState(""); // 저장 완료 안내(바로 공개 / 예약)
   const [saveError, setSaveError] = useState("");
@@ -84,14 +85,37 @@ export default function RecordPage() {
     },
   });
 
-  function resetForm() {
-    workbench.reset();
+  function resetForm(options) {
+    workbench.reset(options);
     setTitle("");
     setTagsInput("");
     setDescription("");
     setScript(ScriptChoice.of());
     setCoverChoice(ContentCoverChoice.none());
-    setPublish(PublishSchedule.now());
+    setPublish(PublishSchedule.initial());
+  }
+
+  /** 탭 고르기 — "제작"은 언제나 빈 화면에서 새로 시작합니다(저장 안 한 작업이 있으면 먼저 물어봄). */
+  function selectTab(key) {
+    if (key === NewContentStart.TAB) startNewContent();
+    setMainTab(key);
+  }
+
+  function startNewContent() {
+    const start = new NewContentStart({
+      isBusy:
+        isSaving || workbench.isRecording || workbench.isPreparingMic || ["saving", "loading"].includes(drafts.status.kind),
+      isEditorDirty: workbench.isDirty,
+      meta: { title, tagsInput, description },
+      savedMeta: drafts.savedMeta,
+      hasCover: coverChoice.hasImage,
+      hasScript: Boolean(scriptFile),
+    });
+    if (!start.canClear((question) => window.confirm(question))) return;
+    resetForm();
+    drafts.detach();
+    setSaveError("");
+    setSavedMessage("");
   }
 
   /** 서버에 못 올렸거나 서버가 없을 때 이 브라우저에만 남겨 둡니다. */
@@ -168,7 +192,7 @@ export default function RecordPage() {
             ? "비공개로 저장했습니다. 운영자에게만 보이고, 콘텐츠 관리에서 언제든 공개할 수 있습니다."
             : "저장되었습니다. 홈 화면에서 바로 확인할 수 있습니다."
       );
-      resetForm();
+      resetForm({ keepMusic: true });
       setTimeout(() => setSavedMessage(""), 6000);
     } finally {
       setIsSaving(false);
@@ -184,7 +208,7 @@ export default function RecordPage() {
         </p>
       </div>
 
-      <StudioTabBar tabs={visibleTabs} active={mainTab} onSelect={setMainTab} />
+      <StudioTabBar tabs={visibleTabs} active={mainTab} onSelect={selectTab} />
 
       {visibleTabs.length === 0 ? (
         <p className="rounded-2xl border border-stone-200 bg-white px-4 py-10 text-center text-sm text-stone-500">

@@ -242,8 +242,14 @@ export function useAudioWorkbench() {
     return AudioRender.from({ segments, backgroundBuffer, settings });
   }
 
-  /** 처음 상태로(새 콘텐츠 만들기를 마친 뒤). */
-  function reset() {
+  /** 처음 상태로. keepMusic: 고른 배경음악과 볼륨은 남깁니다(업로드를 마친 뒤 다음 콘텐츠에 이어 쓰게). */
+  function reset({ keepMusic = false } = {}) {
+    if (!keepMusic) {
+      setSelectedTrackState(null);
+      setMusicVolumeState(ClipGain.DEFAULT);
+      setBgMixError("");
+    }
+    setMicError("");
     setSegments([]);
     history().clear();
     setCanUndo(false);
