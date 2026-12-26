@@ -6,6 +6,7 @@
 //   3. 오늘의 메시지 — 가장 최근에 공개된 메시지를 그 이미지로 크게, 누르면 바로 그 메시지로
 //      (공개된 콘텐츠가 하나도 없으면 시작 전 안내 카드 — LaunchNotice)
 //   4. 하단: 회사 정보 · 약관 · 환불정책
+//   + 시범운영 기간에는 안내 팝업(TrialNotice)
 // 최신/많이 들은 목록은 메뉴 "콘텐츠 > 묵상 콘텐츠"(/contents)로 옮겼습니다.
 
 import { InstallGuideLink } from "@/components/InstallBanner";
@@ -13,6 +14,7 @@ import PlatformFooter from "@/components/landing/PlatformFooter";
 import TodayMessage from "@/components/landing/TodayMessage";
 import SitePageIntro, { IntroLink } from "@/components/site/SitePageIntro";
 import LaunchNoticeCard from "@/components/landing/LaunchNoticeCard";
+import TrialNoticePopup from "@/components/landing/TrialNoticePopup";
 import { LaunchNotice } from "@/lib/launchNotice";
 import { FeedSections } from "@/lib/feed";
 import { usePlatformFeed } from "@/components/landing/usePlatformFeed";
@@ -46,6 +48,7 @@ export default function LandingPage() {
       <div className="mx-auto w-full max-w-3xl">
         <PlatformFooter />
       </div>
+      <TrialNoticePopup />
     </div>
   );
 }
